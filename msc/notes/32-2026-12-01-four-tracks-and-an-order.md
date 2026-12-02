@@ -6,6 +6,8 @@
 
 *It is filed among the verisectorium notes because most of what it draws on is there. It is not about the verisectorium model alone.*
 
+*A dated appendix at the end says what a fresh agent's read changed later the same day. Where sections 8 to 10 differ from `32-tracks-conclusions.md`, the conclusions file is the later thinking.*
+
 ---
 
 ## In short
@@ -525,3 +527,29 @@ Four notes on it.
 **Searches, and their limits.** That don has no file of its own rests on one grep of five live trees for a handful of phrases and one search of his message history. Transcripts may hold more.
 
 **Two cautions on weight.** Everything here that agrees with the notes it draws on was written after reading them, and none of those notes, apart from the first section of note 30 and the passages where he is quoted correcting something, is his. And this note went through two versions that leaned on superseded material before this one; the same could be true of this version in ways I cannot see from inside it.
+
+---
+
+## Appendix, 2026-12-01 (later): what a fresh read changed
+
+*Added by the same session after `32-tracks-conclusions.feedback-1.md` came back: a fresh Fable 5.2 agent, launched at Joseph's request with discretion over the whole estate and asked for framing and underlying principles. I read its file whole, read the one primary it cited that I had never opened (`~/src/arch/notes/NORMS.md`), ran `vsect` in the mathematical theory's repository to confirm its totals, and found four of its quotations of Joseph in his message history. Everything above this line is as it stood before that read, apart from one correction (that vsect 0.1 did run a verisectorium). Where sections 8, 9 and 10 above differ from the revised `32-tracks-conclusions.md`, the conclusions file is the later thinking.*
+
+Six things the first version missed, and what I did with each.
+
+1. **It described a finished store and not how a store gets there.** In section 9 a kind declares its fields before anything is written. His norm, in his own hand, is the other way round: a thing is first only called by a name ("Would you add such-and-such to the project's TODO?"), then is a loose markdown file, then loose udon, then schema-controlled, then several files, then a directory, then one record per file, each step "*without changing how it's called / communicated*", and "even *without* specialized tooling … it is *already* better than stalling at TODO.md". The conclusions now have two principles for this: a thing is called by one name from the start, and nothing has to be declared before it can be written.
+
+2. **It split "declared" from "recorded".** A kind, a rule and a reader's requirements are written, change, and are relied on, so by this note's own first two principle lines they are versions like any other. Section 10 filed a change to the model under what step 4 "cannot avoid". The conclusions now treat a change to a declaration as an ordinary change: what was written under the earlier form is still there, is shown as not yet conforming, and can be counted. The feedback quotes him from 2026-07-28 on this: "a purposeful contraction / schema mutation that is *meant* to be an adjudication point".
+
+3. **Its second principle line was true and too coarse.** "Speaks only for what it relied on", read as whole versions, is what vsect 0.1 ran. By the feedback's account of that tool's own review, about 3 of 120 lapsed checks had actually been touched by the change that lapsed them. What carries the weight is what a result observed of what it relied on, and whether a later change is a change for it: computed where there is a normal form (udon's kernel is the one case in these four tracks), judged and recorded where there is not. The line is restated that way.
+
+4. **Its "shared base" was three levels in one table.** What any model is; what any store keeps; what a verisectorium is. I had written that verisectorium is "one library on top" and then put its outlines, readers and questions into the base. Udon's core, the first model in my own order, uses none of them. The conclusions now have three tables. A gate that names its rules is in the first; an outline for a reader is one kind of gate, in the third.
+
+5. **It said how the work stays honest and not what it is for.** The conclusions now open with a purpose, marked as a synthesis of his statements and not his sentence, and the table of the four says what each is for before what it supplies. Each layer's test now includes whether an arriving mind is better off.
+
+6. **Section 10 is a dependency order presented as a build order.** He described these efforts as mutually dependent, each advancing the other a little at a time. The conclusions keep the five rows as what needs what, and say the building is a thin pass through all five on one real body of work. Two further changes there: the written-down base is checked first by replaying records that already exist, and by Alloy second, since formal checking cannot say which counterexamples matter (his "the wrong universe was pushing back", 2026-11-21); and a model lowered to the files a hand-kept verisectorium needs is named as possibly the first useful product, since it needs neither don nor the engine.
+
+Smaller things taken from the feedback's own addendum: section 9's claim 8 (a rename leaves every lookup unchanged) is false for a lookup that works by a test run at the time of use, and is restated for maintained names only; three of the claims may be one known condition (a spike of 2026-11-11 found the model as then written stratified); git, on which every one of his stores already sits, was not mentioned and is now listed as deciding most of don's size.
+
+What I did not take up, and why. The feedback's suggestion that "rest is said per reader" belongs to the verisectorium library and not the base: taken, by moving it there. Its reading that his "store is the authority" is about where authority ends up and not a requirement that a store be fully declared first: I agree and have written the conclusions that way, and it is his to correct. Its section on what each step asks of him: reduced to one line, since the detail is about practice and not the plan.
+
+One caution on weight, which the feedback states of itself: its first, second and fourth points are each built from a handful of his sentences found by search across a year, and it did not read notes 27 or 28, the address theory, or `core/`. And the pattern of this note is now four versions in two days, each corrected by something outside it. I would expect that to continue.
