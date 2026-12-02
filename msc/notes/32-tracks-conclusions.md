@@ -1,169 +1,173 @@
-# Udon, don, Chikara, verisectorium: the conclusions
+# Udon, Don, Chikara, & Verisectorium
 
 > [!NOTE]
-> The distilled plan from `32-2026-12-01-four-tracks-and-an-order.md`, beside this file. That note has the background, who said what, which sources are current and which superseded, what was read and not read, and the reasoning. This one has only where it landed. Written 2026-12-01 by the same Claude Fable 5.2 session, at Joseph's request.
->
-> Revised later the same day after a fresh agent's read of the first version (`32-tracks-conclusions.feedback-1.md`), which found framing the first version had missed. What changed is listed in the dated section at the end of note 32. A proposal: nothing here has been built or run, and Joseph had not read it when it was filed. The purpose statement and principles 1 and 3 are readings of his words gathered across a year by search; he may have moved on from any of them.
+> The distilled plan from `32-2026-12-01-four-tracks-and-an-order.md`
 
-## What it is for
+## What they are for
 
-A mind arriving cold, with a bounded context, is handed the true things it needs with how far to trust each, and adds to them at about the price of writing prose.
+This document proposes the separation of responsibilities and then the implementation sequence or dependencies for «Udon», «Don», «Chikara», and «Verisectorium»; four projects that have been intermingled and have other consumers, but that mutually rely on each other. They are tools that each help develop an affordance that will be particularly useful in agentic contexts. In particular, they serve projects where the projects rely on agents with:
 
-That sentence is a synthesis, not his. It is put together from what he has said each part is for: a verisectorium as "a *solution to 100% agentic turnover in highly complex creation project*"; udon as a notation "we are trying to optimize specifically for agents"; a store where "what are the TODOs for spikes" resolves to "the right thing" at any level of file layout; and his three objectives for the tooling (get a mind to the locus of action; keep its thinking "in the *domain of the problem*, not the tooling"; prevent the easily preventable errors).
+- High turnover;
+- Each agent needing orientation and potentially certification;
+- Each agent being able to work for a short time with bounded context and attention;
+- The project corpus often bigger than what any one context can hold;
+- Language-oriented (therefore prose-oriented) principal communication and thought;
+- Truth determination and Decision adjudication elements;
+- The need to know exactly how far any part can be trusted.
 
-Everything below is in service of it, and a step that leaves an arriving mind no better off has not worked, whatever else it shows.
+Verisectorium is a consumer of the other three and represents a *solution to 100% agentic turnover in highly complex creation project*, Udon is a notation we are trying to optimize specifically for agents, Don (the Udon logical store) is where Udon becomes a true (and somewhat dynamic) database instead of just an adhoc collection of artifacts, and Chikara is the working name for underlying modeling language with some formalisms that facilitate all of the above. There are three general objectives for the tooling as a whole:
 
-## The four things
+1. To get a mind quickly to the locus of action where they can make a difference;
+2. Keep its thinking in the *domain of the problem*, not the tooling; and
+3. Prevent all easily preventable errors.
+
+## The Four Responsibilities
 
 | | What it is | What it is for | What it has to supply to the others |
 |---|---|---|---|
-| **Udon** | A prose-first notation; a text is read into a tree of elements, attributes and text | Structure at the price of prose. If recording something costs more than a sentence, minds write the sentence | When two texts are the same content |
-| **Chikara** | A modeling language (working name), in any syntax at first and in udon later | A thing is said once, loosely at first, and the rest is derived: checks, types, diagrams, the scaffold of a hand-kept store | What a kind, a rule and a gate are; how a model changes while things written under its earlier form still stand |
-| **Don** | A udon document store ("logical udon") | A thing is asked for by name and the right content comes back, at whatever stage of file layout it has reached, assembled for the one asking | Names that keep resolving; every version written; the record; everything computed from them |
-| **Verisectorium** | A way of keeping a body of work true and readable under many arriving minds | Keeps what is handed over true, small, and safe to add to | The model is one library of kinds and questions; its practice is where most of the requirements above were learned |
+| **Udon** | A prose-first notation for typed knowledge;  text representing a tree of elements, attributes, and prose | Structured prose-- between markdown and KDL-- more machine-determined and executable than the former, and more open and fluid than the latter. | Spelling, syntax, structure, with its parser, lexical interpretation, and normalization. |
+| **Chikara** | A domain modeling language, (in an intermediate syntax initially, likely to migrate to udon later) | The domain description can be lowered to various targets for, e.g.,: inconsistency checks, unanticipated implications, static typing, diagrams, the scaffold of a verisectorium, schemas, specs, lexicons, etc. | What a kind, a rule and a gate are; how a model changes while things written under its earlier form still stand; formal guarantees for various assertions important to the others |
+| **Don** | An Udon document store ("logical udon") | Store built with intrinsically Udon data, with RDBMS and Event Sourcing capabilities | Path and query resolution, schema and metastructure beyond single documents and partials, RDBMS & ES guarantees |
+| **Verisectorium** | A way of keeping a body of work true and readable (low entropy) despite high churn. Outline & segments. | The V. schema (ontology) and tooling ensure regular provable consistency and progress toward that V.'s primary truth determinants. Uses are everything from app pipeline to theory to an essay to a language spec, and many more. | An early consumer of the others, it can also be used afterward (or in adhoc ways earlier) to develop and evolve the other three |
 
-Don and Chikara have no repository or file of their own yet.
+## What each is responsible for
 
-## The principles
+Stated as things each one has to do. Items marked *(open)* are proposed and have not been decided.
 
-1. **A thing is called by one name from the start.** What the name reaches may change form and gain structure without the name changing.
-2. **What is written is immutable versions of things that have identity.** Declarations (kinds, rules, what a reader requires) are among them.
-3. **Nothing has to be declared before it can be written.** What is undeclared, or does not conform to what is now declared, is admitted and shown.
-4. **A recorded result says what it observed of what it relied on, and speaks only for that.** Whether a later change is a change for it is computed where there is a normal form, and judged where there is not; the judgment is itself recorded.
-5. **How anything stands is computed from those wherever it can be,** in place of being simply asserted. Where it has to be asserted, the assertion is itself a thing done, on record.
+### Udon
 
-What each one is doing:
+- A text is read into one tree (elements, attributes, prose), the same way by every parser.
+- Two texts that differ only in layout (indentation, line wrapping, the order attributes are written in) are recognized as the same content. This is the normalization.
+- Typed values written in the text are interpreted lexically.
 
-- **1** is his norm for how these things actually grow: a to-do list is first only called "the project's TODO", then is a loose markdown file, then loose udon, then schema-controlled, then split into several files, then a directory, then one record per file, "*without changing how it's called / communicated*". It is also what a rename and a moved file need. A store in which a name stops working when the layout changes has failed at the thing it is for.
-- **2**, with declarations included, makes a change to the model the same sort of event as a change to a piece. A check answered a question as the kind defined it that day.
-- **3** is why markdown and KDL now and udon later, or any syntax now and udon later, are the principle at work and not workarounds. It is also what a schema change looks like from inside: pieces written under the old form are still there, are shown as not yet conforming, and can be counted.
-- **4** replaces the first version's "speaks only for what it relied on". That was true and too coarse. The one tool that has run it (below) silenced about forty checks for each one a change actually bore on.
-- **5** is unchanged.
+Not Udon's: what a tree means, and anything that spans more than one document.
 
-Two limits. For something outside with no version, nothing announces that it moved, so staleness is judged by how likely it is to have changed and how long that use can afford it. And evidence against a piece is deliberately not silenced by a rewrite: it stays as a question on the piece until something other than the repairer answers it.
+#### Important Links
 
-A gate can still refuse. Principle 3 says only that being unfinished, undeclared or not yet conforming is never by itself the reason.
+- `(udon)/msc/notes/2026-11-27-where-things-stand.md`: where the `v2` branch stands. L11–19: the three versions of Part 1 that disagree. L21–28: what is waiting on Joseph. L30–40: what the 2026-11-23 spikes showed.
+- `(udon)/spec/canonical.outline.md`: the spec's outline in six parts. L26–41: Part 1 as outlined (older than the Alloy statement). L43–50: Part 2, the kernel. L63–69: Part 4, schema, empty.
+- `(udon)/spec/alloy-def/core.md` L9–71: the tree in words and as an Alloy model; the most current statement of it. `(udon)/spec/alloy-def/root.md` L81: the open question of what the top of a parse is.
+- `(udon)/DECISIONS.kdl`: every working lean in Joseph's words. L208–212: the six parts. L214–229: complex nodes and the partial. L176–179: why the spec's own files stay markdown and KDL for now.
+- `(udon)/spec/PRAXIS.md` L45: equality of trees stated by what may be observed of them, which is what normalization has to deliver.
+- `(udon)/.archive/v2/spec-lite-0.1.0/`: the earlier spec effort, archived; the source that segments are pulled from. Not read by the session that added this link.
 
-## What the one real run showed
+### Chikara
 
-vsect 0.1 was built on 2026-10-30 on git and markdown and used on the mathematical theory for a sprint of parallel agents. It bound each check to the exact versions it read, so it ran principle 4 in its coarse form. Its store is still live. The totals are from running it on 2026-12-01; the other figures are as the feedback file reports them from the tool's own flow review, which I did not read.
+- A domain is described once: the kinds of things in it, what each contains and what it points at (and how many), and the rules that must hold.
+- That description is lowered to whatever needs it:
+  - Alloy, to find inconsistencies and implications nobody anticipated;
+  - OCaml types, so that ill-shaped data is rejected before anything runs;
+  - diagrams;
+  - schemas (who writes and runs Don's schema is open; see the aside below);
+  - the starting files of a verisectorium (outline, kinds, templates);
+  - lexicons and spec outlines.
+- A change to a description is itself described: the old form and the new form are both stated, so that what was written under the old form can be found and counted.
+- It gives the formal guarantees the others lean on. Two candidates: Udon's tree never has a node inside itself; a binding Don maintains reaches the same thing after a rename.
 
-- 2,259 events on 1,234 records. 94 records have a check recorded; 6 hold now; 336 checks have lapsed and 223 rewordings wait for a second mind. (The store has stood largely untouched for a month, so this is what one sprint left, not a steady state.)
-- Of about 120 lapsed checks a confirmer went through, 3 had actually been touched by the change.
-- Checks recorded by the mind that made the change: 116 confirmed, none broken or narrowed. Checks by another mind: 88 confirmed, 22 broken, 43 narrowed.
+Lowering a description and running what it was lowered to (the Alloy search, the OCaml compile) are Chikara's own acts. Not Chikara's: holding the data.
 
-Three things follow.
+The first thing described in it would be Udon's own tree, which today is kept by hand three times (prose, OCaml types, Alloy) and has drifted.
 
-- **Sameness is for a use.** What made the coarse rule payable in the tool were two things: a record of what a check actually read of what it relied on, and a recorded judgment that a change was not a change for that check. Udon's kernel form is the case where that judgment can be computed. Everywhere else it is a judgment by a second mind.
-- **The rates are what the rule does when it runs.** Lapsing outran confirming. A store that lapses strictly, with no account of how much checking there is to go round, reports honestly that almost nothing is checked.
-- **Who checked cannot be ignored when reading how a piece stands.** Whose evidence counts stays out of the base. But any reading of standing that counts confirmations without separating the maker's own from another mind's is mostly reporting the maker's word.
+#### Important Links
 
-## Three levels, not one base
+- [`31-2026-11-29-what-a-modeling-notation-needs.md`](31-2026-11-29-what-a-modeling-notation-needs.md): the note Joseph pointed at for what Chikara's core would need. L20–115: what SQL, Alloy and types each describe. L117–141: containing against pointing. L143–163: a sketch of the notation. L165–186: lowering, and what the OCaml spike showed. L304–328: when the model changes. L376–384: what must be in the base from the start.
+- [`31-addendum.md`](31-addendum.md) L273–290: what each outside tool supplies and what none does. L292–313: a possible shape for the notation's own semantics.
+- [`13-2026-11-06-thoughts-dsl.md`](13-2026-11-06-thoughts-dsl.md) L41–95: seven kinds of store, each described in a few lines.
+- `(udon)/spec/.kinds/term.kdl`: a schema for one real kind of document, written by hand, read by no tool. The case proposed in the aside below.
+- `(udon)/spec/alloy-def/verify.rb`: an existing lowering, from fenced blocks in markdown to a runnable Alloy model.
+- `(udon)/msc/spikes/2026-11-23-ocaml/README.md`, and `spike-2-udon-ddd-adts/` beside it (`schemas/udon_spec.schema.ud`, `schemas/verisectorium.schema.ud`, `udon2ml.py`): a schema and data written in Udon and lowered to OCaml. The spike's own files were not read by the session that added this link, only its summary.
+- `(rowan)/docs/dev/adr-003-document-schema-first.md` L47–66: one schema as the truth, each store a projection of it. `(rowan)/docs/usr/10-schema-evolution.md` L34–73: a rename stated in the definition.
+- `(verisectorium)/msc/scratch/idiomatic-slice-2026-11-11/`: one slice of a model written by hand in a dozen formal languages. Not read by the session that added this link.
+- `~/.claude/history.jsonl` L24504 (2026-11-27) and L17687 (2026-07-28), local only: Joseph's own statements of what he is after ("the core of most domain modeling"; schema evolution as "an adjudication point").
 
-The first version put these in one table. They are three things, and each of the four above needs a different one.
+> [!ASIDE] Chikara <-> Schema convergence
+> Who is responsible for schemas is open. Joseph's sketch of it, 2026-12-02, in his words and by his own description initial and naive, not discussed and not decided:
+>
+> > "I kind of thought that the lowering and running of various things would be primarily a `chikara` act-- and then kind of thought (not discussed yet-- not decided yet-- just initial naive thinking) that Don would model some things about itself that chikara would check, and that it would also probably create an udon-based schema schema (syntax) that it would be in charge of running etc. but that would probably use chikara tooling / lowering for various aspects of it, depending on how close the schema language and chikara language end up converging or diverging...  ?"
+>
+> Read as three parts:
+>
+> 1. Chikara lowers descriptions and runs the results. What it does not do is hold the data.
+> 2. Don describes some things about itself in Chikara, and Chikara checks them.
+> 3. Don has its own schema syntax, written in Udon, which Don runs, using Chikara's tooling for parts of that to whatever degree the two languages converge.
+>
+> A lean on the third part, from the session that wrote this file, untested: the two would be one language except in one place. A schema that Don runs has to be checkable on every write, quickly, against real documents ("this record has these fields"; "this key is unique in its collection"; "this reference reaches a record of that kind"). A Chikara description can also hold rules that are only worth exploring: statements about a whole world that Alloy can search for a counterexample to within a small bound, and that nobody could check on each write to a large store ("no sequence of changes ever leaves a binding pointing at two things"). So the test for where a statement lives would be whether it can be checked on every write. If it can, it is schema and Don runs it. If it cannot, it stays in Chikara and is checked at design time. On that reading Don's schema language is the runnable part of Chikara, plus whatever is purely about storage.
+>
+> A cheap way to find out: `(udon)/spec/.kinds/term.kdl` is a schema for a real kind of document. Writing that one schema twice, once as a Chikara description and once as what Don would run, would show whether the two are the same text.
 
-**What any model is** (Chikara's subject):
+### Don
 
-| | |
-|---|---|
-| a **kind** | its fields; what it contains and what it points at, with how many |
-| a **rule** | a statement that is true or false of a state |
-| a **gate** | the rules it requires for a change to be admitted, or for a state to count as settled for some purpose |
-| a **shape during change** | "old or new" is what is accepted while a kind is changing; "old and not new" is what remains to bring over |
+- It maintains bindings: each token it keeps pointed at a thing stays pointed at that thing when the files behind it are split, moved or renamed. There are three sorts.
 
-Every one of these is itself written, has versions, and may be absent.
+  | Binding | Example | Reaches |
+  |---|---|---|
+  | a collection's base name | `TODO`, `LEXICON` in some directory | the whole set of records, however many files or subdirectories it is spread over |
+  | a record's key | the `P2389` in `|item[P2389]` | one record |
+  | a field's name | `full_name`, formerly `name` | one attribute of every record of a kind |
 
-**What any store keeps** (don's subject):
+- It resolves a path, which is a chain of such bindings (project, then collection, then record), and a query, which is a test run at the time of asking.
+- It holds the schema and structure that span documents, and checks content against them. Where that schema comes from, and in what language it is written, is open; see the aside under Chikara.
+- It keeps every earlier version retrievable, schemas included, and the changes in order.
+- Several steps can be made to count as one change.
+- *(open)* Content can be written before its schema exists, and content that does not fit a later schema is flagged and counted, not refused. This is what a collection growing from a loose file into schema-controlled records needs. It sits uneasily beside "RDBMS guarantees", where content that breaks a constraint is refused. Which guarantees are meant has to be said.
+- *(open)* Whether Don sits on git. Every store here is already a git repository, and git already keeps earlier versions and work done off to the side. The answer decides most of Don's size.
 
-| | |
-|---|---|
-| a **name** | bound to a thing, with the history of what it was bound to; keeps resolving through renames and changes of layout |
-| a **version** | one written state of one thing, identified by content |
-| the **record** | ordered and only added to; work is done off to the side, can be rewound or abandoned, and rejoins as one logical step |
-| a **recorded result** | what it was about, what it observed of what it relied on, and its outcome |
-| a **sameness judgment** | that two versions do not differ for a named result |
-| an **outside thing** | where it is; its version if it has one; if not, its expected rate of change |
-| computed | the state as of any point; which results still speak; what fails which gate |
+Don has no repository or file of its own yet. Neither does Chikara.
 
-**What a verisectorium adds** (a library written in the first, kept in the second):
+#### Important Links
 
-| | |
-|---|---|
-| two kinds of answer | found out, standing by evidence; decided, standing by whoever is behind it, with what was actually done in deciding and in whose located words |
-| a thing done | a recorded result that also says who or what did it and by what method |
-| a canonical outline | a gate for a reader: who the reader is; what it includes; what it requires, each requirement blocking or only shown; an order; a size limit; who may see |
-| a question | put to a piece by evidence against it; outlasts a rewrite |
-| bringing in | a source accounted for in full; a decision for each chunk |
-| four readings | what has piled up and what is waiting on whom; how each piece stands; how much rests on it; where the work is unsettled for each reader |
-| rest | said per reader: nothing that reader's outline requires as blocking is unsettled |
+- `(arch)/notes/NORMS.md` L4–78, in Joseph's hand: how a named collection grows from a loose file to schema-controlled records in a directory "*without changing how it's called / communicated*". L9–28: one base name, several manifestations. L40–61: the to-do list example.
+- `(udon)/.archive/v2/notebook-sketch-pipeline.md` L7–44, with `notebook-sketch-pipeline.jpg` beside it: his sketch of schemas and a store spec feeding a pipeline that ends in the store. Archived.
+- `(address-theory)/def/def-binding.ud`, `def-match.ud`, `def-scope.ud`, `def-resolution.ud`: what a binding is and who maintains it; reaching things by a test; where names are kept; what a lookup gives back.
+- `(address-theory)/inf/RESULT-AND-MOMENT-2026-10-09.md` L9–21 and L81–89: at which stage a reference is resolved, and who chooses. L3–7: Joseph's remark that names a "don" store. `(address-theory)/inf/jaw-scratch.md` L77: his note on a logical-udon union of a file and a directory.
+- [`31-2026-11-29-what-a-modeling-notation-needs.md`](31-2026-11-29-what-a-modeling-notation-needs.md) L257–286: the store as the authority, with his words. L188–255: event sourcing, and two libraries that do it differently. L342–362: schema against store spec, and what Rowan worked out about stores.
+- `(rowan)/docs/dev/adr-001-store-composition.md` L51–109: a store as a composition of roles. `(rowan)/docs/usr/10-schema-evolution.md`: schema history, branch safety, reading old data through a rename. `(rowan)/docs/msc/commanded-research.md`: Commanded against AshEvents; not read by the session that added this link.
+- `(udon)/.archive/v2/spec-lite-0.1.0/sop/adr/cross-store-links.md` L92 and `one-record-per-file.md` L66: two earlier decisions that name a don store as their reason to reopen.
 
-Udon's own core, the smallest real model, uses only the first table.
+### Verisectorium
 
-One placement is a lean and decides how large don is: I have put "a recorded result with what it observed" in the store, because a generated file and a resolved reference obey it with no verisectorium in sight, and "who, by what method, found out or decided" in the library. If the whole of a thing done belongs to the store, don is most of the engine.
+As in the table. What it needs from the other three, concretely:
 
-Left out at every level on purpose: whose evidence counts and who may decide what. Who did each thing is always recorded.
+- from Udon: a way to write its outline and segments, and normalization, so that a check is not thrown out by a change that altered nothing it read;
+- from Chikara: a language to write its ontology in (its kinds, the questions asked of each, what each outline requires), and the generated starting files;
+- from Don: bindings that hold, earlier versions, and a record of what each check read, so that how a segment stands can be looked up and not typed in.
 
-## The order
+#### Important Links
 
-The five rows are what needs what. They are not five phases to finish in turn. His own description of these efforts is a spiral: one advances a little, which lets the next advance, which helps the first. So the plan is a thin pass through all five on one real body of work, then a thicker one.
+- [`30-2026-11-19-model-in-a-nutshell-after-four-stores.md`](30-2026-11-19-model-in-a-nutshell-after-four-stores.md): the model in its current words. L7–14: the whole in two paragraphs. L48–76: what an arriving mind would be shown. L107–119: outlines and who they are for. L138–157: what is held as fact. L159–178: what is computed, and rest.
+- [`30-addendum.md`](30-addendum.md) L9–42 and L86–109: what the model's general phrases turned into in four real bodies of work. L235–275: things relied on that are outside. L300–332: the model in database terms, with Joseph's correction of that reading.
+- `(verisectorium)/README.md`: what lives where in this repository.
+- `(verisectorium)/.archive/prior-vsect/README.md` and `MATURATION-PLAN.md`: vsect 0.1, the one tool that has run a verisectorium. Its store is live in `(arch)/asf` (run `vsect` there); a review of how it went is at `(arch)/asf/msc/inside-out-2026-10/system-review/vsect-flow-2026-11-02/`. Neither the plan nor the review was read by the session that added this link.
+- [`23-2026-11-10-kernel-synthesis.md`](23-2026-11-10-kernel-synthesis.md) L9–19 and L76–92, and `(verisectorium)/msc/scratch/kernel-2/KERNEL-SPEC.md`: an earlier form of the model built twice, formally. In older words, with rules that have since changed.
+- `(verisectorium)/msc/scratch/vision-2026-11-21/PRIMER.md`: what weighed most in a week of work on the model, and its dead ends.
+- [`32-tracks-conclusions.feedback-1.md`](32-tracks-conclusions.feedback-1.md): a fresh agent's read of an earlier version of this file.
 
-| Layer | Needs | Thinnest first slice | Shows it worked |
-|---|---|---|---|
-| 1. **The model and store levels, written down** | nothing | A page or two: the first two tables above, with the principles. No verisectorium terms in it | Replayed against records that exist (the vsect 0.1 store, udon's decision log, verisectorium's change log): does it say what those records needed said, and what they recorded that never mattered? Then Alloy on the claims below |
-| 2. **Udon Parts 1 to 3** and a parser | nothing | One statement of the core in place of three; a kernel form | A compliant parser; two texts can be said to be the same content |
-| 3. **Chikara** | 1 | Udon's core as a model, lowered to Alloy and OCaml; one real verisectorium's kinds and outlines as a model, lowered to the files a hand-kept store needs (outline, kinds, templates); one change to a kind, written as versions | The generated Alloy and OCaml agree with the hand-written ones; an agent can be pointed at the generated scaffold and work; the change shows what does not yet conform, with a count |
-| 4. **Don** | 1, 2, 3 | One named thing (a project's to-do list or lexicon) that resolves to the right content at each stage of the layout it grows through, with its record beside it | The name never had to change; an arriving agent asks by name and gets what it needs |
-| 5. **The verisectorium engine** | all | The four readings computed for that one body of work | They are true, and a mind arriving cold is better off for them |
+## What depends on what
 
-Four things about building it:
+| | Needs | Can start |
+|---|---|---|
+| Udon's tree, syntax and normalization (spec Parts 1 to 3) and a parser | nothing | now |
+| Chikara, in an intermediate syntax | nothing; its first subject is Udon's tree | now |
+| Chikara lowered to the starting files of a hand-kept verisectorium | Chikara | as soon as Chikara can describe one |
+| Chikara written in Udon; Udon's schema (spec Part 4) | Udon's syntax settled | after Udon Parts 1 to 3 |
+| Don | Udon's parser and normalization; schemas from Chikara | after both exist in a first form |
+| Verisectorium tooling | all three | last; hand-kept verisectoria continue meanwhile |
 
-- **Layer 2 depends on nothing else** and can proceed now.
-- **What layer 1 is checked against matters more than how.** Formal checking finds edge cases without end and cannot say which matter; use says that. Replaying recorded episodes through the page is the nearest thing to use that exists before anything is built. Alloy comes second and is bounded by the claims below.
-- **One product is nearer than the engine.** A model lowered to a hand-keepable verisectorium needs neither don nor the engine, and is close to what he asked for in August 2026: a way, on needing another verisectorium, "to answer some key questions and have it automatically build everything I need so that I can just point agents at it and let loose". It may be the first thing of use to the several dozen he already keeps.
-- **Each slice should need a reaction from him, not an essay.** His understanding becoming written words is the dearest channel in all of this. What worked in November was his reading a phrase and correcting it in a line.
+These lean on each other in both directions, so the work is expected to go round more than once: a thin first version of each, on one real body of work, and then a fuller one.
 
-Chikara moves to udon syntax once udon's Parts 1 to 3 are pinned. Udon's Part 4 (schema) is then Chikara written in udon, with dense rule expressions in code fences.
+## Proposed sequence
 
-## The claims for layer 1
-
-Fixed in advance, so that checking does not grow the vocabulary. Nothing is added that none of these forces.
-
-About any store:
-
-1. The state is a function of the record.
-2. A recorded result is silent exactly when something it observed has changed for it. (The content of this claim is in what "observed" and "changed for it" mean; it is the test of whether a pipeline stage that resolves a reference and a check are one mechanism.)
-3. A lookup through a maintained name gives the same result before and after a rename recorded as a fact. A lookup by a test run at the time of use may not, and that change is shown.
-4. Two attempts off to the side, neither of which observed what the other changed, can both rejoin, in either order, to the same state.
-5. A name resolves to the same thing at every stage of the layout that thing passes through.
-
-About any model:
-
-6. With no rule conditioned on whether something else is settled, what fails each gate has exactly one answer; with one such condition there is a small counterexample.
-7. A fact admitted at a point is never refused by a rule or a kind introduced or changed later; it can only be shown as not conforming.
-8. Something written with no kind declared for it is admitted, shown as undeclared, and can later be brought under a kind without being rewritten.
-
-About the verisectorium library:
-
-9. A confirmation never makes anything newly unsettled.
-10. A question put by evidence against a piece is not closed by a rewrite, and is closed only by something other than whoever made the repair.
-11. Two outlines over the same pieces, with different requirements, are each at rest or not independently, and a requirement marked "shown" never keeps either from rest.
-
-Claims 1, 4, 6 and 9 were shown in an earlier form by two formal builds in November 2026, under rules that have since changed. Claims 4, 6 and 9 may be one condition: a spike of 2026-11-11 found the model as then written was stratified (no rule depends on the absence of something that depends on it), that with that restriction "every program has exactly one answer … and the answer does not depend on the order anything is written in", and that the one decision the choice hangs on is whether a decision may carry a condition.
-
-## What the plan does not cover
-
-- **How the work moves forward.** Nearly everything here is about not losing ground. What makes a body of work advance (new material from the world, the steward's understanding, what an arriving mind brings from its training, room left for others to find things) has no place in it.
-- **How much checking there is to go round**, and what a store should do when lapsing outruns it.
-- **Git.** Every one of his stores is a git repository, and git already keeps immutable versions and work off to the side. Whether don sits on git, beside it or in place of it decides most of don's size.
-- **The address theory as its own track.** It is half of what a model needs to say about pointing, and it is folded into don's row here.
-- **Where Chikara and don live**, and what they are finally called.
+1. **Udon Parts 1 to 3**: one statement of the tree in place of three, the kernel form (which is what normalization produces), the syntax, and a parser.
+2. **Chikara, first slice**, alongside step 1: describe Udon's tree and generate the Alloy and OCaml now kept by hand. It worked if the generated ones agree with the hand-written ones and the hand-written ones can be deleted.
+3. **Chikara, second slice**: describe one real verisectorium and generate its starting files. It worked if an agent can be pointed at the result and work in it. This needs neither Don nor new verisectorium tooling, and may be the first thing of use to the verisectoria that already exist.
+4. **Don, first slice**: one collection (a to-do list or a lexicon) whose base name and record keys keep resolving while it grows from one loose file to schema-controlled records in a directory. It worked if nothing that referred to it had to change.
+5. **Verisectorium tooling** on top: how each segment stands, what is unsettled, and what has piled up, computed for that one body of work.
 
 ## Open
 
-- Whether the three levels are cut in the right places, in particular where a thing done belongs.
-- Whether "found out" and "decided" are the library's, as placed here, or belong lower.
-- Whether "contained by exactly one" is a fact of construction (as in udon's tree) or a declared count; it may simply be both, by level.
-- What a reader is: a person, a role, a task or a moment.
-- Which body of work the first pass should be made on. Udon's spec is the nearest to hand; the verisectorium repository's README names the mathematical theory as the first the model is written for.
-
-**What would show this wrong.** A name that cannot be kept stable through some stage of growth his stores actually go through. A recorded result for which "what it observed" cannot be said more finely than "these whole versions". Replay of the existing records finding that most of what they needed said is outside the first two tables. A model lowered to a hand-kept scaffold that agents cannot work from.
+- Which body of work the first pass is made on. Udon's own spec is nearest to hand.
+- Which RDBMS guarantees Don gives, given that content which does not yet conform may need to be admitted.
+- Whether Don sits on git.
+- Who writes and runs schemas, and how far Don's schema language and Chikara converge (the aside under Chikara).
+- Where the store's own configuration (where things live, when a reference is resolved) is written: in Chikara, or in Don.
+- Where Chikara and Don live.
