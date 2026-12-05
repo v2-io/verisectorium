@@ -1,0 +1,11 @@
+bad-join-as-local    SAT    35
+bad-join-as-local    UNSAT  25
+bad-local-in-join    SAT    26
+bad-local-in-join    UNSAT  34
+bad-some-under-all   SAT    35
+bad-some-under-all   UNSAT  25
+fact-in              UNSAT  60
+fact-lone            UNSAT  60
+fact-no              UNSAT  60
+local                UNSAT  60
+shrinking            UNSAT  60

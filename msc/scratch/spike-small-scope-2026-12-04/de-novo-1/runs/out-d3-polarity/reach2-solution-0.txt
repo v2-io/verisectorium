@@ -1,0 +1,12 @@
+---Trace---
+------State 0 (loop)-------
+univ={Root$0, N$0, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+Int={-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+seq/Int={0, 1}
+String={}
+none={}
+this/Root={Root$0}
+this/N={Root$0, N$0}
+this/N<:r={}
+skolem $reach2_n={N$0}
+

@@ -1,0 +1,3 @@
+
+00. check a16at17                  0    1/1     SAT
+alloy exec -f -c a16at17 -s glucose -o runs/out-d1-a16at17 -t none   3.41s user 0.11s system 122% cpu 2.882 total

@@ -1,0 +1,14 @@
+---Trace---
+------State 0 (loop)-------
+univ={Red$0, Green$0, Blue$0, Yellow$0, Pink$0, Color$0, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+Int={-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+seq/Int={0, 1, 2, 3, 4, 5}
+String={}
+none={}
+this/Red={Red$0}
+this/Green={Green$0}
+this/Blue={Blue$0}
+this/Yellow={Yellow$0}
+this/Pink={Pink$0}
+this/Color={Red$0, Green$0, Blue$0, Yellow$0, Pink$0, Color$0}
+

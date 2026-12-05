@@ -1,0 +1,6 @@
+
+00. check tight3                   0       UNSAT
+01. check wide7                    0       UNSAT
+02. check wide8                    0       UNSAT
+03. check wide8w                   0       UNSAT
+04. run   any8                     0       UNSAT

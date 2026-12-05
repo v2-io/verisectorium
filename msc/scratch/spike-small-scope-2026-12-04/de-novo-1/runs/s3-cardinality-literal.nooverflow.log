@@ -1,0 +1,8 @@
+
+00. check lt6at5                   0       UNSAT
+01. check lt6at6                   0    1/1     SAT
+02. check lt9at3                   0       UNSAT
+03. check lt9at8                   0       UNSAT
+04. check lt9at9                   0       UNSAT
+05. check lt9at8wide               0       UNSAT
+06. check lt9at9wide               0    1/1     SAT

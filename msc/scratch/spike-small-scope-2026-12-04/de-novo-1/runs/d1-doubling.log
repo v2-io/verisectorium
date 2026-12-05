@@ -1,0 +1,23 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+00. check a8at8                    0       UNSAT
+01. check a8at9                    0    1/1     SAT
+02. check a16at16              c
+c Try to adapt solver strategies
+c 
+c Adjusting solver for the SAT Race 2015 (alpha feature)
+c Nothing extreme in this problem, continue with glucose default strategies.
+c
+c last restart ## conflicts  :  19 1557 
+c last restart ## conflicts  :  0 1454 
+c
+c Try to adapt solver strategies
+c 
+c Adjusting solver for the SAT Race 2015 (alpha feature)
+c Nothing extreme in this problem, continue with glucose default strategies.
+c
+
+[a16at16 stopped by its maker at 19:31 MST after 29 minutes 47 seconds without an answer; a16at17 was run alone, see d1-doubling.a16at17-only.log]

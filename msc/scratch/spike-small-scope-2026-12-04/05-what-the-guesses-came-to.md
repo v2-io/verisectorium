@@ -4,9 +4,9 @@
 
 | | guess | what happened | where |
 |---|---|---|---|
-| G0 | with only universal facts and `k` witnesses, scope `k` per signature is enough; a random search finds no exception | No exception in 800 random models. **But the statement was wrong as I first wrote it**: "facts are universal" is not enough. The assertion must also not assert a path (s5c). The corrected statement is `02` §1 | `fuzz.py`, `fuzz_expr.py`, `runs/fuzz-*.txt` |
+| G0 | with only universal facts and `k` witnesses, scope `k` per signature is enough; a random search finds no exception | No exception in 800 random models. **But the statement was wrong as I first wrote it**: "facts are universal" is not enough. The assertion must also not *deny* a path (s5c), since its negation then asserts one. I first wrote this the wrong way round; the independent read caught it. The corrected statement is `02` §1 | `fuzz.py`, `fuzz_expr.py`, `runs/fuzz-*.txt` |
 | G0b | forcing existence and keeping atoms apart are both needed | Held wherever it was met (s1, s2, the expression control arm: 0 misses in 200). Not tested directly | `02` §3 |
-| G0c | three classes: written out, generated, none finite | Held, and was missing one: sizes multiplied down a chain of different signatures (s4), which is the class the literature has a theorem for | `02` §4 |
+| G0c | three classes: written out, generated, none finite | "Written out is linear" is false when a definition is reused (the independent reader's `d1`). And it was missing one class: sizes multiplied down a chain of different signatures (s4), which is the class the literature has a theorem for | `02` §4 |
 | G1 | acyclic, `r.r.r.r in r`: 5 | Held: none at 4, one at 5. With cycles allowed, 2 | s1 |
 | G2 | closure against a three-step unrolling: 4 on a cycle, 5 acyclic | Held | s2 |
 | G3 | `#A < 6` fails at 6; `#A < 9` at default integers gives an error or warning | First half held. **Second half wrong**: no error, no warning; the numeral wraps and `check` reports a counterexample at scope 3 that is not one. The tutorial in `~/src/alloy-tutorial` had already recorded the silent wrap; I read it after writing the guess | s3 |
