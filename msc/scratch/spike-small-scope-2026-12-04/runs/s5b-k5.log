@@ -9,4 +9,23 @@ WARNING: Restricted methods will be blocked in a future release unless native ac
 03. check k3n8                     0    1/1     SAT
 04. check k4n15                    0       UNSAT
 05. check k4n16                    0    1/1     SAT
-06. check k5n32                
+06. check k5n32                    0    1/1     SAT
+07. check k5n31                    0       UNSAT
+c last restart ## conflicts  :  0 6 
+c last restart ## conflicts  :  64 267 
+c last restart ## conflicts  :  227 896 
+c last restart ## conflicts  :  431 5931 
+c
+c Try to adapt solver strategies
+c 
+c Adjusting solver for the SAT Race 2015 (alpha feature)
+c Nothing extreme in this problem, continue with glucose default strategies.
+c
+c last restart ## conflicts  :  1076 40931 
+c
+c Try to adapt solver strategies
+c 
+c Adjusting solver for the SAT Race 2015 (alpha feature)
+c Nothing extreme in this problem, continue with glucose default strategies.
+c
+exit=0 seconds=730

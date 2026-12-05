@@ -30,7 +30,7 @@ Things it does without telling you, each measured here:
 - Sequence length is a separate scope that follows the overall number.
 - Declared constants (`one sig`) are always all present, whatever the scope says.
 
-And one about cost: sixteen steps of a counter in time took about a second; the same sixteen as atoms took from seven seconds to eleven minutes depending on how the model was written; a run at thirty-two had not finished when I wrote this. The size at which a mechanism would show can be past the size at which the tool answers.
+And one about cost: sixteen steps of a counter in time took about a second; the same sixteen as atoms took from seven seconds to eleven minutes depending on how the model was written; the reachable form at thirty-two took about twelve minutes (counterexample at 32, none at 31). The size at which a mechanism would show can be past the size at which the tool answers.
 
 ## From the literature (the agent's report, which I read whole; its sources I mostly did not)
 

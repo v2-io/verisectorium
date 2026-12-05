@@ -1,0 +1,17 @@
+---Trace---
+------State 0 (loop)-------
+univ={Bit$0, Bit$1, Bit$2, Bit$3, Bit$4, Zero$0, Num$0, Num$1, Num$2, Num$3, Num$4, Num$5, Num$6, Num$7, Num$8, Num$9, Num$10, Num$11, Num$12, Num$13, Num$14, Num$15, Num$16, Num$17, Num$18, Num$19, Num$20, Num$21, Num$22, Num$23, Num$24, Num$25, Num$26, Num$27, Num$28, Num$29, Num$30, ordering/Ord$0, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+Int={-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+seq/Int={0, 1, 2, 3}
+String={}
+none={}
+this/Bit={Bit$0, Bit$1, Bit$2, Bit$3, Bit$4}
+this/Zero={Zero$0}
+this/Num={Zero$0, Num$0, Num$1, Num$2, Num$3, Num$4, Num$5, Num$6, Num$7, Num$8, Num$9, Num$10, Num$11, Num$12, Num$13, Num$14, Num$15, Num$16, Num$17, Num$18, Num$19, Num$20, Num$21, Num$22, Num$23, Num$24, Num$25, Num$26, Num$27, Num$28, Num$29, Num$30}
+this/Num<:bits={Num$0->Bit$4, Num$1->Bit$3, Num$2->Bit$3, Num$2->Bit$4, Num$3->Bit$2, Num$4->Bit$2, Num$4->Bit$4, Num$5->Bit$2, Num$5->Bit$3, Num$6->Bit$2, Num$6->Bit$3, Num$6->Bit$4, Num$7->Bit$1, Num$8->Bit$1, Num$8->Bit$4, Num$9->Bit$1, Num$9->Bit$3, Num$10->Bit$1, Num$10->Bit$3, Num$10->Bit$4, Num$11->Bit$1, Num$11->Bit$2, Num$12->Bit$1, Num$12->Bit$2, Num$12->Bit$4, Num$13->Bit$1, Num$13->Bit$2, Num$13->Bit$3, Num$14->Bit$1, Num$14->Bit$2, Num$14->Bit$3, Num$14->Bit$4, Num$15->Bit$0, Num$16->Bit$0, Num$16->Bit$4, Num$17->Bit$0, Num$17->Bit$3, Num$18->Bit$0, Num$18->Bit$3, Num$18->Bit$4, Num$19->Bit$0, Num$19->Bit$2, Num$20->Bit$0, Num$20->Bit$2, Num$20->Bit$4, Num$21->Bit$0, Num$21->Bit$2, Num$21->Bit$3, Num$22->Bit$0, Num$22->Bit$2, Num$22->Bit$3, Num$22->Bit$4, Num$23->Bit$0, Num$23->Bit$1, Num$24->Bit$0, Num$24->Bit$1, Num$24->Bit$4, Num$25->Bit$0, Num$25->Bit$1, Num$25->Bit$3, Num$26->Bit$0, Num$26->Bit$1, Num$26->Bit$3, Num$26->Bit$4, Num$27->Bit$0, Num$27->Bit$1, Num$27->Bit$2, Num$28->Bit$0, Num$28->Bit$1, Num$28->Bit$2, Num$28->Bit$4, Num$29->Bit$0, Num$29->Bit$1, Num$29->Bit$2, Num$29->Bit$3, Num$30->Bit$0, Num$30->Bit$1, Num$30->Bit$2, Num$30->Bit$3, Num$30->Bit$4}
+this/Num<:nxt={Zero$0->Num$15, Num$0->Num$16, Num$1->Num$17, Num$2->Num$18, Num$3->Num$19, Num$4->Num$20, Num$5->Num$21, Num$6->Num$22, Num$7->Num$23, Num$8->Num$24, Num$9->Num$25, Num$10->Num$26, Num$11->Num$27, Num$12->Num$28, Num$13->Num$29, Num$14->Num$30, Num$15->Num$7, Num$16->Num$8, Num$17->Num$9, Num$18->Num$10, Num$19->Num$11, Num$20->Num$12, Num$21->Num$13, Num$22->Num$14, Num$23->Num$3, Num$24->Num$4, Num$25->Num$5, Num$26->Num$6, Num$27->Num$1, Num$28->Num$2, Num$29->Num$0}
+ordering/Ord={ordering/Ord$0}
+ordering/Ord<:First={ordering/Ord$0->Bit$0}
+ordering/Ord<:Next={ordering/Ord$0->Bit$0->Bit$1, ordering/Ord$0->Bit$1->Bit$2, ordering/Ord$0->Bit$2->Bit$3, ordering/Ord$0->Bit$3->Bit$4}
+skolem $k5n32_n={Num$30}
+

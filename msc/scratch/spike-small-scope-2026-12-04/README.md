@@ -25,4 +25,4 @@ Spike #1, this directory: **for each way a model can depart from the case where 
 - `fuzz.py`, `fuzz_expr.py`: random-model tests of the baseline claim. Tallies are in `runs/fuzz-*.txt`. The generated models and their logs (one `.als` and one `.log` each, in `runs/fuzz/`) are on this machine and not committed; the generators are seeded, and the arm, count and seed in each tally's last line reproduce them.
 - Alloy 6.2.0 from Homebrew (`alloy` on the path).
 
-`specimens/s5b-k5.als` (five bits, 32 atoms) was started for timing and had not finished when this was written; its log says how far it got.
+`specimens/s5b-k5.als` (five bits) finished after the first write-up: a counterexample at 32 numbers, none at 31, 730 seconds for the file with glucose.
