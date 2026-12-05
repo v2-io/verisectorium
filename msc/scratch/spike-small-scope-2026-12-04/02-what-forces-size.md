@@ -92,7 +92,7 @@ These are the "tacit knowledge" items. Several were already measured in `~/src/a
 ## 6. What I did not do, and what I am unsure of
 
 - The downward rules for expressions (§1) were tested only over one signature with two fields; the clause arm used two signatures. Nothing tested integers, `one sig` constants, orderings or the `lone`/count-upper-bound rules beyond `all x | lone x.e`.
-- §3 is an argument with supporting runs. A direct test would add an existence-forcing fact *and* a keeping-apart fact to random models and compare miss rates with each alone. Not run.
+- §3 is an argument with supporting runs. One direct test was run afterwards (`fuzz_expr.py`, seed 3, the same 200 models three ways): an existence-forcing fact alone, 0 misses; acyclicity alone, 0; both, 1 (`runs/fuzz/expr-both-3-198.als`). The direction is as claimed and one case in 200 is too few to count as support; random facts of these forms seldom force anything.
 - The cost remarks rest on a handful of timings.
 - Higher-order quantification, and atoms that stand for tuples or sets, are a further way size is forced (the prior Alloy fork paid $2^n$ atoms to say "for every set"; Jackson §5.4.2, relayed). No specimen here.
 - The third direction, counterexamples that are not real at small scope, has one accidental specimen (the numeral) and is otherwise untouched.

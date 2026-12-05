@@ -11,6 +11,8 @@ Assertion: all a,b[,c] | clause, literals:  +/-(a->b in L)  and  +(a->b in M) on
 Claim under test: counterexample at scope k+3  =>  counterexample at scope k  (k = number of variables).
 
 Arm "control" adds one fact from the forms the claim says are NOT safe:  L in M | some M | all x | some x.M
+Arm "apart" adds acyclicity of r+q (itself a fact that survives deleting atoms). Arm "both" adds both;
+with the same seed, "control" and "both" are the same models except for that one fact.
 usage: fuzz_expr.py <arm> <count> <seed>
 """
 import random, subprocess, sys, os, re
@@ -49,7 +51,8 @@ def control():
 def model():
     t = "sig A { r: set A, q: set A }\nsig P in A {}\n"
     for _ in range(rnd.randint(1, 4)): t += f"fact {{ {fact()} }}\n"
-    if arm == "control": t += f"fact {{ {control()} }}\n"
+    if arm in ("control", "both"): t += f"fact {{ {control()} }}\n"
+    if arm in ("apart", "both"): t += "fact { no iden & ^(r + q) }\n"   # keeps forced atoms apart: no cycles at all
     k = rnd.randint(2, 3); vs = "abc"[:k]
     lits = []
     for _ in range(rnd.randint(1, 3)):

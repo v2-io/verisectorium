@@ -1,0 +1,4 @@
+NOTE expr-both-3-198 tight UNSAT wide SAT
+tight=SAT    wide=SAT    85
+tight=UNSAT  wide=SAT    1
+tight=UNSAT  wide=UNSAT  114

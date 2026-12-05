@@ -1,0 +1,2 @@
+tight=SAT    wide=SAT    133
+tight=UNSAT  wide=UNSAT  67
