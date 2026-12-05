@@ -1,0 +1,90 @@
+---Trace---
+------State 0 (loop)-------
+univ={Bit$0, Bit$1, Bit$2, ordering/Ord$0, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+Int={-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+seq/Int={0, 1, 2, 3}
+String={}
+none={}
+this/Bit={Bit$0, Bit$1, Bit$2}
+ordering/Ord={ordering/Ord$0}
+ordering/Ord<:First={ordering/Ord$0->Bit$0}
+ordering/Ord<:Next={ordering/Ord$0->Bit$0->Bit$1, ordering/Ord$0->Bit$1->Bit$2}
+this/On={}
+------State 1-------
+univ={Bit$0, Bit$1, Bit$2, ordering/Ord$0, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+Int={-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+seq/Int={0, 1, 2, 3}
+String={}
+none={}
+this/Bit={Bit$0, Bit$1, Bit$2}
+ordering/Ord={ordering/Ord$0}
+ordering/Ord<:First={ordering/Ord$0->Bit$0}
+ordering/Ord<:Next={ordering/Ord$0->Bit$0->Bit$1, ordering/Ord$0->Bit$1->Bit$2}
+this/On={Bit$0}
+------State 2-------
+univ={Bit$0, Bit$1, Bit$2, ordering/Ord$0, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+Int={-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+seq/Int={0, 1, 2, 3}
+String={}
+none={}
+this/Bit={Bit$0, Bit$1, Bit$2}
+ordering/Ord={ordering/Ord$0}
+ordering/Ord<:First={ordering/Ord$0->Bit$0}
+ordering/Ord<:Next={ordering/Ord$0->Bit$0->Bit$1, ordering/Ord$0->Bit$1->Bit$2}
+this/On={Bit$1}
+------State 3-------
+univ={Bit$0, Bit$1, Bit$2, ordering/Ord$0, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+Int={-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+seq/Int={0, 1, 2, 3}
+String={}
+none={}
+this/Bit={Bit$0, Bit$1, Bit$2}
+ordering/Ord={ordering/Ord$0}
+ordering/Ord<:First={ordering/Ord$0->Bit$0}
+ordering/Ord<:Next={ordering/Ord$0->Bit$0->Bit$1, ordering/Ord$0->Bit$1->Bit$2}
+this/On={Bit$0, Bit$1}
+------State 4-------
+univ={Bit$0, Bit$1, Bit$2, ordering/Ord$0, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+Int={-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+seq/Int={0, 1, 2, 3}
+String={}
+none={}
+this/Bit={Bit$0, Bit$1, Bit$2}
+ordering/Ord={ordering/Ord$0}
+ordering/Ord<:First={ordering/Ord$0->Bit$0}
+ordering/Ord<:Next={ordering/Ord$0->Bit$0->Bit$1, ordering/Ord$0->Bit$1->Bit$2}
+this/On={Bit$2}
+------State 5-------
+univ={Bit$0, Bit$1, Bit$2, ordering/Ord$0, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+Int={-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+seq/Int={0, 1, 2, 3}
+String={}
+none={}
+this/Bit={Bit$0, Bit$1, Bit$2}
+ordering/Ord={ordering/Ord$0}
+ordering/Ord<:First={ordering/Ord$0->Bit$0}
+ordering/Ord<:Next={ordering/Ord$0->Bit$0->Bit$1, ordering/Ord$0->Bit$1->Bit$2}
+this/On={Bit$0, Bit$2}
+------State 6-------
+univ={Bit$0, Bit$1, Bit$2, ordering/Ord$0, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+Int={-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+seq/Int={0, 1, 2, 3}
+String={}
+none={}
+this/Bit={Bit$0, Bit$1, Bit$2}
+ordering/Ord={ordering/Ord$0}
+ordering/Ord<:First={ordering/Ord$0->Bit$0}
+ordering/Ord<:Next={ordering/Ord$0->Bit$0->Bit$1, ordering/Ord$0->Bit$1->Bit$2}
+this/On={Bit$1, Bit$2}
+------State 7-------
+univ={Bit$0, Bit$1, Bit$2, ordering/Ord$0, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+Int={-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+seq/Int={0, 1, 2, 3}
+String={}
+none={}
+this/Bit={Bit$0, Bit$1, Bit$2}
+ordering/Ord={ordering/Ord$0}
+ordering/Ord<:First={ordering/Ord$0->Bit$0}
+ordering/Ord<:Next={ordering/Ord$0->Bit$0->Bit$1, ordering/Ord$0->Bit$1->Bit$2}
+this/On={Bit$0, Bit$1, Bit$2}
+

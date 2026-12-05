@@ -1,0 +1,3 @@
+tight=SAT    wide=SAT    304
+tight=UNSAT  wide=UNSAT  96
+python3 fuzz_expr.py universal 400 2  380.01s user 42.54s system 1117% cpu 37.808 total

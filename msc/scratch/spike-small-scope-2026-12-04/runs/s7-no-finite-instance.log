@@ -1,0 +1,12 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+00. run   any1                     0       UNSAT
+01. run   any4                     0       UNSAT
+02. run   any8                     0       UNSAT
+03. run   any12                    0       UNSAT
+04. check p8                       0       UNSAT
+05. check p12                      0       UNSAT
+exit=0 seconds=3

@@ -1,0 +1,19 @@
+---Trace---
+------State 0 (loop)-------
+univ={Z$0, L1$0, L1$1, L2$0, L2$1, L2$2, L2$3, L3$0, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+Int={-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+seq/Int={0, 1, 2, 3}
+String={}
+none={}
+this/Z={Z$0}
+this/L1={L1$0, L1$1}
+this/L1<:m1={L1$0->Z$0}
+this/L2={L2$0, L2$1, L2$2, L2$3}
+this/L2<:m2={L2$0->L1$1, L2$1->L1$0, L2$2->L1$0, L2$2->L1$1}
+this/L3={L3$0}
+this/L3<:m3={}
+this/L3<:nxt={}
+skolem $small_x={L1$1}
+skolem $small_x'={L2$3}
+skolem $small_z={L3$0}
+

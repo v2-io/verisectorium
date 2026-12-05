@@ -1,0 +1,17 @@
+---Trace---
+------State 0 (loop)-------
+univ={Bit$0, Bit$1, Bit$2, Bit$3, Zero$0, Num$0, Num$1, Num$2, Num$3, Num$4, Num$5, Num$6, Num$7, Num$8, Num$9, Num$10, Num$11, Num$12, Num$13, Num$14, ordering/Ord$0, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+Int={-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+seq/Int={0, 1, 2, 3}
+String={}
+none={}
+this/Bit={Bit$0, Bit$1, Bit$2, Bit$3}
+this/Zero={Zero$0}
+this/Num={Zero$0, Num$0, Num$1, Num$2, Num$3, Num$4, Num$5, Num$6, Num$7, Num$8, Num$9, Num$10, Num$11, Num$12, Num$13, Num$14}
+this/Num<:bits={Num$0->Bit$3, Num$1->Bit$2, Num$2->Bit$2, Num$2->Bit$3, Num$3->Bit$1, Num$4->Bit$1, Num$4->Bit$3, Num$5->Bit$1, Num$5->Bit$2, Num$6->Bit$1, Num$6->Bit$2, Num$6->Bit$3, Num$7->Bit$0, Num$8->Bit$0, Num$8->Bit$3, Num$9->Bit$0, Num$9->Bit$2, Num$10->Bit$0, Num$10->Bit$2, Num$10->Bit$3, Num$11->Bit$0, Num$11->Bit$1, Num$12->Bit$0, Num$12->Bit$1, Num$12->Bit$3, Num$13->Bit$0, Num$13->Bit$1, Num$13->Bit$2, Num$14->Bit$0, Num$14->Bit$1, Num$14->Bit$2, Num$14->Bit$3}
+this/Num<:nxt={Zero$0->Num$7, Num$0->Num$8, Num$1->Num$9, Num$2->Num$10, Num$3->Num$11, Num$4->Num$12, Num$5->Num$13, Num$6->Num$14, Num$7->Num$3, Num$8->Num$4, Num$9->Num$5, Num$10->Num$6, Num$11->Num$1, Num$12->Num$2, Num$13->Num$0}
+ordering/Ord={ordering/Ord$0}
+ordering/Ord<:First={ordering/Ord$0->Bit$0}
+ordering/Ord<:Next={ordering/Ord$0->Bit$0->Bit$1, ordering/Ord$0->Bit$1->Bit$2, ordering/Ord$0->Bit$2->Bit$3}
+skolem $k4n16_n={Num$14}
+

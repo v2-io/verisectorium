@@ -1,0 +1,28 @@
+NOTE control-3-8 tight UNSAT wide SAT
+NOTE control-3-16 tight UNSAT wide SAT
+NOTE control-3-17 tight UNSAT wide SAT
+NOTE control-3-26 tight UNSAT wide SAT
+NOTE control-3-33 tight UNSAT wide SAT
+NOTE control-3-42 tight UNSAT wide SAT
+NOTE control-3-46 tight UNSAT wide SAT
+NOTE control-3-56 tight UNSAT wide SAT
+NOTE control-3-57 tight UNSAT wide SAT
+NOTE control-3-75 tight UNSAT wide SAT
+NOTE control-3-79 tight UNSAT wide SAT
+NOTE control-3-80 tight UNSAT wide SAT
+NOTE control-3-86 tight UNSAT wide SAT
+NOTE control-3-88 tight UNSAT wide SAT
+NOTE control-3-103 tight UNSAT wide SAT
+NOTE control-3-105 tight UNSAT wide SAT
+NOTE control-3-107 tight UNSAT wide SAT
+NOTE control-3-131 tight UNSAT wide SAT
+NOTE control-3-133 tight UNSAT wide SAT
+NOTE control-3-146 tight UNSAT wide SAT
+NOTE control-3-152 tight UNSAT wide SAT
+NOTE control-3-165 tight UNSAT wide SAT
+NOTE control-3-180 tight UNSAT wide SAT
+NOTE control-3-181 tight UNSAT wide SAT
+tight=SAT    wide=SAT    91
+tight=UNSAT  wide=SAT    24
+tight=UNSAT  wide=UNSAT  85
+python3 fuzz.py control 200 3  194.87s user 21.68s system 1123% cpu 19.276 total

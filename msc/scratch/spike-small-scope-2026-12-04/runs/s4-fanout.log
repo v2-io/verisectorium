@@ -1,0 +1,22 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+00. run   any3                     0       UNSAT
+01. check bogus3                   0       UNSAT
+02. run   any7                     0       UNSAT
+03. run   any8                     0    1/1     SAT
+04. check bogus8                   0    1/1     SAT
+Warnings
+  0. line 7, column 34 (7,38), filename=/Users/josephwecker-v2/src/verisectorium/msc/scratch/spike-small-scope-2026-12-04/specimens/s4-fanout.als Implicit in-line conjunction between two formulas:
+((all a | # a.ka = 2)) and ((all b | # b.kb = 2))
+  1. line 7, column 57 (7,61), filename=/Users/josephwecker-v2/src/verisectorium/msc/scratch/spike-small-scope-2026-12-04/specimens/s4-fanout.als Implicit in-line conjunction between two formulas:
+((all b | # b.kb = 2)) and ((all c | # c.kc = 2))
+  2. line 8, column 34 (8,38), filename=/Users/josephwecker-v2/src/verisectorium/msc/scratch/spike-small-scope-2026-12-04/specimens/s4-fanout.als Implicit in-line conjunction between two formulas:
+((all b | lone ka.b)) and ((all c | lone kb.c))
+  3. line 8, column 57 (8,61), filename=/Users/josephwecker-v2/src/verisectorium/msc/scratch/spike-small-scope-2026-12-04/specimens/s4-fanout.als Implicit in-line conjunction between two formulas:
+((all c | lone kb.c)) and ((all d | lone kc.d))
+c last restart ## conflicts  :  26 103 
+c last restart ## conflicts  :  26 103 
+exit=0 seconds=1

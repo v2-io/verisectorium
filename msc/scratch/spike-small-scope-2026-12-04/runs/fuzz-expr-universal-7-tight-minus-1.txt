@@ -1,0 +1,15 @@
+NOTE expr-universal-7-9 tight UNSAT wide SAT
+NOTE expr-universal-7-18 tight UNSAT wide SAT
+NOTE expr-universal-7-55 tight UNSAT wide SAT
+NOTE expr-universal-7-80 tight UNSAT wide SAT
+NOTE expr-universal-7-101 tight UNSAT wide SAT
+NOTE expr-universal-7-111 tight UNSAT wide SAT
+NOTE expr-universal-7-115 tight UNSAT wide SAT
+NOTE expr-universal-7-146 tight UNSAT wide SAT
+NOTE expr-universal-7-149 tight UNSAT wide SAT
+NOTE expr-universal-7-166 tight UNSAT wide SAT
+NOTE expr-universal-7-180 tight UNSAT wide SAT
+NOTE expr-universal-7-184 tight UNSAT wide SAT
+tight=SAT    wide=SAT    148
+tight=UNSAT  wide=SAT    12
+tight=UNSAT  wide=UNSAT  40

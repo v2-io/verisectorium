@@ -1,0 +1,27 @@
+outcomes
+but does it work? tell us the truth!
+                 are small scopes enough?
+20                           20                           20
+
+15                           15                           15
+
+10                           10                           10                               bugs
+ 5                            5                            5
+
+ 0                            0                            0
+     0   1   2   3   4   5        0   1   2   3   4   5        0   1     2   3     4   5
+             scope                    bit width                        unrolling
+
+
+analysis of KOA voting code
+19 methods violating specs
+how many bugs found in scope of k?
+[Greg Dennis, 2008]
+         most bugs in small scopes?
+yes, but two caveats
+integers are nasty: ‘special’ semantics
+trace length must be set higher
+why traces are tricky
+in scope 5, call-user has ⩽ 25 pairs
+can check an operation on 225 pre-states
+but if initially empty, 25 steps to populate?

@@ -1,0 +1,15 @@
+---Trace---
+------State 0 (loop)-------
+univ={Bit$0, Bit$1, Bit$2, Num$0, Num$1, ordering/Ord$0, -8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+Int={-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7}
+seq/Int={0, 1, 2, 3}
+String={}
+none={}
+this/Bit={Bit$0, Bit$1, Bit$2}
+this/Num={Num$0, Num$1}
+this/Num<:bits={Num$1->Bit$0, Num$1->Bit$1, Num$1->Bit$2}
+this/Num<:step={}
+ordering/Ord={ordering/Ord$0}
+ordering/Ord<:First={ordering/Ord$0->Bit$0}
+ordering/Ord<:Next={ordering/Ord$0->Bit$0->Bit$1, ordering/Ord$0->Bit$1->Bit$2}
+
