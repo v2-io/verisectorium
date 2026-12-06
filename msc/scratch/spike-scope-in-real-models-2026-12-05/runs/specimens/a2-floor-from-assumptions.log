@@ -1,0 +1,31 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+00. check bare3                    0    1/1     SAT
+01. check bare2                    0       UNSAT
+02. check assumed3                 0       UNSAT
+03. check assumed4                 0    1/1     SAT
+04. check assumed_4Track_1Signal     0    1/1     SAT
+05. check assumed_4Track_0Signal     0       UNSAT
+06. run   refCanFail2              0    1/1     SAT
+07. run   refCanFail3              0    1/1     SAT
+08. run   refCanFail4              0    1/1     SAT
+Warnings
+  0. line 8, column 23 (8,26), filename=/Users/josephwecker-v2/src/verisectorium/msc/scratch/spike-scope-in-real-models-2026-12-05/specimens/a2-floor-from-assumptions.als Implicit in-line conjunction between two formulas:
+(some Entry) and (some Exit)
+  1. line 15, column 41 (15,44), filename=/Users/josephwecker-v2/src/verisectorium/msc/scratch/spike-scope-in-real-models-2026-12-05/specimens/a2-floor-from-assumptions.als Implicit in-line conjunction between two formulas:
+((all t | t !in t.succs)) and ((all t1,t2 | t2 in t1.succs => t1 !in t2.succs))
+c last restart ## conflicts  :  24 96 
+c last restart ## conflicts  :  1 106 
+c last restart ## conflicts  :  22 161 
+c last restart ## conflicts  :  0 181 
+c last restart ## conflicts  :  12 119 
+c last restart ## conflicts  :  0 119 
+c last restart ## conflicts  :  2 28 
+c last restart ## conflicts  :  0 31 
+c last restart ## conflicts  :  7 67 
+c last restart ## conflicts  :  1 92 
+c last restart ## conflicts  :  10 126 
+c last restart ## conflicts  :  0 168 

@@ -1,0 +1,19 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+00. check bare2                    0    1/1     SAT
+01. check assumed2                 0       UNSAT
+02. check assumed3                 0    1/1     SAT
+03. check assumed_3Person_only     0    1/1     SAT
+04. check assumed_2Person          0       UNSAT
+Warning
+  0. line 15, column 58 (15,62), filename=/Users/josephwecker-v2/src/verisectorium/msc/scratch/spike-scope-in-real-models-2026-12-05/specimens/a4-accepted-at-2-wrong-at-3.als Implicit in-line conjunction between two formulas:
+((all p | some Person <: projects.p)) and ((all p | Person <: projects.p in Student))
+c last restart ## conflicts  :  11 70 
+c last restart ## conflicts  :  0 75 
+c last restart ## conflicts  :  103 198 
+c last restart ## conflicts  :  0 202 
+c last restart ## conflicts  :  3 23 
+c last restart ## conflicts  :  5 23 

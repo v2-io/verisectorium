@@ -1,0 +1,224 @@
+commands at authored scope: {'check 0': 390, 'check 1': 95, 'check error': 4, 'check timeout': 18, 'run 0': 100, 'run 1': 509, 'run None': 54, 'run error': 8, 'run timeout': 13}
+
+## checks that fail at their authored scope, shrunk
+- arepair/experiments/realbugs/addrFaulty.als :: Check lookupEndsInAddr for 4
+      -> Check lookupEndsInAddr for 1   top-level atoms in the instance found: 2
+- arepair/experiments/realbugs/bemplFaulty.als :: Check no_thief_in_seclab
+      -> Check no_thief_in_seclab for 1   top-level atoms in the instance found: 3
+- arepair/experiments/realbugs/gradeFaulty.als :: Check NoOneCanGradeTheirOwnAssignment
+      -> Check NoOneCanGradeTheirOwnAssignment for 2   top-level atoms in the instance found: 6
+- arepair/experiments/realbugs/otherFaulty.als :: Check no_thief_in_seclab
+      -> Check no_thief_in_seclab for 3   top-level atoms in the instance found: 5
+- expert/3zltn65gds66b6f4q3lvbtgdkb6snmuu-alloy/fullsub.als :: Check SameFinalStates for 6 int, 2 Mesh, 3 Triangle, 5 Vertex, 12 State, 6 F, 6 S
+      -> Check SameFinalStates for 6 int, 0 Mesh, 2 Triangle, 4 Vertex, 0 State, 6 F, 6 S   top-level atoms in the instance found: 28
+- expert/3zltn65gds66b6f4q3lvbtgdkb6snmuu-alloy/fullsub.als :: Check SameFinalStates3 for 6 int, 2 Mesh, 2 Triangle, 4 Vertex, 12 State, 6 F, 6 S
+      -> Check SameFinalStates3 for 6 int, 0 Mesh, 2 Triangle, 4 Vertex, 0 State, 6 F, 6 S   top-level atoms in the instance found: 28
+- expert/3zltn65gds66b6f4q3lvbtgdkb6snmuu-alloy/fullsub.als :: Check SameFinalStates4 for 6 int, 2 Mesh, 2 Triangle, 4 Vertex, 12 State, 6 F, 6 S
+      -> Check SameFinalStates4 for 6 int, 0 Mesh, 2 Triangle, 4 Vertex, 0 State, 6 F, 6 S   top-level atoms in the instance found: 28
+- expert/7d25ioxqmue65lp6ntzz735gpbg4fmgq-amazon-snapshot-spec/textbookSnapshotIsolation.als :: Check check$1 for 2 but 13 Time, 3 TxnId, 2 Key
+      -> Check check$1 for 0 but 13 Time, 3 TxnId, 2 Key   top-level atoms in the instance found: 20
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Algorithms/RedBlackTree/redblacktree.als :: Check check$2 for 2 but 5 int, exactly 10 Node
+      -> Check check$2 for 0 but 5 int, exactly 3 Node   top-level atoms in the instance found: 6
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Algorithms/RingLeader/ring.als :: Check BadLiveness for 3 but 10 Time
+      -> Check BadLiveness for 1 but 0 Time   top-level atoms in the instance found: 5
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Algorithms/SpanningTree/span_tree.als :: Check BadLiveness for 3 but 10 State
+      -> Check BadLiveness for 2 but 1 State   top-level atoms in the instance found: 7
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/CaseStudies/OLAPUsagePrefs/OLAPUsagePrefs.als :: Check CheckRules for 8 but 4 Table, exactly 5 Field, exactly 32 SubsetFields
+      -> Check CheckRules for 0 but 1 Table, exactly 2 Field, exactly 0 SubsetFields   top-level atoms in the instance found: 8
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/CaseStudies/PTCRISync/ptcris_v0_1_0.als :: Check hippocratic for 6 but 2 State
+      -> Check hippocratic for 4 but 2 State   top-level atoms in the instance found: 29
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/CaseStudies/PTCRISync/ptcris_v0_3_0.als :: Check deterministic_export for 3 but 3 ORCID, 1 PTCris, 5 Output
+      -> Check deterministic_export for 0 but 3 ORCID, 1 PTCris, 0 Output   top-level atoms in the instance found: 37
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/CaseStudies/PTCRISync/ptcris_v0_3_0.als :: Check export_incorrect for 1 but 2 ORCID, 1 PTCris, 3 Output
+      -> Check export_incorrect for 0 but 2 ORCID, 1 PTCris, 0 Output   top-level atoms in the instance found: 36
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/CaseStudies/PTCRISync/ptcris_v0_2_0.als :: Check hippocratic for 4 but 2 State
+      -> Check hippocratic for 4 but 2 State   top-level atoms in the instance found: 27
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/CaseStudies/PTCRISync/ptcris_v0_4_0.als :: Check deterministic_export for 3 but 3 ORCID, 1 PTCris, 5 Output
+      -> Check deterministic_export for 0 but 3 ORCID, 1 PTCris, 0 Output   top-level atoms in the instance found: 44
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/CaseStudies/PTCRISync/ptcris_v0_4_0.als :: Check export_scope for 4 but 2 ORCID, 1 PTCris, 8 Output
+      -> (shrink incomplete)   top-level atoms in the instance found: None  (incomplete)
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/CaseStudies/PTCRISync/ptcris_v0_4_0.als :: Check export_incorrect for 1 but 2 ORCID, 1 PTCris, 3 Output
+      -> Check export_incorrect for 0 but 2 ORCID, 1 PTCris, 0 Output   top-level atoms in the instance found: 43
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/CaseStudies/PTCRISync/ptcris_v0_4_3.als :: Check hippocratic_import for 7 but 1 ORCID, 2 PTCris, 5 Work, 5 Production, 3 Notification, 3 Group
+      -> Check hippocratic_import for 0 but 1 ORCID, 2 PTCris, 5 Work, 5 Production, 3 Notification, 3 Group   top-level atoms in the instance found: 45
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/CaseStudies/PTCRISync/ptcris_v0_4_3.als :: Check hippocratic_sync for 8 but 2 ORCID, 2 PTCris, 6 Work, 6 Production, 3 Notification, 3 Group
+      -> (shrink incomplete)   top-level atoms in the instance found: None  (incomplete)
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/CaseStudies/PTCRISync/ptcris_v0_4_3.als :: Check deterministic_export for 7 but 3 ORCID, 1 PTCris, 5 Work, 4 Production, 3 Notification, 3 Group
+      -> Check deterministic_export for 0 but 3 ORCID, 1 PTCris, 0 Work, 0 Production, 0 Notification, 0 Group   top-level atoms in the instance found: 43
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/CaseStudies/PTCRISync/ptcris_v0_4_3.als :: Check deterministic_sync for 8 but 3 ORCID, 3 PTCris, 6 Work, 6 Production, 4 Notification, 4 Group
+      -> Check deterministic_sync for 0 but 3 ORCID, 3 PTCris, 0 Work, 0 Production, 0 Notification, 0 Group   top-level atoms in the instance found: 45
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/CaseStudies/PTCRISync/ptcris_v0_4_3.als :: Check export_incorrect for 3 but 2 ORCID, 1 PTCris, 3 Work, 3 Production, 3 Notification, 2 Group
+      -> Check export_incorrect for 0 but 2 ORCID, 1 PTCris, 0 Work, 0 Production, 0 Notification, 0 Group   top-level atoms in the instance found: 42
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/FM2CF/fm2cfs.als :: Check R_1_good for exactly 3 Class1, exactly 3 Class2, exactly 4 Feature, exactly 4 String
+      -> Check R_1_good for exactly 0 Class1, exactly 0 Class2, exactly 1 Feature, exactly 1 String   top-level atoms in the instance found: 1
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/FM2CF/fm2cfs.als :: Check check$8 for exactly 0 Class1, exactly 0 Class2, exactly 1 Feature, exactly 10 String
+      -> Check check$8 for exactly 0 Class1, exactly 0 Class2, exactly 1 Feature, exactly 1 String   top-level atoms in the instance found: 1
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check O1 for 0 but 5 State, 5 Event expect 1
+      -> Check O1 for 0 but 2 State, 2 Event expect 1   top-level atoms in the instance found: 27
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check T1 for 0 but 9 State, 9 Event expect 1
+      -> Check T1 for 0 but 6 State, 6 Event expect 1   top-level atoms in the instance found: 35
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check X1 for 0 but 9 State, 9 Event expect 1
+      -> Check X1 for 0 but 7 State, 7 Event expect 1   top-level atoms in the instance found: 37
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check EO1 for 0 but 9 State, 9 Event expect 1
+      -> Check EO1 for 0 but 2 State, 2 Event expect 1   top-level atoms in the instance found: 27
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check A1 for 0 but 9 State, 9 Event expect 1
+      -> Check A1 for 0 but 2 State, 2 Event expect 1   top-level atoms in the instance found: 27
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check A1"" for 0 but 9 State, 9 Event expect 1
+      -> Check A1"" for 0 but 2 State, 2 Event expect 1   top-level atoms in the instance found: 27
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check E2 for 0 but 9 State, 9 Event expect 1
+      -> Check E2 for 0 but 4 State, 4 Event expect 1   top-level atoms in the instance found: 31
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check O2 for 0 but 9 State, 9 Event expect 1
+      -> Check O2 for 0 but 2 State, 2 Event expect 1   top-level atoms in the instance found: 27
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check X2 for 0 but 9 State, 9 Event expect 1
+      -> Check X2 for 0 but 7 State, 7 Event expect 1   top-level atoms in the instance found: 37
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check EO2 for 0 but 9 State, 9 Event expect 1
+      -> Check EO2 for 0 but 2 State, 2 Event expect 1   top-level atoms in the instance found: 27
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check A2 for 0 but 9 State, 9 Event expect 1
+      -> Check A2 for 0 but 2 State, 2 Event expect 1   top-level atoms in the instance found: 27
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check E3a for 0 but 9 State, 9 Event expect 1
+      -> Check E3a for 0 but 4 State, 4 Event expect 1   top-level atoms in the instance found: 31
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check O3a for 0 but 9 State, 9 Event expect 1
+      -> Check O3a for 0 but 4 State, 4 Event expect 1   top-level atoms in the instance found: 31
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check T3a for 0 but 9 State, 9 Event expect 1
+      -> Check T3a for 0 but 9 State, 9 Event expect 1   top-level atoms in the instance found: 41
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check X3a for 0 but 9 State, 9 Event
+      -> Check X3a for 0 but 9 State, 9 Event   top-level atoms in the instance found: 41
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check EO3a for 0 but 9 State, 9 Event expect 1
+      -> Check EO3a for 0 but 4 State, 4 Event expect 1   top-level atoms in the instance found: 31
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check A3a for 0 but 9 State, 9 Event expect 1
+      -> Check A3a for 0 but 4 State, 4 Event expect 1   top-level atoms in the instance found: 31
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/HotelLocking_fixcfg/hotel_s2.als :: Check BadSafety for 0 but 20 Time
+      -> Check BadSafety for 0 but 5 Time   top-level atoms in the instance found: 20
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/HotelLocking_fixcfg/hotel_s1.als :: Check BadSafety for 0 but 20 Time
+      -> Check BadSafety for 0 but 5 Time   top-level atoms in the instance found: 18
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/HotelLocking_fixcfg/hotel_s3.als :: Check BadSafety for 0 but 20 Time
+      -> Check BadSafety for 0 but 5 Time   top-level atoms in the instance found: 20
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/HotelLocking_fixcfg/hotel_s5.als :: Check BadSafety for 0 but 20 Time
+      -> Check BadSafety for 0 but 5 Time   top-level atoms in the instance found: 19
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/HotelLocking_fixcfg/hotel_s4.als :: Check BadSafety for 0 but 20 Time
+      -> Check BadSafety for 0 but 5 Time   top-level atoms in the instance found: 17
+- expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/HotelLocking/HotelVar.als :: Check BadSafety for 5 but 20 Time
+      -> Check BadSafety for 3 but 5 Time   top-level atoms in the instance found: 14
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/algorithms/distributed-hashtable/chord.als :: Check FPisActive for 3 but 1 State expect 1
+      -> Check FPisActive for 2 but 1 State expect 1   top-level atoms in the instance found: 7
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/algorithms/distributed-hashtable/chord.als :: Check SameFP for 3 but 1 State expect 1
+      -> Check SameFP for 2 but 1 State expect 1   top-level atoms in the instance found: 7
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/algorithms/distributed-hashtable/chord.als :: Check FindSuccessorWorks for 3 but 1 State expect 1
+      -> Check FindSuccessorWorks for 2 but 1 State expect 1   top-level atoms in the instance found: 6
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/algorithms/distributed-hashtable/chordbugmodel.als :: Check StrongerFindSuccessorWorks for 4 but 1 State expect 1
+      -> Check StrongerFindSuccessorWorks for 2 but 1 State expect 1   top-level atoms in the instance found: 7
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/algorithms/mapping/view-backing.als :: Check zippishOK for 6 but 8 State, 3 ViewType expect 1
+      -> Check zippishOK for 6 but 8 State, 0 ViewType expect 1   top-level atoms in the instance found: 24
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/algorithms/ring-orientation/stable-orient-ring.als :: Check Closure for 1 but 2 Tick, 2 Bool, 3 Process expect 1
+      -> Check Closure for 0 but 2 Tick, 0 Bool, 3 Process expect 1   top-level atoms in the instance found: 8
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/logic/syllogism/syllogism.als :: Check check$2 for 5 Men
+      -> Check check$2 for 1 Men   top-level atoms in the instance found: 2
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/models/file-system/file_system.als :: Check check$1 for 5 expect 1
+      -> Check check$1 for 2 expect 1   top-level atoms in the instance found: 6
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/models/firewire/firewire.als :: Check OneEventuallyElected for 7 Op, 2 Msg, 3 Node, 6 Link, 3 Queue, 9 State expect 1
+      -> Check OneEventuallyElected for 0 Op, 0 Msg, 1 Node, 0 Link, 0 Queue, 1 State expect 1   top-level atoms in the instance found: 12
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/models/logic/philosophers.als :: Check Liveliness for 15 but 4 int, exactly 4 P, 4 Fork
+      -> Check Liveliness for 2 but 4 int, exactly 1 P, 1 Fork   top-level atoms in the instance found: 5
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/models/transport/railway.als :: Check PolicyWorks for 2 Train, 1 GateState, 2 TrainState, 4 Seg expect 1
+      -> Check PolicyWorks for 2 Train, 1 GateState, 2 TrainState, 4 Seg expect 1   top-level atoms in the instance found: 9
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/models/typography/paragraph-numbering.als :: Check AddNeverReduces for 5 expect 1
+      -> Check AddNeverReduces for 2 expect 1   top-level atoms in the instance found: 5
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/paper-examples/jackson-cacm-2019/origin-tracking.als :: Check check$2 for 5
+      -> Check check$2 for 5   top-level atoms in the instance found: 10
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/simple-models/books/birthday.als :: Check DelIsUndo for 3 but 2 BirthdayBook expect 1
+      -> Check DelIsUndo for 1 but 2 BirthdayBook expect 1   top-level atoms in the instance found: 4
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/appendixA/closure.als :: Check Equivalence for 3
+      -> Check Equivalence for 0   top-level atoms in the instance found: 0
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/appendixE/p300-hotel.als :: Check NoIntruder for 3 but 6 Time, 1 Room, 2 Guest
+      -> Check NoIntruder for 2 but 6 Time, 1 Room, 2 Guest   top-level atoms in the instance found: 15
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/appendixE/p303-hotel.als :: Check NoIntruder for 4 but 7 Time, 1 Room, 2 Guest
+      -> Check NoIntruder for 4 but 7 Time, 1 Room, 2 Guest   top-level atoms in the instance found: 20
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter2/addressBook1g.als :: Check delUndoesAdd for 3
+      -> Check delUndoesAdd for 2   top-level atoms in the instance found: 5
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter2/addressBook2e.als :: Check addLocal for 3 but 2 Book
+      -> Check addLocal for 3 but 2 Book   top-level atoms in the instance found: 5
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter2/addressBook2e.als :: Check lookupYields for 4 but 1 Book
+      -> Check lookupYields for 2 but 1 Book   top-level atoms in the instance found: 3
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter2/addressBook3b.als :: Check lookupYields for 3 but 4 Book
+      -> Check lookupYields for 2 but 2 Book   top-level atoms in the instance found: 5
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter2/addressBook3c.als :: Check lookupYields for 3 but 4 Book
+      -> Check lookupYields for 3 but 4 Book   top-level atoms in the instance found: 8
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter4/filesystem.als :: Check RootTop
+      -> Check RootTop for 0   top-level atoms in the instance found: 1
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter5/addressBook.als :: Check addLocal for 3 but 2 Book
+      -> Check addLocal for 3 but 2 Book   top-level atoms in the instance found: 5
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter5/sets1.als :: Check Closed
+      -> Check Closed for 2   top-level atoms in the instance found: 4
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter6/hotel1.als :: Check NoBadEntry for 3 but 2 Room, 2 Guest, 5 Time
+      -> Check NoBadEntry for 3 but 1 Room, 2 Guest, 5 Time   top-level atoms in the instance found: 14
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter6/hotel2.als :: Check NoBadEntry for 3 but 2 Room, 2 Guest, 5 Time
+      -> Check NoBadEntry for 3 but 1 Room, 2 Guest, 5 Time   top-level atoms in the instance found: 14
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter6/hotel2.als :: Check NoBadEntry for 3 but 3 Room, 3 Guest, 7 Time
+      -> Check NoBadEntry for 3 but 1 Room, 2 Guest, 5 Time   top-level atoms in the instance found: 14
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter6/hotel2.als :: Check NoBadEntry for 5 but 3 Room, 3 Guest, 9 Time
+      -> Check NoBadEntry for 3 but 1 Room, 2 Guest, 5 Time   top-level atoms in the instance found: 14
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter6/hotel3.als :: Check NoBadEntry for 5 but 3 Room, 3 Guest, 5 Time, 4 Event
+      -> Check NoBadEntry for 3 but 1 Room, 2 Guest, 5 Time, 4 Event   top-level atoms in the instance found: 18
+- expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter6/ringElection1.als :: Check AtLeastOneElected for 3 Process, 7 Time
+      -> Check AtLeastOneElected for 1 Process, 1 Time   top-level atoms in the instance found: 4
+- wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/addressBook.als :: Check addLocal for 3 but 2 Book
+      -> Check addLocal for 3 but 2 Book   top-level atoms in the instance found: 5
+- wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/addressBook1g.als :: Check delUndoesAdd for 3
+      -> Check delUndoesAdd for 2   top-level atoms in the instance found: 5
+- wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/addressBook2e.als :: Check addLocal for 3 but 2 Book
+      -> Check addLocal for 3 but 2 Book   top-level atoms in the instance found: 5
+- wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/addressBook2e.als :: Check lookupYields for 4 but 1 Book
+      -> Check lookupYields for 2 but 1 Book   top-level atoms in the instance found: 3
+- wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/addressBook3b.als :: Check lookupYields for 3 but 4 Book
+      -> Check lookupYields for 2 but 2 Book   top-level atoms in the instance found: 5
+- wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/addressBook3c.als :: Check lookupYields for 3 but 4 Book
+      -> Check lookupYields for 3 but 4 Book   top-level atoms in the instance found: 8
+- wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/closure.als :: Check Equivalence for 3
+      -> Check Equivalence for 0   top-level atoms in the instance found: 0
+- wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/filesystem.als :: Check RootTop
+      -> Check RootTop for 0   top-level atoms in the instance found: 1
+- wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/hotel1.als :: Check NoBadEntry for 3 but 2 Room, 2 Guest, 5 Time
+      -> Check NoBadEntry for 3 but 1 Room, 2 Guest, 5 Time   top-level atoms in the instance found: 14
+- wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/hotel2.als :: Check NoBadEntry for 3 but 2 Room, 2 Guest, 5 Time
+      -> Check NoBadEntry for 3 but 1 Room, 2 Guest, 5 Time   top-level atoms in the instance found: 14
+- wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/hotel2.als :: Check NoBadEntry for 3 but 3 Room, 3 Guest, 7 Time
+      -> Check NoBadEntry for 3 but 1 Room, 2 Guest, 5 Time   top-level atoms in the instance found: 14
+- wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/hotel2.als :: Check NoBadEntry for 5 but 3 Room, 3 Guest, 9 Time
+      -> Check NoBadEntry for 3 but 1 Room, 2 Guest, 5 Time   top-level atoms in the instance found: 14
+- wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/hotel3.als :: Check NoBadEntry for 5 but 3 Room, 3 Guest, 5 Time, 4 Event
+      -> Check NoBadEntry for 3 but 1 Room, 2 Guest, 5 Time, 4 Event   top-level atoms in the instance found: 18
+- wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/ringElection1.als :: Check AtLeastOneElected for 3 Process, 7 Time
+      -> Check AtLeastOneElected for 1 Process, 1 Time   top-level atoms in the instance found: 4
+- wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/sets1.als :: Check Closed
+      -> Check Closed for 2   top-level atoms in the instance found: 4
+failing checks: 95
+largest atom-scope number in the authored command: [(3, 23), (4, 11), (5, 13), (6, 2), (7, 7), (8, 4), (9, 19), (10, 4), (12, 3), (13, 1), (15, 1), (20, 6), (32, 1)]
+largest atom-scope number after shrinking:         [(0, 4), (1, 9), (2, 29), (3, 11), (4, 10), (5, 18), (6, 5), (7, 3), (8, 1), (9, 2), (13, 1), (None, 2)]
+
+## checks that pass at their authored scope and fail when scopes are raised
+- [a+1] expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/CaseStudies/PTCRISync/ptcris_v0_1_0.als :: Check deterministic for 3 but 3 State  ->  Check deterministic for 4 but 4 State
+- [a+1] expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/CaseStudies/PTCRISync/ptcris_v0_2_0.als :: Check deterministic for 3 but 3 State  ->  Check deterministic for 4 but 4 State
+- [a+3] expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check I3a for 0 but 9 State, 9 Event expect 1  ->  Check I3a for 3 but 12 State, 12 Event expect 1
+- [a+2] expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/ElevatorSPL/elevator_spl_events.als :: Check P3a for 0 but 9 State, 9 Event  ->  Check P3a for 2 but 11 State, 11 Event
+- [a+1] expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/algorithms/election/stable_ringlead.als :: Check CMustConverge for 3 but 4 State expect 0  ->  Check CMustConverge for 4 but 5 State expect 0
+- [a+1] expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/models/firewire/firewire.als :: Check NoOverflow for 7 Op, 2 Msg, 3 Node, 6 Link, 5 Queue, 9 State expect 0  ->  Check NoOverflow for 8 Op, 3 Msg, 4 Node, 7 Link, 6 Queue, 10 State expect 0
+- [a+1] expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/models/firewire/firewire.als :: Check AtMostOneElected for 7 Op, 2 Msg, 3 Node, 6 Link, 3 Queue, 9 State expect 0  ->  Check AtMostOneElected for 8 Op, 3 Msg, 4 Node, 7 Link, 4 Queue, 10 State expect 0
+- [a+1] expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/puzzles/prisoner-room-visit/prisoner.als :: Check TypeOK for 3 Prisoner, 12 State  ->  Check TypeOK for 4 Prisoner, 13 State
+- [a+1] expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/appendixE/p303-hotel.als :: Check NoIntruder for 3 but 6 Time, 1 Room, 2 Guest  ->  Check NoIntruder for 4 but 7 Time, 2 Room, 3 Guest
+- [a+1] expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter2/addressBook3b.als :: Check addLocal for 3 but 2 Book  ->  Check addLocal for 4 but 3 Book
+- [a+2] expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter2/addressBook3d.als :: Check addLocal for 3 but 2 Book  ->  Check addLocal for 5 but 4 Book
+- [a+2] expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter2/addressBook3c.als :: Check addLocal for 3 but 2 Book  ->  Check addLocal for 5 but 4 Book
+- [a+1] expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter6/ringElection2.als :: Check AtLeastOneElected for 3 Process, 7 Time  ->  Check AtLeastOneElected for 4 Process, 8 Time
+- [a+1] wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/addressBook3b.als :: Check addLocal for 3 but 2 Book  ->  Check addLocal for 4 but 3 Book
+- [a+2] wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/addressBook3c.als :: Check addLocal for 3 but 2 Book  ->  Check addLocal for 5 but 4 Book
+- [a+2] wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/addressBook3d.als :: Check addLocal for 3 but 2 Book  ->  Check addLocal for 5 but 4 Book
+- [a+1] wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/ringElection2.als :: Check AtLeastOneElected for 3 Process, 7 Time  ->  Check AtLeastOneElected for 4 Process, 8 Time
+- [a+1] wf-watform-models/2020-bandali-thesis/landing-gear/alloy/ref0.als :: Check R11_bis  ->  Check R11_bis for 4
+- [a+3] wf-watform-models/2020-bandali-thesis/landing-gear/alloy/ref0.als :: Check R21  ->  Check R21 for 6
+- [a+1] wf-watform-models/2020-bandali-thesis/landing-gear/alloy/ref2.als :: Check R11_bis  ->  Check R11_bis for 4
+- [a+3] wf-watform-models/2020-bandali-thesis/landing-gear/alloy/ref2.als :: Check R21  ->  Check R21 for 6
+- [a+2] wf-watform-models/2020-bandali-thesis/landing-gear/alloy/ref2.als :: Check R22  ->  Check R22 for 5
+- [a+1] wf-watform-models/2020-bandali-thesis/landing-gear/alloy/ref2.als :: Check R32  ->  Check R32 for 4
+- [a+1] wf-watform-models/2020-bandali-thesis/landing-gear/alloy/ref1.als :: Check R11_bis  ->  Check R11_bis for 4
+- [a+3] wf-watform-models/2020-bandali-thesis/landing-gear/alloy/ref1.als :: Check R21  ->  Check R21 for 6
+checks raised: 352

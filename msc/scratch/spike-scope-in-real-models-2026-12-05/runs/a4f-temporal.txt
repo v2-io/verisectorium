@@ -1,0 +1,30 @@
+== Trash LTL 2407 rows; 2407 reproduce the recorded verdict
+ recorded wrong with a counterexample in the grid: 2092 ; recorded wrong with none: 0
+ smallest number of steps (any n <= 4):
+    k =  1:  1199  cumulative 0.5731
+    k =  2:   877  cumulative 0.9924
+    k =  3:    16  cumulative 1.0000
+ smallest atom scope (any k <= 12):
+    n = 0:   401  cumulative 0.1917
+    n = 1:  1648  cumulative 0.9794
+    n = 2:    43  cumulative 1.0000
+ exercises whose rows need the most steps:
+ accepted rows with a counterexample somewhere in the grid: 0
+ rows with a timed-out request: 8
+== Train Station v1 696 rows; 696 reproduce the recorded verdict
+ recorded wrong with a counterexample in the grid: 634 ; recorded wrong with none: 0
+ smallest number of steps (any n <= 4):
+    k =  1:   420  cumulative 0.6625
+    k =  2:   206  cumulative 0.9874
+    k =  3:     8  cumulative 1.0000
+ smallest atom scope (any k <= 12):
+    n = 0:    45  cumulative 0.0710
+    n = 1:   480  cumulative 0.8281
+    n = 2:   106  cumulative 0.9953
+    n = 3:     3  cumulative 1.0000
+ exercises whose rows need the most steps:
+ accepted rows with a counterexample somewhere in the grid: 3
+     prop10ok min n 4 min k 1 8539e7dfa0e1.als
+     prop10ok min n 4 min k 1 8204bd626e91.als
+     prop10ok min n 4 min k 1 13ea4d8c0f05.als
+ rows with a timed-out request: 3

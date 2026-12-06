@@ -1,0 +1,35 @@
+# The measurements against the first spike's taxonomy
+
+*Written 2026-12-05 after reading `../../spike-small-scope-2026-12-04/02-what-forces-size.md`, `README.md` and `DEBRIEF.md` whole, which I did only once `02-account-before-spike-1.md` existed. "The taxonomy" below means that spike's file 02, cited by its section numbers. Numbers are from the tables in `../runs/`; the README says how each was produced.*
+
+## Where they agree
+
+**Its §1 (a failure that names k atoms beside facts that only forbid needs k atoms) describes most of what students get wrong.** In the first-order exercises nearly every wrong predicate differs from the reference on an instance of one or two atoms per signature, and the per-signature vectors are small sums: of 45,490 distinct wrong predicates in the static challenges, 58% show at scope 1 or less, 92% at 2 or less, 99.7% at 3 or less, and none needs more than 4. I did not compute the taxonomy's witness count for these formulas, so this is agreement in outcome, not a test of its rule. The rows in `../runs/a4f-rows.csv.gz` carry the measured minimum per row and would be a ready test set for a witness counter (65,000 formula pairs with known answers).
+
+**Its §4 row "written out" is the only kind of growth I found in real errors.** Every case of an error needing more than its exercise's floor is one of: a closure unrolled by hand to depth k (needs k+1), a short-cycle test standing in for acyclicity, a multiplicity threshold, or roles that coincide when atoms are scarce. That is the taxonomy's "witnesses named or hidden in joins; an unrolling depth; a numeral". Its specimen `s2-unrolled-closure` is the same thing a dozen students wrote in the LTS and Classroom exercises.
+
+**Its §3 (a forced atom inflates nothing unless something keeps it apart) is visible in the floors.** The exercises whose reference property cannot fail below scope 2 or 3 are the ones whose assumed invariants both force atoms and separate them: Train Station assumes "some entry", "an entry has no predecessor", "some exit", "an exit has no successor", so an entry and an exit exist and cannot be on a cycle. `specimens/a2-floor-from-assumptions.als` shows it: the bare difference needs 3 tracks, under the assumptions 4 tracks and 1 signal, and with 0 signals there is no counterexample at all (an entry must carry a speed signal).
+
+**Its §2 polarity table predicts the direction of the chain-length cases.** An equivalence check `S iff O` puts both formulas in both polarities, so a closure anywhere is asserted on one side of the disjunction. When O denies cycles and S denies only short ones, the counterexample is a cycle S permits: a path asserted, one atom per step. Measured sizes match (3-cycle for "no 1- or 2-cycles").
+
+## What the taxonomy has that real errors and real models do not show
+
+- **Multiplied fan-out (s4), generated $2^k$ (s5), towers (s6), no finite instance (s7).** None occurs among the student errors: no row needs more than scope 4 in any signature, and floors never exceed 3. Among 78 author-known failing checks in the expert models, the non-time scope left after shrinking is 3 or less in 67 and at most 6. One expert model was *written* with a reified powerset (`exactly 5 Field, exactly 32 SubsetFields`, the kind of size the taxonomy's §6 mentions and has no specimen for), and its failing check shrinks to `exactly 2 Field, exactly 0 SubsetFields`: the author paid for $2^5$ atoms the counterexample did not need.
+- So for the question the brief asked ("which mechanisms occur"): of the taxonomy's five kinds of growth, one occurs in what people write, at sizes of 3 to 6. The other four are things a model can do and, in these populations, does not.
+
+## What real models show that the taxonomy treats lightly
+
+- **Time is where the size is.** The taxonomy has steps as one bullet in §5 and reachability as the expensive polarity. In the expert models it is the main event: of 47 failing checks that name a time or state signature, 25 still need 4 or more of it after shrinking, up to 13 (`textbookSnapshotIsolation.als`: 13 Time, 3 TxnId, 2 Key). Authors know it: of 140 distinct check commands that name a time or state signature, that signature's scope is the largest number in the command in 107, and it is 9 or more in 84. This is the taxonomy's "an assertion that forbids a path leaves the class", observed as the dominant case in practice, and it supports that spike's §2 "way back in" (state the property one step at a time) as the thing most worth having.
+- **The floor is a quantity of its own, computable without any error.** The taxonomy says floor and counterexample size are one mechanism (§4, last paragraph), which the data agree with. What the data add is that the floor is the larger part of what an error needs: across the static exercises the reference's own floor accounts for 78% of errors outright and all but 3% to within one atom (`scripts/a4f_floor_test.py`).
+- **An error can be fitted to the scope.** The taxonomy's sizes belong to models. In the student data the one mechanism that defeats the *authored* scope belongs to the person: unroll a closure to exactly the depth the checker can see. Fifteen accepted LTS and Classroom answers do this. A scope is public knowledge to whoever writes against it.
+
+## Where a sentence of the first spike does not survive these runs
+
+- Debrief, "A numeral that does not fit the integers": *"Forbidding overflow removes the false alarm and replaces it with a false pass."* That is what happens in its example. It is not what forbidding overflow does in general: `specimens/forbid-overflow-spurious.als` is a check on which forbidding overflow *creates* a false alarm, at a smaller scope than wrap-around does (counterexample at 3 nodes under `-n`, at 4 under wrap-around, none with 6-bit integers; the two predicates are equivalent in real arithmetic). And §1 of the taxonomy, on an upper bound on a count: *"With overflow forbidden (`-n`) it behaves."* True of that specimen; the specimen here is an equality between two counts inside an `iff`, which the taxonomy lists as outside its class anyway. The narrower statement both sets of runs support: neither integer option makes counting sound at a bitwidth the count can exceed, and they fail in different directions on different formulas.
+- Taxonomy §1, the same bullet: the false counterexample from wrap-around "at 8". For a set, yes. Real predicates count relations: `#c.Groups > 0` with `Groups: Person -> Group` wraps at the default scope 3 (nine tuples), and the Alloy4Fun platform recorded eight distinct correct answers as wrong for it (`specimens/a3-count-wraps-at-default-scope.als`). The first spike's statement is correct for what it ran; the threshold that matters is the number of tuples, and that is reached five scopes earlier.
+
+## What I did not test of the taxonomy
+
+- Its completeness claim (§2, "one exit, counted three ways"). Nothing here bears on it.
+- Its cost remarks. My runs were on a loaded machine and I kept no timing claims.
+- Sequences, enumerations, and declared constants overriding a scope (§5): no measurement here.

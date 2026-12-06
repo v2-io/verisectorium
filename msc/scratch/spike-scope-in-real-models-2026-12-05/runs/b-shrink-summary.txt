@@ -1,0 +1,7 @@
+
+Largest "other" scope after shrinking: 0: 24, 1: 8, 2: 19, 3: 16, 4: 5, 5: 2, 6: 4
+
+Largest "time" scope after shrinking (- = the check names no time signature): 0: 4, 1: 7, 2: 11, 4: 5, 5: 11, 6: 2, 7: 3, 8: 1, 9: 2, 13: 1, -: 31
+
+Largest scope number of either kind after shrinking: 0: 2, 1: 8, 2: 25, 3: 9, 4: 9, 5: 13, 6: 5, 7: 3, 8: 1, 9: 2, 13: 1
+80 rows

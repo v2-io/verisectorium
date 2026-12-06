@@ -38,6 +38,8 @@ for stem in sys.argv[1:]:
     res = collections.defaultdict(lambda: {'u': {}, 'w': {}, 'f': {}, 'orig': None, 'vec': None, 'vec2': None, 'incomplete': False,
                                            'errs': [], 'usesInt': None, 'sz': {}})
     paths = sorted(glob.glob(f'{BASE}/runs/raw/a4f-sweep*-{stem}.jsonl'))
+    extra = f'{BASE}/runs/raw/a4f-sweepB-sample.jsonl'   # scopes 7-8 for a random sample of accepted rows, all challenges in one file
+    if os.path.exists(extra): paths.append(extra)
     for l in itertools.chain.from_iterable(open(p) for p in paths):
         j = l.find('{"file"')
         if j < 0:
@@ -45,7 +47,10 @@ for stem in sys.argv[1:]:
             else: continue                    # native solver chatter on stdout
         r = json.loads(l[j:])                # a result line can be glued to the tail of solver chatter
         if 'timeout' in r or 'died' in r:
-            a = r['req'].split('\t'); res[(a[1], int(a[2]))]['incomplete'] = True; continue
+            a = r['req'].split('\t')
+            if f'/{stem}/' in a[1]: res[(a[1], int(a[2]))]['incomplete'] = True
+            continue
+        if f'/{stem}/' not in r['file']: continue
         x = res[(r['file'], r['i'])]
         if 'parse_error' in r:
             x['errs'].append(r['parse_error'][:200]); continue

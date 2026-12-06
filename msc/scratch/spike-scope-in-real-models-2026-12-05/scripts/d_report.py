@@ -20,7 +20,8 @@ if os.path.exists(p):
         if r.get('t') == 'r' and r.get('what') == 'a' and r.get('sat') == 1:
             orig_fail[(r['file'], r['i'])][r['d']] = 1
 pairs = collections.defaultdict(lambda: {'r': {}, 'p': None, 'err': None, 'timeout': False})
-for r in records(f'{BASE}/runs/raw/d-run.jsonl'):
+import itertools, glob
+for r in itertools.chain.from_iterable(records(p) for p in sorted(glob.glob(f'{BASE}/runs/raw/d-run*.jsonl'))):
     if 'timeout' in r or 'died' in r:
         a = r['req'].split('\t'); pairs[(a[1], int(a[2]))]['timeout'] = True; continue
     k = (r['file'], r['i'])

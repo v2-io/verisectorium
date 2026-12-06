@@ -1,0 +1,9 @@
+exercises with a uniform authored scope and at least one caught wrong answer: 217
+authored scope minus the largest scope any caught wrong answer needed: {0: 108, 1: 63, 2: 32, 3: 6, 5: 8}
+by that slack, how many exercises have an accepted answer that differs at a larger scope (escapes found so far):
+   slack 0: 108 exercises, 8 with escapes
+   slack 1: 63 exercises, 0 with escapes
+   slack 2: 32 exercises, 0 with escapes
+   slack 3: 6 exercises, 0 with escapes
+   slack 5: 8 exercises, 0 with escapes
+authored scopes over exercises: {2: 54, 3: 116, 4: 38, 5: 10}

@@ -1,0 +1,13 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+00. check c3                       0    1/1     SAT
+01. check c4                       0    1/1     SAT
+02. check c3w                      0       UNSAT
+03. check c4w                      0       UNSAT
+c last restart ## conflicts  :  132 12 
+c last restart ## conflicts  :  1 9 
+c last restart ## conflicts  :  117 36 
+c last restart ## conflicts  :  0 57 

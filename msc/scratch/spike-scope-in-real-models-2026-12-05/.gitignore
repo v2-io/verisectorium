@@ -1,6 +1,8 @@
 data/
 runs/raw/
 runs/a4f-table-*.jsonl
+runs/b-table.jsonl
+runs/d-table.jsonl
 *.pdf
 scripts/classes/
 scripts/classes2/
