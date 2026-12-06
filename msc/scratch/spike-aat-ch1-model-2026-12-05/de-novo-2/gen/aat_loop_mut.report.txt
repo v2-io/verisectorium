@@ -1,0 +1,13 @@
+model aat_loop_mut
+rules kept in the step module that can make something exist (crude syntactic test):
+  none
+claim M1_TransitionNoiseForgotten (always): whole-run check M1_TransitionNoiseForgotten_whole (bounded by the number of steps);
+    step checks M1_TransitionNoiseForgotten_start_c at 2 moment(s), M1_TransitionNoiseForgotten_step_c at 4 moments; SIZE NEEDS THE CLAIM READ BY HAND: the rules only forbid, and this crude test of the claim's words found nothing reaching past the count, which it can miss
+claim M2_DifferentPastDifferentAct (each step): whole-run check M2_DifferentPastDifferentAct_whole; step check M2_DifferentPastDifferentAct_step_c at 4 moments; SIZE NEEDS THE CLAIM READ BY HAND: the rules only forbid, and this crude test of the claim's words found nothing reaching past the count, which it can miss
+claim M3_DidIsThisAction (always): whole-run check M3_DidIsThisAction_whole (bounded by the number of steps);
+    step checks M3_DidIsThisAction_start_c at 1 moment(s), M3_DidIsThisAction_step_c at 2 moments; SIZE NEEDS THE CLAIM READ BY HAND: the rules only forbid, and this crude test of the claim's words found nothing reaching past the count, which it can miss
+claim M4_StateAlwaysMoves (each step): whole-run check M4_StateAlwaysMoves_whole; step check M4_StateAlwaysMoves_step_c at 2 moments; SIZE NEEDS THE CLAIM READ BY HAND: the rules only forbid, and this crude test of the claim's words found nothing reaching past the count, which it can miss
+claim M5_LatestObservationDecides (always): whole-run check M5_LatestObservationDecides_whole (bounded by the number of steps);
+    step checks M5_LatestObservationDecides_start_c at 2 moment(s), M5_LatestObservationDecides_step_c at 4 moments; SIZE NEEDS THE CLAIM READ BY HAND: the rules only forbid, and this crude test of the claim's words found nothing reaching past the count, which it can miss
+claim M6_SameStateSameChronica (always): whole-run check M6_SameStateSameChronica_whole (bounded by the number of steps);
+    step checks M6_SameStateSameChronica_start_c at 2 moment(s), M6_SameStateSameChronica_step_c at 4 moments; SIZE NEEDS THE CLAIM READ BY HAND: the rules only forbid, and this crude test of the claim's words found nothing reaching past the count, which it can miss

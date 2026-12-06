@@ -1,0 +1,6 @@
+# scope_probes, 2026-12-05 19:49, glucose, limit 300s per command, load 6.77 17.59 34.56
+SAT         1s  Run Q1_CorrelatedRows_TwoStates for 3 but exactly 2 Omega, exactly 1 Act, 2 Law, 1 Loop, 2 Run, 0 Probe, 1 Cert, 0 Region
+SAT         0s  Run Q1b_OneRowKnown_TwoStates for 3 but exactly 2 Omega, exactly 1 Act, 2 Law, 1 Loop, 2 Run, 0 Probe, 1 Cert, 0 Region
+UNSAT       9s  Check Q2_VisitedRowsFixed for 3 but 4 Tick, 0 Probe, 0 Cert, 0 Region
+SAT         1s  Run Q2_live for 3 but 4 Tick, 0 Probe, 0 Cert, 0 Region
+SAT         1s  Run Q4_KnownLaw_Chance_TwoPairs_Out for 3 but 4 Tick, 1 Law, 1 Loop, 1 Run, 0 Probe, 1 Cert, 0 Region

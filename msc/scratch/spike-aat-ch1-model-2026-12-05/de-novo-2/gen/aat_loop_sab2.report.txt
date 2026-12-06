@@ -1,0 +1,15 @@
+model aat_loop_sab2
+rules kept in the step module that can make something exist (crude syntactic test):
+  none
+claim ChronicaExtends (each step): whole-run check ChronicaExtends_whole; step check ChronicaExtends_step_c at 2 moments; SIZE NEEDS THE CLAIM READ BY HAND: the rules only forbid, and this crude test of the claim's words found nothing reaching past the count, which it can miss
+claim ChronicaGrows (holds): whole-run check only; any path it speaks of is as long as the steps allow
+claim ChronicaAlternates (always): whole-run check ChronicaAlternates_whole (bounded by the number of steps);
+    step checks ChronicaAlternates_start_c at 1 moment(s), ChronicaAlternates_step_c at 2 moments; SIZE NEEDS THE CLAIM READ BY HAND: the rules only forbid, and this crude test of the claim's words found nothing reaching past the count, which it can miss
+claim NoAnticipation (always): whole-run check NoAnticipation_whole (bounded by the number of steps);
+    step checks NoAnticipation_start_c at 2 moment(s), NoAnticipation_step_c at 4 moments; SIZE NEEDS THE CLAIM READ BY HAND: the rules only forbid, and this crude test of the claim's words found nothing reaching past the count, which it can miss
+claim ForkIsPermanent (each step): whole-run check ForkIsPermanent_whole; step check ForkIsPermanent_step_c at 4 moments; SIZE NEEDS THE CLAIM READ BY HAND: the rules only forbid, and this crude test of the claim's words found nothing reaching past the count, which it can miss
+claim ForkNeverPrefix (holds): whole-run check only; any path it speaks of is as long as the steps allow
+example AForkExists: an instance, if found, is an instance at every larger size
+claim CausalOrder (always): whole-run check CausalOrder_whole (bounded by the number of steps);
+    step checks CausalOrder_start_c at 2 moment(s), CausalOrder_step_c at 4 moments; SIZE NEEDS THE CLAIM READ BY HAND: the rules only forbid, and this crude test of the claim's words found nothing reaching past the count, which it can miss
+example LaterChanceChangesOnlyLater: an instance, if found, is an instance at every larger size

@@ -1,0 +1,3 @@
+# coin-counting, 2026-12-05 19:46, glucose
+00. run   CoinSameSupportDifferentKernel     0    1/1     SAT
+00. check RenamedDrawsSameKernel     0       UNSAT

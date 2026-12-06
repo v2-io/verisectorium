@@ -1,6 +1,8 @@
-# What writing the model found in the text
+# What was found in the text while writing the model
 
 *2026-12-05. Five places in chapter 1 of `~/src/arch/asf/01-aat-core/` where the model needed a decision the text does not make, or found two statements that do not agree. Each has the instance or check that shows it. Quotations are from the segments as they stood at ASF commit `68f6864`.*
+
+*On the title, changed after the second independent read: four of these five are in `notes/00`, my guesses written before any model had produced a result. So the reading found them, done by someone about to model; the solver's part was to confirm each with an instance. There is no control here to say how much the intent to model sharpened the reading, and ASF's own audits had found two of the five by reading.*
 
 *Corrected after the independent read. I had not looked at ASF's open ledger (`vsect open`) before writing this, and the reader did: **the first and largest of the five is already an open item there**, with more in it than I had. I have since read that item and two others whole. What is new to ASF, as far as the reader and I could find, is §2. With Joseph's permission of the same evening (Working Notes may be added in ASF; nothing else changed), §2 and §5 were added as Working Notes; see the foot.*
 
@@ -26,7 +28,7 @@ The Discussion can be read as saying only that downstream results *use* the $\Om
 
 ## 2. "Nominal agent" is wider than "zero coupling" (not found in the ledger; the one finding that adds to what ASF holds)
 
-The nearest ledger item is `item:todo-nominal-denotes-opposite-scope-membershi-c7a1`, the naming collision. Its proposed direction includes: "`#post-causal-structure:38`'s 'zero coupling' is what actually equals `#scope-agency`'s 'nominal agents,' so consider aligning that too". The instance below is an argument against that alignment: renaming "nominal agents" to "zero-coupling agents" would change which agents the term covers.
+The equality has more behind it in ASF than one Working Note (the second reader's search, by matching lines only; I confirmed the two phrases are there): the finding F3 of audit 472913 proposes the alignment, and audit 731548 says "Endorse F3 at full strength" and, in its verification file, "they denote the same class". The nearest ledger item is `item:todo-nominal-denotes-opposite-scope-membershi-c7a1`, the naming collision. Its proposed direction includes: "`#post-causal-structure:38`'s 'zero coupling' is what actually equals `#scope-agency`'s 'nominal agents,' so consider aligning that too". The instance below is an argument against that alignment: renaming "nominal agents" to "zero-coupling agents" would change which agents the term covers.
 
 `scope-agency`: "**Nominal agents** ($P(o \mid do(a)) = P(o \mid do(a'))$ for all $a, a'$): Have choices that make no difference."
 
@@ -52,11 +54,22 @@ Already noticed: `def-chronica`'s Working Notes carry "the missing $a_0$ for the
 
 `scope-adaptive-system`, item (c): "If the rows are put instead on deterministic successor maps, one visit fixes a row: the learner is in exactly while some continuation can, with positive probability, reach a pair it has not visited."
 
+**Corrected after the second read: the repair I first gave here, and wrote into ASF, was not sufficient.** The sentence needs the rows to vary independently and each to have more than one possible successor. One state is the case where no row can have more than one. With two states and correlated rows it fails too (`CorrelatedRowsBreakTheTabularSentence`). My checks could not see this because the model's `tab` builds the independence in. The ASF note has a correction appended beneath it.
+
 With one state every successor map is the same map, so no row is ever in doubt, and the learner is out while every pair is unvisited. `TabularUnvisitedReachableMeansIn` finds this (one state, one action). With exactly two states and one or two actions, both directions of the sentence have no counterexample (`TabularInMeansUnvisitedReachable`, `…2`, `TabularUnvisitedReachableMeansInWithTwoStates`, `…2`). The general test stated just before it in the same item ("an action $a$ whose row $T(\cdot \mid s, a)$ the history $\mathcal C_k$ does not fix") is right as it stands and already covers the one-state case. This is the smallest finding here.
 
 ## 6. What `ForkIsPermanent` is not (the reader's point)
 
 ASF's ledger has `item:influx-non-forkability-tier`: "Non-forkability is asserted at three tiers and derived nowhere … in a single-loop formalism two runs with equal event values have equal C_t, so token uniqueness has no formal object". The loop model is that formalism exactly. A chronica there is a value: two runs with the same events have the *same* chronica (`NoAnticipation` depends on it). `ForkIsPermanent` shows that two different event sequences stay different when extended. It does not give a copied agent anything of its own, and so it is not a derivation of the non-forkability that item says is missing. The loop model now carries a `gap` line saying so. The item's suggested strengthening, "a branching (tree-of-loops) model would give the token a formal object", is something a model like this one could try: the chronicae already form a tree, and what is missing is a thing that *is at* a node of it.
+
+## 7. Two decisions the model made without my noticing (the second reader's)
+
+ASF's `item:influx-agency-condition-4-two-readings` also says condition 4 "has an unbound state quantifier (in which Omega?) and no time index", and that passive observers are defined as $\lvert\mathcal A\rvert \lt 2$, which includes no actions at all.
+
+- The model answers the first twice, differently. `Contrast` is at one run's state and history at one step; `noContrast` is over every state of a law. `ZeroCouplingHasNoContrast` and `ContrastThroughPerceptionAlone` use the first, `NoContrastButNotZero` the second. Both are reasonable and I chose neither on purpose.
+- Every step of a run has exactly one action, so a world with no actions has no runs. The model takes a passive observer to have one action.
+
+Both are now `gap` lines. They are two more places where the text leaves something open, found by a reader of the model and not by its writer; and they show that a formal language forces *a* decision, not a noticed one.
 
 ## Looked for and not found
 
@@ -68,7 +81,9 @@ ASF's ledger has `item:influx-non-forkability-tier`: "Non-forkability is asserte
 
 Joseph, 2026-12-05, relayed by the main session: the agent "is free to add/insert additional working notes wherever it would like-- just don't remove any or change anything else over in ASF for now please."
 
-ASF commit `e7e4b450` (not pushed), twelve lines added and none removed, in three segments' Working Notes:
+Two ASF commits, neither pushed. `761fcb54` (three lines added, none removed) follows the second read: a correction bullet beneath the item (c) note, which is left as first written, and a paragraph under the nominal note naming the two audits and the open item's world / channel / self typing. The second reader confirmed by `vsect check`, against an exported copy of the commit before, that `e7e4b450` lapsed no recorded check.
+
+First, ASF commit `e7e4b450`, twelve lines added and none removed, in three segments' Working Notes:
 
 - `post-causal-structure`: §2 above, with the instance in words and its bearing on the open naming item.
 - `scope-adaptive-system`: §5 above; and a forward pointer to the support-level reading of the predicate (`notes/10`, `notes/45`).

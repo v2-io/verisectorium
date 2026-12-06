@@ -1,0 +1,3 @@
+# adv2.trace, 2026-12-05 19:36, glucose, limit 150s
+UNSAT       1s  Check FewStates_whole for 3 but 9 Chron
+SAT         1s  Check FewStates_whole_5Omega for 3 but 9 Chron, 5 Omega

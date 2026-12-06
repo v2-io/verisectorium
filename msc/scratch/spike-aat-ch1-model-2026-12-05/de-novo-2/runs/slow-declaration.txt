@@ -1,0 +1,9 @@
+# slow-declaration timing, 2026-12-05 19:48, load 10.80 21.31 37.43
+0s  two-arrows-with-count-answers  00. check check$1                  0       UNSAT
+1s  three-arrows-count-as-fact-answers  00. check check$1                  0       UNSAT
+15s  three-arrows-with-count-slow  00. check check$1                  0       UNSAT
+1s  slow-3arrows-1int  00. check check$1                  0       UNSAT
+3s  slow-3arrows-scope3  00. check check$1                  0       UNSAT
+1s  slow-3arrows-2int (bitwidth 2: 4 integer atoms)  00. check check$1                  0       UNSAT
+3s  slow-3arrows-3int (bitwidth 3: 8 integer atoms)  00. check check$1                  0       UNSAT
+14s  slow-3arrows-4int (bitwidth 4: 16 integer atoms)  00. check check$1                  0       UNSAT

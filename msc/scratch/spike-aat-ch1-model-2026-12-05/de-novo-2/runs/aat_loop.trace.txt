@@ -1,0 +1,10 @@
+# aat_loop.trace, 2026-12-05 19:51, glucose, limit 300s per command, load 6.95 13.59 30.45
+UNSAT       4s  Check ChronicaExtends_whole for 3 but 9 Chron
+UNSAT       5s  Check ChronicaGrows_whole for 3 but 9 Chron
+UNSAT       3s  Check ChronicaAlternates_whole for 3 but 9 Chron
+UNSAT       0s  Check NoAnticipation_whole for 3 but 9 Chron
+UNSAT      15s  Check ForkIsPermanent_whole for 3 but 9 Chron
+UNSAT      37s  Check ForkNeverPrefix_whole for 3 but 9 Chron
+SAT         1s  Run AForkExists for 3 but 9 Chron
+UNSAT       8s  Check CausalOrder_whole for 3 but 9 Chron
+SAT         1s  Run LaterChanceChangesOnlyLater for 3 but 9 Chron

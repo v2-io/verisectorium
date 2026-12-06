@@ -31,7 +31,7 @@ If two pairs in `K` produce different observations under some continuation, then
 
 So, under functions for kernels: **pointwise in, exactly when `In`**. And the segment says that with discrete histories the loop is in at $t$ exactly when it is pointwise-in at some history of positive probability.
 
-What this rests on: (h′) as the segment states it, which I did not re-derive; and my three steps above.
+What this rests on: my three steps above, and less of the segment than I first thought. The second reader pointed out that Claim 1 does not need item (h′) at all: with functions for kernels on finite spaces there are finitely many (first state, law) points, each of positive weight; the posterior after a history is a finite distribution on the pairs left possible; and a mutual information with a finite variable is zero exactly when the other variable's conditional law is the same at every value of positive weight. That is the definition. Item (h′) does its work when the possible laws form a continuum. I agree, and it makes the claim firmer.
 
 ## Claim 2 (argued): with chance in the kernels, `In` implies in, and not the reverse
 
@@ -70,6 +70,10 @@ So, for the results in `notes/40` that are not under "every kernel is a function
 ## What is run
 
 `NotBoth` (no run and step is both `In` and `Out`) has no counterexample at the sizes tried (`notes/40`), and is proved on paper as the lemma of `notes/45`. That `In` or `Out` always holds when every kernel is a function is argued above and is not a check: stating it would need "there is no probe" on one side.
+
+## Where this reading stops is not where every relational model must (the second reader's point)
+
+Everything above is the *support* reading. I wrote in the debrief that its blindness to reweighting is "the place a relational model of this theory stops", and did not try to get past it. The loop model in this same directory writes chance as an explicit draw (`Noise`). If draws are read as equally likely, a kernel's weights are counts of draws: a coin of bias one third is three draws of which one gives heads. Membership is a question of *same or different*, never of how much, so "two possible pairs give some future different numbers of draw sequences" would say "in" for the coin, with a count and no probability. The second reader ran a one-step toy of this (`de-novo-2/coin-counting.als`) and built nothing further; neither did I. What would still be out of reach is the value of the predicate, the rates, and continuous priors. This is an open edge.
 
 ## What the reading loses, in the segment's terms
 

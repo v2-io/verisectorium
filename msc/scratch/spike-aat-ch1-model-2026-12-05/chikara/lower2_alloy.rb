@@ -163,6 +163,9 @@ class Lower2
     why << "follows a field any number of times (^ or *)" if text.match?(/[\^*]/)
     why << "follows two or more fields beyond a stepped field" if !sf.empty? && text.match?(/\.(#{sf.join('|')})'?(\.\w+){2,}/)
     why << "has its own quantifier" if text.match?(/\b(all|some|no|one|lone)\s+(disj\s+)?\w+(\s*,\s*\w+)*\s*:/)
+    maps = @m.kinds.flat_map { |k| k.fields.reject { |f| f.from.empty? }.map(&:name) }.uniq
+    applied = maps.select { |f| text.match?(/\.#{f}\[/) }
+    why << "applies the map#{applied.size > 1 ? 's' : ''} #{applied.join(', ')}, whose values are not among the counted field values" unless applied.empty?
     used = @m.defines.map(&:name).select { |d| text.match?(/\b#{d}\[/) }
     why << "uses the definition#{used.size > 1 ? 's' : ''} #{used.join(', ')}, whose words are not counted" unless used.empty?
     why
@@ -232,7 +235,10 @@ class Lower2
     elsif !past.empty?
       "SIZE NOT ESTABLISHED: the claim #{past.join('; ')}"
     else
-      "the rules only forbid and the claim's words follow at most one field past a stepped field, so the computed size is enough if the argument in notes/30 is right"
+      # A text test cannot give a favourable verdict. The independent reader showed a false claim
+      # that this test passes (a map applied twice with different arguments: two atoms past the
+      # field values, where the count allows one; de-novo-1/loop-adv2.model.kdl).
+      "SIZE NEEDS THE CLAIM READ BY HAND: the rules only forbid, and this crude test of the claim's words found nothing reaching past the count, which it can miss"
     end
   end
 

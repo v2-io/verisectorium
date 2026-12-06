@@ -185,7 +185,7 @@ OutOnOneRunInOnAnother : run {
 } for 3 but 1 Cert, 1 Probe, 0 Region
 
 InWhileOwnConductShowsNothing : run {
-  (some r : Run | (all t : Tick - last | In[r, t]) and (all t : Tick | r.K[t].Omega = r.K[first].Omega))
+  (det[] and (some r : Run | (all t : Tick - last | In[r, t]) and (all t : Tick | r.K[t] = r.K[first].Omega -> r.om[t]) and not lone r.K[first]))
 } for 3 but 2 Probe, 0 Cert, 0 Region
 
 assert ZeroCouplingHasNoContrast {
@@ -219,7 +219,7 @@ AKnownReadLoopRuns : run {
 } for 3 but 0 Probe, 0 Cert, 0 Region
 
 ASilentChannelWithUncertainty : run {
-  (some r : Run | not lone r.K[first] and (all l, m : r.loop.poss.Omega, x, y : Omega, a : Act | l.h[x][a] = m.h[y][a]))
+  (det[] and (some r : Run | (all l, m : r.loop.poss.Omega, x, y : Omega, a : Act | l.h[x][a] = m.h[y][a]) and (some disj l, m : r.K[first].Omega | l.T != m.T)))
 } for 3 but 0 Probe, 0 Cert, 0 Region
 
 AZeroCoupledRunWithChoice : run {
@@ -232,7 +232,7 @@ assert UnreachableDoesNotCount {
 UnreachableDoesNotCount_whole : check UnreachableDoesNotCount for 3 but 1 Probe, 0 Cert, 1 Region
 
 UnreachableUncertaintyExists : run {
-  (some r : Run, t : Tick, g : Region | det[] and not lone r.K[t] and r.K[t][Law] = r.om[t] and r.om[t] in g.R and (all l : r.K[t].Omega, x : g.R, a : Act | l.T[x][a] = r.law.T[x][a] and l.T[x][a] in g.R and l.h[x][a] = r.law.h[x][a]))
+  (some r : Run, t : Tick, g : Region | det[] and (some l : r.K[t].Omega | l.T != r.law.T) and r.K[t][Law] = r.om[t] and r.om[t] in g.R and (all l : r.K[t].Omega, x : g.R, a : Act | l.T[x][a] = r.law.T[x][a] and l.T[x][a] in g.R and l.h[x][a] = r.law.h[x][a]))
 } for 3 but 0 Probe, 0 Cert, 1 Region
 
 ATabularLoop : run {
@@ -263,6 +263,15 @@ assert TabularUnvisitedReachableMeansInWithTwoStates2 {
   (all r, r2 : Run, t : Tick, k : t + t.nexts | (det[] and tab[r.loop] and sameHist[r2, r, t] and not visited[r2, k, r2.om[k], r2.ac[k]]) implies not Out[r, t])
 }
 TabularUnvisitedReachableMeansInWithTwoStates2_whole : check TabularUnvisitedReachableMeansInWithTwoStates2 for 3 but exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 0 Probe, 1 Cert, 0 Region
+
+assert VisitedRowsAreFixed {
+  (all r : Run, t : Tick | (det[] and (all l, m : r.loop.poss.Omega | l.h = m.h and l.h1 = m.h1 and reads[l])) implies (r.K[t][Law] = r.om[t] and (all l : r.K[t].Omega, x : Omega, a : Act | visited[r, t, x, a] implies l.T[x][a] = r.law.T[x][a])))
+}
+VisitedRowsAreFixed_whole : check VisitedRowsAreFixed for 3 but 4 Tick, 1 Loop, 2 Run, 0 Probe, 0 Cert, 0 Region
+
+CorrelatedRowsBreakTheTabularSentence : run {
+  (det[] and (some r, r2 : Run, t : Tick, k : t + t.nexts | (all l, m : r.loop.poss.Omega | l.h = m.h and l.h1 = m.h1 and reads[l]) and (all x : Omega, a : Act | not lone r.loop.poss.Omega.T[x][a]) and sameHist[r2, r, t] and not visited[r2, k, r2.om[k], r2.ac[k]] and Out[r, t]))
+} for 3 but exactly 2 Omega, exactly 1 Act, 2 Law, 1 Loop, 2 Run, 0 Probe, 1 Cert, 0 Region
 
 HousingTwin : run {
   (some disj L1, L2 : Loop, disj th0, th1, tau : Law, disj s, k0, k1 : Omega, disj blank, sh0, sh1 : Obs, disj ra, rb, qa, qb : Run | L1.poss = (th0 + th1) -> s and L2.poss = tau -> s and (all l : th0 + th1, a : Act | l.T[s][a] = s) and (all l : th0 + th1 | l.h1[s] = blank) and (all a : Act | th0.h[s][a] = sh0 and th1.h[s][a] = sh1 and tau.T[s][a] = k0 + k1 and tau.T[k0][a] = k0 and tau.T[k1][a] = k1 and tau.h[k0][a] = sh0 and tau.h[k1][a] = sh1 and tau.h[s][a] = blank) and tau.h1[s] = blank and tau.h1[k0] = sh0 and tau.h1[k1] = sh1 and ra.loop = L1 and rb.loop = L1 and ra.law = th0 and rb.law = th1 and qa.loop = L2 and qb.loop = L2 and (all t : Tick | ra.ob[t] = qa.ob[t] and rb.ob[t] = qb.ob[t]) and qa.ob[last] = sh0 and qb.ob[last] = sh1 and In[ra, first] and In[rb, first] and reads[tau] and (all t : Tick | Out[qa, t] and Out[qb, t]))
@@ -351,6 +360,14 @@ ReasonWhenUnreachableWithoutClosure_whole : check ReasonWhenUnreachableWithoutCl
 -- GAP: P(o | do(a)): scope-agency states the contrast on distributions; here it is a contrast on what happens in one world from one state, which under det is the same thing and otherwise is not
 
 -- GAP: the first observation has no prior action (see the loop model)
+
+-- GAP: two Law atoms can have equal fields. Under functions for kernels that is one law twice, and it counts as more than one pair left; an example that means real uncertainty has to say what differs (the second independent reader found three that did not)
+
+-- GAP: condition 4 of scope-agency has no state quantifier and no time index (ASF item influx-agency-condition-4-two-readings). This model answers twice, differently, and silently until the second reader said so: Contrast is at one run's state and history at one step; noContrast is over every state of a law
+
+-- GAP: every step has exactly one action chosen, so a world with no actions has no runs: the model takes a passive observer to have one action, where scope-agency says fewer than two
+
+-- GAP: this model does not build on the loop model: no policy, no chronica as a value, no draw of chance. Nothing states that a run of that model projects to a run of this one
 
 -- GAP: what a Law atom is: one kernel, of which the model records only the support. Two kernels with one support are two atoms the model cannot tell apart, so with chance Out can hold of a loop the segment calls in (the independent reader ran such an instance)
 

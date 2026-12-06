@@ -1,6 +1,6 @@
 # The checks, and which of them are proofs
 
-*2026-12-05. Every claim and example in the two models, with where in chapter 1 it comes from, its result, and what the result is worth. Results are from `runs/*.txt` of the last full run (`./runall.sh`, after the independent read); "none" is Alloy's UNSAT on a check, "found" its SAT. The column "worth" is my judgment by the arguments in `notes/30`, `notes/10` and `notes/45`. Corrected after the independent read (`de-novo-feedback-1.md`; what changed is listed in `notes/08`).*
+*2026-12-05. Every claim and example in the two models, with where in chapter 1 it comes from, its result, and what the result is worth. Results are from `runs/*.txt` of the last full run (`./runall.sh`, after the independent read); "none" is Alloy's UNSAT on a check, "found" its SAT. The column "worth" is my judgment by the arguments in `notes/30`, `notes/10` and `notes/45`. Corrected after the two independent reads (`notes/08`, `notes/09`).*
 
 ## How to read "worth"
 
@@ -8,7 +8,7 @@
 - **Proof (step; size by hand).** The same, in the scope model, where one rule builds a set from a witness and the size argument was made by hand for that claim (`notes/30`).
 - **Follows on paper.** Not itself checked one step at a time, but an immediate consequence of claims that are.
 - **Theorem (reason + lemma).** A membership item. By the lemma of `notes/45` (a reason for being out excludes every witness of being in) the item reduces to "under its hypothesis, this relation is matched", argued in a line there and, where a `Reason…` claim is named, checked with no runs at 4 of every kind. The whole-run result beside it is then corroboration.
-- **Instance.** An example found. It is an instance at every larger size too; nothing more is needed.
+- **Instance.** An example found. It is an instance at every larger size too. What is needed beyond "found" is that someone has opened the instance and read it against the example's name: the second reader found three that were not what they were named for. Instances read by someone: `RenewalReenters` (first reader); `ResidualIsNotEnough`, `OutIsNotKeptUnderChance`, `AZeroCoupledRunWithChoice` (second reader); the three remade ones (me; `notes/09`), and, from an earlier run of the same formulas, `NoContrastButNotZero` and `TabularUnvisitedReachableMeansIn` (me). The rest have been found and not read.
 - **Bounded.** Checked over whole runs at the sizes given and no further. For the scope model that is every loop with at most 3 states, 3 observations, 3 actions, 3 laws, 3 declared worlds and 3 runs, over 3 steps, unless a line says otherwise.
 - **Step check only.** A one-step form found nothing at its computed size, but I have no argument that the size is enough; the paper argument given beside it is what carries it.
 
@@ -54,17 +54,19 @@ Abbreviations: "det" is "every kernel is a function" (no chance once the first s
 | `KnownAndReadIsOut` | item (d) | none | **Theorem (reason + lemma)**: `KnownAndReadLeavesOnePair` (a step proof) leaves one pair |
 | `CarriesNothingIsOut`: if every state and law give the same possible observations, never In | item (e); under chance the hypothesis includes a case the segment puts in (`notes/10`) | none | **Theorem (reason + lemma)** of the model: `ReasonWhenChannelCarriesNothing`, none |
 | `UnreachableDoesNotCount`: det; the state is known and the possible laws agree on a set of states closed under them that contains it; then not In | item (f) | none | **Theorem (reason + lemma)**: `ReasonWhenUnreachable`, none; with the closure dropped, found |
-| `UnreachableUncertaintyExists` | (the hypothesis above can be met with more than one pair left) | found | Instance |
+| `UnreachableUncertaintyExists` | (the hypothesis above can be met with a law left possible whose transition differs from the true one) | found | Instance |
 | `LeavingIsFinal`: det; Out at a step implies not In at any later step | item (g) | none | **Theorem (reason + lemma)**, by `OutIsKept` |
 | `OutIsKept`: det; a matched relation that covers what is left possible now covers what is left possible next | item (g) | none over runs of 3 steps; none in the step form | Step check only. Paper: a pair left next comes from a pair left now by the one action taken; matched pairs go to matched pairs; with functions for kernels the successor is the only one. With `NotBoth` this gives `LeavingIsFinal`. |
 | `OutIsNotKeptUnderChance` | item (g): "Without that condition, being out need not be final" | found | Instance |
 | `RenewalReenters`: Out at a step and In at a later one | the same | found | Instance |
 | `OutOnOneRunInOnAnother` | "a run can be pointwise-out while the loop is in" | found | Instance |
-| `InWhileOwnConductShowsNothing`: In at every step but the last, while the run's own actions never rule out a law | "Whose uncertainty" | found | Instance |
+| `InWhileOwnConductShowsNothing`: det; the state always known; the laws left never shrinking along the run itself; In at every step but the last | "Whose uncertainty" | found | Instance (remade after the second read) |
 | `SameStateSameFuture`: det; one law, one state, one action: the same next state and observation | under every "out" item | none | **Proof (step; size by hand)**: 4 moments |
 | `TabularInMeansUnvisitedReachable` (1 and 2 actions) | item (c), deterministic successor maps | none, now over 4 steps (see below) | **Theorem (reason + lemma)** for any number of states and actions (`notes/45`). The run is narrow: exactly 2 states, every successor map present (4 laws, 16 laws) |
 | `TabularUnvisitedReachableMeansIn` | the same sentence, other direction, as written | **found** (one state) | A counterexample to the sentence as written; see `notes/50` §5 |
-| `TabularUnvisitedReachableMeansInWithTwoStates` (1 and 2 actions) | the same, two states | none | On paper for two or more states and any number of actions (`notes/45`); the run is narrow, as above |
+| `TabularUnvisitedReachableMeansInWithTwoStates` (1 and 2 actions) | the same, two states, under `tab` (rows independent, each open) | none | On paper under `tab` for two or more states and any number of actions (`notes/45`); the run is narrow, as above. The second reader ran the first direction at three states: none, in 576 seconds |
+| `CorrelatedRowsBreakTheTabularSentence` | the same sentence without independence of rows | found | Instance: "two or more states" is not enough (`notes/50` §5) |
+| `VisitedRowsAreFixed`: det, a given channel that reads the state: the state is known and every law left agrees with the true law on every visited pair | (the invariant the tabular theorem uses) | none over 4 steps | Bounded; a two-line induction on paper |
 | `HousingTwin` | the housing result | found | Instance, of one loop and its twin. Not the result: the result says *every* loop has one. |
 
 ### Agency and coupling

@@ -183,3 +183,28 @@ Treat the list of findings above as this report's content, and its silence about
 - The practice that would have caught §5 is cheap: before writing "the model found" about a corpus that keeps a ledger, search the ledger. `vsect open | grep` took a minute.
 - `notes/60` is the file I would hand someone first. Its account of what the model hides matches §4 from the other side, and it is the only place that says the instances Alloy chose were poor illustrations.
 - `aspectus` on the spike directory: no anomalies.
+
+## Addendum, after the corrections (commit `6269840`)
+
+*Same evening. The spike's agent told me what it had done with this report. I read the diff of `chikara/lower2_alloy.rb` and `chikara/model2.rb` in that commit and nothing else of the corrections; a second reader has the rest.*
+
+The new `reaches_past` test still lets a false claim through with the favourable verdict (**run**, `de-novo-1/loop-adv2.model.kdl`, `runs/adv2.step.txt`, `runs/adv2.trace.txt`). It looks for closures, quantifiers, definitions, and two or more fields followed past a stepped field. It does not count values reached by applying a map. A claim that applies `T` twice with different arguments reaches two states past the field values, and the constant allows one:
+
+```kdl
+claim "FewStates" form="step" scope="3" {
+  for "r" "Run"
+  holds "(some r.law.T[r.om][r.ac][r.w] and some r.law.T[r.om][r.ac][r.eps]) implies not disj[r.om, r.om', r.om1, r.law.T[r.om][r.ac][r.w], r.law.T[r.om][r.ac][r.eps]]"
+}
+```
+
+It says five particular states are never all different, which is false wherever there are five states.
+
+| command | result |
+|---|---|
+| the report's verdict | "the rules only forbid and the claim's words follow at most one field past a stepped field, so the computed size is enough if the argument in notes/30 is right" |
+| `FewStates_step_c` at the computed size (`4 Omega`) | none |
+| the same with `5 Omega` | **found** |
+| whole runs at `3 but 9 Chron` | none |
+| whole runs with `5 Omega` | **found** |
+
+So the third verdict is still not safe to print from a test of the text. The count that would be safe is per kind: every expression in the claim that can denote an atom not among the named moments' field values (a field followed from one, a map applied, a quantified variable) adds one to its kind. A second route is to print only the two cautious verdicts and leave the favourable one to a person. The same gap exists for a field followed once from two different moments (`r1.ch.prev` and `r2.ch.prev` are two chronicae past the field values); I did not build a specimen for that one, and my one attempt at it on paper found a counterexample that fits the computed size anyway.

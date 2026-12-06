@@ -33,6 +33,8 @@ claim TabularInMeansUnvisitedReachable2 (holds): whole-run check only; any path 
 claim TabularUnvisitedReachableMeansIn (holds): whole-run check only; any path it speaks of is as long as the steps allow
 claim TabularUnvisitedReachableMeansInWithTwoStates (holds): whole-run check only; any path it speaks of is as long as the steps allow
 claim TabularUnvisitedReachableMeansInWithTwoStates2 (holds): whole-run check only; any path it speaks of is as long as the steps allow
+claim VisitedRowsAreFixed (holds): whole-run check only; any path it speaks of is as long as the steps allow
+example CorrelatedRowsBreakTheTabularSentence: an instance, if found, is an instance at every larger size
 example HousingTwin: an instance, if found, is an instance at every larger size
 example ATabularLoopWithTwoActions: an instance, if found, is an instance at every larger size
 claim ReadStateFollowsTheChronica (always): whole-run check ReadStateFollowsTheChronica_whole (bounded by the number of steps);

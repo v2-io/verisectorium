@@ -15,6 +15,8 @@ Changed:
 - The sentences in `README.md`, `DEBRIEF.md` (§3, §7, the short version), `chikara/NOTATION.md` and `notes/30`.
 - `notes/30` and `notes/40` now say that every claim counted as a proof also has a direct proof of a few lines, so passing is not evidence for the size argument; and that the encoding cannot translate a claim about three runs at its computed size.
 
+**Addendum, after the reader looked at this change.** It broke the new test with a second false claim (`de-novo-1/loop-adv2.model.kdl`: a map applied twice with different arguments reaches two states past the count; none at the computed 4 states, found at 5; the report had printed the favourable line). I took the safer of its two suggestions: the lowering no longer prints a favourable line from a text test at all. Where the rules only forbid and the test notices nothing, it prints `SIZE NEEDS THE CLAIM READ BY HAND`. The test also now notices map applications. The reader's further point, a field followed once from each of two moments (two atoms where the count allows one), has no specimen; none of the eleven claims does that (I looked again: the only claims that follow a field past a stepped one are `ChronicaExtends` and `ChronicaAlternates`, each about one run, each reaching one chronica, one action and one observation past the field values).
+
 ## 2. An empty result (its §2)
 
 Right. `In` at the last step is always false, so a claim "… implies not In" whose hypothesis can be met only at the last step says nothing. `TabularInMeansUnvisitedReachable2` at three steps was that.

@@ -1,0 +1,12 @@
+# aat_scope_mut.step, 2026-12-05 19:50, glucose, limit 240s per command, load 5.90 16.16 33.36
+UNSAT       0s  Check N1_KOfObservationsAlone_start_c for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+SAT         1s  Check N1_KOfObservationsAlone_step_c for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+SAT         1s  Run N1_KOfObservationsAlone_step_live for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+SAT         1s  Check N2_KnownLeavesOnePair_start_c for 2 but 1 Run, 3 Omega, 3 Obs, 4 Act, 3 Law, 3 Loop, 2 Cert, 2 Region
+SAT         0s  Check N2_KnownLeavesOnePair_step_c for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 3 Law, 3 Loop, 2 Cert, 2 Region
+SAT         1s  Run N2_KnownLeavesOnePair_step_live for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 3 Law, 3 Loop, 2 Cert, 2 Region
+SAT         0s  Check N3_SameLawSameChronicaSameState_start_c for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+SAT         1s  Check N3_SameLawSameChronicaSameState_step_c for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+SAT         1s  Run N3_SameLawSameChronicaSameState_step_live for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+SAT         1s  Check N4_KNeverGrows_step_c for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 3 Law, 3 Loop, 2 Cert, 2 Region
+SAT         0s  Run N4_KNeverGrows_step_live for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 3 Law, 3 Loop, 2 Cert, 2 Region

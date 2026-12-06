@@ -1,0 +1,7 @@
+# scope_probes2, 2026-12-05 19:50, glucose, limit 200s per command, load 6.58 15.07 32.17
+SAT         1s  Run Q5_InWhileOwnConductRulesOutNothing for 3 but 2 Probe, 0 Cert, 0 Region
+SAT         0s  Run Q5b_SpikeFormula_ProbesAlongItself for 3 but 2 Probe, 0 Cert, 0 Region
+SAT         1s  Run Q6_SilentChannel_LawsReallyDiffer for 3 but 0 Probe, 0 Cert, 0 Region
+SAT         0s  Run Q6b_SilentChannel_CopiesOfOneLaw for 3 but 0 Probe, 0 Cert, 0 Region
+SAT         1s  Run Q7_Unreachable_TDiffersOffRegion for 3 but 0 Probe, 0 Cert, 1 Region
+SAT         1s  Run Q8_DuplicateLawsUnderDet for 3 but 0 Probe, 0 Cert, 0 Region

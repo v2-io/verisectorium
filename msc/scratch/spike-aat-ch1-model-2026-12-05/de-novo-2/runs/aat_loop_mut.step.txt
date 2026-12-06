@@ -1,0 +1,17 @@
+# aat_loop_mut.step, 2026-12-05 19:49, glucose, limit 150s per command, load 6.27 17.12 34.20
+UNSAT       0s  Check M1_TransitionNoiseForgotten_start_c for 2 but 2 Run, 5 Omega, 3 Obs, 3 Act, 5 Noise, 3 Law, 3 Chron, 3 Policy
+SAT         3s  Check M1_TransitionNoiseForgotten_step_c for 2 but 4 Run, 7 Omega, 5 Obs, 5 Act, 9 Noise, 3 Law, 5 Chron, 3 Policy
+SAT         2s  Run M1_TransitionNoiseForgotten_step_live for 2 but 4 Run, 7 Omega, 5 Obs, 5 Act, 9 Noise, 3 Law, 5 Chron, 3 Policy
+SAT         2s  Check M2_DifferentPastDifferentAct_step_c for 2 but 4 Run, 7 Omega, 5 Obs, 5 Act, 9 Noise, 3 Law, 5 Chron, 3 Policy
+SAT         2s  Run M2_DifferentPastDifferentAct_step_live for 2 but 4 Run, 7 Omega, 5 Obs, 5 Act, 9 Noise, 3 Law, 5 Chron, 3 Policy
+SAT         1s  Check M3_DidIsThisAction_start_c for 2 but 1 Run, 3 Omega, 2 Obs, 2 Act, 3 Noise, 2 Law, 2 Chron, 2 Policy
+SAT         0s  Check M3_DidIsThisAction_step_c for 2 but 2 Run, 4 Omega, 3 Obs, 3 Act, 5 Noise, 2 Law, 3 Chron, 2 Policy
+SAT         1s  Run M3_DidIsThisAction_step_live for 2 but 2 Run, 4 Omega, 3 Obs, 3 Act, 5 Noise, 2 Law, 3 Chron, 2 Policy
+SAT         0s  Check M4_StateAlwaysMoves_step_c for 2 but 2 Run, 4 Omega, 3 Obs, 3 Act, 5 Noise, 2 Law, 3 Chron, 2 Policy
+SAT         1s  Run M4_StateAlwaysMoves_step_live for 2 but 2 Run, 4 Omega, 3 Obs, 3 Act, 5 Noise, 2 Law, 3 Chron, 2 Policy
+UNSAT       1s  Check M5_LatestObservationDecides_start_c for 2 but 2 Run, 5 Omega, 3 Obs, 3 Act, 5 Noise, 3 Law, 3 Chron, 3 Policy
+SAT         2s  Check M5_LatestObservationDecides_step_c for 2 but 4 Run, 7 Omega, 5 Obs, 5 Act, 9 Noise, 3 Law, 5 Chron, 3 Policy
+SAT         3s  Run M5_LatestObservationDecides_step_live for 2 but 4 Run, 7 Omega, 5 Obs, 5 Act, 9 Noise, 3 Law, 5 Chron, 3 Policy
+SAT         0s  Check M6_SameStateSameChronica_start_c for 2 but 2 Run, 5 Omega, 3 Obs, 3 Act, 5 Noise, 3 Law, 3 Chron, 3 Policy
+SAT         2s  Check M6_SameStateSameChronica_step_c for 2 but 4 Run, 7 Omega, 5 Obs, 5 Act, 9 Noise, 3 Law, 5 Chron, 3 Policy
+SAT         3s  Run M6_SameStateSameChronica_step_live for 2 but 4 Run, 7 Omega, 5 Obs, 5 Act, 9 Noise, 3 Law, 5 Chron, 3 Policy
