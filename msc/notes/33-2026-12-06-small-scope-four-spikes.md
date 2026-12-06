@@ -108,4 +108,28 @@ Beyond that, I think the next step is a decision of Joseph's and not another spi
 
 ## 3. The scope calculator against the measured table
 
-*Not yet run when this note was first filed. Joseph asked for it on 12-06 ("go ahead and run the scope calculator as you recommended and incorporate the results / thoughts"); this section will be replaced by what it showed.*
+*Added 2026-12-06, after sections 1 and 2 were filed. Joseph asked for the test section 2 recommends and suggested a spike agent familiar with the ground do it; the spike 2 agent did. Its write-up, which I read whole, is `msc/scratch/spike-sufficient-scope-2026-12-05/30-witness-count-against-measured-scopes.md`, with its tool and reports in `witness-count/` beside it. The numbers below are from that write-up. I reran nothing, and nobody but that agent has read its counter.*
+
+**The recommendation was ill-posed, and I should say so plainly since section 2 still carries it as I gave it.** It mixed up two quantities. The count of atoms named by a failure is a *sufficient* scope: the most any counterexample of that shape could need. The table measures the *smallest* scope at which some counterexample to a wrong answer appears. The theorem of spike 1 is about the first. For answers written by trial and error the second is almost always 1 or 2, whatever the first is. I had suspected something was off when I handed the work over and had not seen what.
+
+**What was run.** Spike 2's calculator could not be pointed at the table (it reads failures transcribed by hand about udon's tree), so the agent wrote a different tool that counts, over Alloy's own parsed form of each check, the atoms its failure names. It ran on all 63,014 rows. 45,987 are static and have a counterexample; the rest have none through scope 6 or are temporal.
+
+| over the 45,987 rows | covers the need | exactly right | mean scope wasted where it covers |
+|---|---|---|---|
+| constant 2 | 92.3% | 33.9% | 0.67 |
+| constant 3 | 99.7% | 7.4% | 1.54 |
+| the count (larger branch) | 99.8% | 5.1% | 3.78 |
+
+- **As a predictor of what an error needs: no.** Rank correlation between the count and the measured minimum is 0.24. A constant 2 is exactly right far more often.
+- **As a bound: no better than a constant 3,** and more than twice as wasteful.
+- **Only 7% of rows (3,258) are in the class where the count is a theorem.** In those the count fell short 3 times; the agent did not look at the three, so they are either a wrong rule in the counter or a construct its flags miss. In the other 93% something in the check takes it outside the class: something must exist for every value of a for-all (90% of rows, often in the invariants the exercise assumes), a multiplicity arrow used as a bound (41%), an asserted path (21%), or integers (3%).
+- **Where the count falls short at all (93 rows), 65 are two exercises about connectivity and acyclicity,** short by one: a path one longer than counted. That is spike 1's point about asserted reachability, appearing in student answers.
+
+**What I take from it.**
+
+- The 7% is the finding. People writing Alloy freely do not stay inside the class with a computable bound; the facts an exercise assumes usually take them out of it before they write a word. So "theorem-level checks" are not something a hand-written model gets by luck. They are something a lowering would have to arrange, by keeping what it emits inside such a class, and this is the first measurement I know of behind that inference. It is one population: 21 exercise sets, novices, short predicates.
+- It also sharpens the labelling point in section 2. Of the three things a passing check can be, "a proof" was available for about one check in fourteen here, on a generous reading.
+- Section 2's sentence "The theorem is more usable than its reputation" now needs its limit beside it: usable where a model is built to stay in the class, and rarely applicable to models as people write them.
+- Two cautions the agent gave, which I repeat because they bear on how far to lean on this: it changed the counter's rules twice after seeing where it fell short, so the table is not an independent test of the final counter; and it compared one uniform scope per row, not spike 3's per-signature numbers.
+
+What is not done: the three unexplained rows; a second reader for the counter; the per-signature comparison.
