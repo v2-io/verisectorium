@@ -1,0 +1,9 @@
+// Made up for scope_report.rb: six kinds, each holding only the next. Not udon.
+model "strata"
+kind "Thing" only-cases=#true
+kind "A1" is="Thing" alone="always" { holds "parts" "A2" in-order=#true }
+kind "A2" is="Thing" alone="never"  { holds "parts" "A3" in-order=#true }
+kind "A3" is="Thing" alone="never"  { holds "parts" "A4" in-order=#true }
+kind "A4" is="Thing" alone="never"  { holds "parts" "A5" in-order=#true }
+kind "A5" is="Thing" alone="never"  { holds "parts" "A6" in-order=#true }
+kind "A6" is="Thing" alone="never"

@@ -1,0 +1,22 @@
+
+00. check UnderOneTop8             0       UNSAT
+UnderOneTop8 seconds=32
+
+00. check UnderOneTop8s            0       UNSAT
+UnderOneTop8s seconds=33
+
+00. check UnderOneTop10        c
+c Try to adapt solver strategies
+c 
+c Adjusting solver for the SAT Race 2015 (alpha feature)
+c Nothing extreme in this problem, continue with glucose default strategies.
+c
+UnderOneTop10 seconds=601
+
+00. check UnderOneTop13        c
+c Try to adapt solver strategies
+c 
+c Adjusting solver for the SAT Race 2015 (alpha feature)
+c Nothing extreme in this problem, continue with glucose default strategies.
+c
+UnderOneTop13 seconds=600

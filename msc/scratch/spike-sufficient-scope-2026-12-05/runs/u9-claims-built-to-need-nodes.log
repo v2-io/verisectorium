@@ -1,0 +1,18 @@
+00. check T1s3                     0       UNSAT
+   T1s3 seconds=1
+00. check T1s4                     0    1/1     SAT
+   T1s4 seconds=1
+00. check T1s7                     0    1/1     SAT
+   T1s7 seconds=1
+00. check T2s4                     0       UNSAT
+   T2s4 seconds=1
+00. check T2s5                     0    1/1     SAT
+   T2s5 seconds=1
+00. check T2s9                     0    1/1     SAT
+   T2s9 seconds=1
+00. check T3s6                     0       UNSAT
+   T3s6 seconds=1
+00. check T3s7                     0    1/1     SAT
+   T3s7 seconds=1
+00. check T3s8                     0    1/1     SAT
+   T3s8 seconds=1

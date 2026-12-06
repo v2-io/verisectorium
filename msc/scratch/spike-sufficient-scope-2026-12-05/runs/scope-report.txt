@@ -1,0 +1,59 @@
+model udon_core: 8 kinds a thing can be (Text, Nil, Int, Float, Bool, Element, Root, Attribute)
+
+1. Rules that make something exist
+   Text is always held (by one of: Element, Root, Attribute). A holder can itself be always held, and so on without end: the 2012 criterion finds a cycle.
+   Nil is always held (by one of: Element, Root, Attribute). A holder can itself be always held, and so on without end: the 2012 criterion finds a cycle.
+   Int is always held (by one of: Element, Root, Attribute). A holder can itself be always held, and so on without end: the 2012 criterion finds a cycle.
+   Float is always held (by one of: Element, Root, Attribute). A holder can itself be always held, and so on without end: the 2012 criterion finds a cycle.
+   Bool is always held (by one of: Element, Root, Attribute). A holder can itself be always held, and so on without end: the 2012 criterion finds a cycle.
+   Attribute is always held (by one of: Element, Root, Attribute). A holder can itself be always held, and so on without end: the 2012 criterion finds a cycle.
+   ComplexNode.children is in order: lowered to `seq`, a thing at position i makes i earlier things exist (bounded by the sequence scope).
+   => 2012 criterion (deleting atoms): NO bound derivable for the node kinds, because of the cycle(s) above.
+
+2. Pruning (hanging a thing from the nearest kept thing above it)
+   Whatever can be above a thing can hold it directly. The lemma applies as stated.
+   Keyed holdings (ComplexNode.attributes by Name): two things with one key can arrive under one holder; meeting points and step nodes are kept to prevent it.
+   This notation cannot state a rule tying what a thing holds to what its holder holds, so nothing else is in the way.
+
+3. Sufficient scope for a claim whose failure names k things and says only what pruning keeps
+   (signature, top or not, above/under, same key, same field value, equality; with holders: also 'directly inside' for a named thing)
+     k   things, no holders   with holders   light (at most one named thing is held under a key)   sequence scope
+     1   3                    4              2                                                     things - 1, or any fixed length
+     2   7                    9              4                                                     things - 1, or any fixed length
+     3   11                   14             6                                                     things - 1, or any fixed length
+   (things between two kept things, per re-hung link: 1; for the light column: 0)
+   Names/keys: at most one per kept keyed thing. Value types (int, bool): held whole; a check proves nothing about other widths.
+
+==========
+model strata: 6 kinds a thing can be (A1, A2, A3, A4, A5, A6)
+
+1. Rules that make something exist
+   A2 is always held (by one of: A1).
+   A3 is always held (by one of: A2).
+   A4 is always held (by one of: A3).
+   A5 is always held (by one of: A4).
+   A6 is always held (by one of: A5).
+   A1.parts is in order: lowered to `seq`, a thing at position i makes i earlier things exist (bounded by the sequence scope).
+   A2.parts is in order: lowered to `seq`, a thing at position i makes i earlier things exist (bounded by the sequence scope).
+   A3.parts is in order: lowered to `seq`, a thing at position i makes i earlier things exist (bounded by the sequence scope).
+   A4.parts is in order: lowered to `seq`, a thing at position i makes i earlier things exist (bounded by the sequence scope).
+   A5.parts is in order: lowered to `seq`, a thing at position i makes i earlier things exist (bounded by the sequence scope).
+   => 2012 criterion (deleting atoms): no cycle among the holder rules; a bound exists by counting forced holders.
+
+2. Pruning (hanging a thing from the nearest kept thing above it)
+   Not everything that can be above a thing can hold it directly:
+     an A6 under an A1 needs a chain of 5 holdings (4 things between)
+     an A5 under an A1 needs a chain of 4 holdings (3 things between)
+     an A6 under an A2 needs a chain of 4 holdings (3 things between)
+     an A4 under an A1 needs a chain of 3 holdings (2 things between)
+     an A5 under an A2 needs a chain of 3 holdings (2 things between)
+     an A6 under an A3 needs a chain of 3 holdings (2 things between)
+   The lemma's single step node becomes a shortest allowed chain: up to 4 things between, per re-hung thing.
+   This notation cannot state a rule tying what a thing holds to what its holder holds, so nothing else is in the way.
+
+3. Sufficient scope for a claim whose failure names k things and says only what pruning keeps
+   (signature, top or not, above/under, same key, same field value, equality; with holders: also 'directly inside' for a named thing)
+     k   things, no holders   with holders   light (at most one named thing is held under a key)   sequence scope
+     2   16                   18             12                                                    things - 1, or any fixed length
+   (things between two kept things, per re-hung link: 4; for the light column: 4)
+   Names/keys: at most one per kept keyed thing. Value types (int, bool): held whole; a check proves nothing about other widths.
