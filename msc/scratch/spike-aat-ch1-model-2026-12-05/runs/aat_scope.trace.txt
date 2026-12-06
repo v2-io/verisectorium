@@ -1,47 +1,47 @@
-# aat_scope.trace, 2026-12-05 20:10, glucose, limit 400s per command, load 2.83 3.69 10.85
+# aat_scope.trace, 2026-12-06 11:04, glucose, limit 400s per command, load 4.58 2.82 2.60
 UNSAT       3s  Check KSound_whole for 4
 UNSAT      11s  Check KIsOfTheChronica_whole for 4
-UNSAT      24s  Check NotBoth_whole for 3 but 1 Cert, 1 Probe, 0 Region
-UNSAT       2s  Check ResidualIsNeeded_whole for 3 but 1 Probe, 0 Region
-SAT         0s  Run ResidualIsNotEnough for 3 but 1 Cert, 0 Probe, 0 Region
+UNSAT      26s  Check NotBoth_whole for 3 but 1 Cert, 1 Probe, 0 Region
+UNSAT       1s  Check ResidualIsNeeded_whole for 3 but 1 Probe, 0 Region
+SAT         1s  Run ResidualIsNotEnough for 3 but 1 Cert, 0 Probe, 0 Region
 UNSAT       1s  Check ChannelMustVary_whole for 3 but 1 Probe, 0 Region
 UNSAT       1s  Check KnownAndReadIsOut_whole for 3 but 1 Probe, 0 Region
 UNSAT       2s  Check CarriesNothingIsOut_whole for 3 but 1 Probe, 0 Region
-UNSAT      18s  Check LeavingIsFinal_whole for 3 but 1 Cert, 1 Probe, 0 Region
-SAT         1s  Run RenewalReenters for 4 but 3 Tick, 1 Cert, 1 Probe, 1 Loop, 1 Law, 2 Run
-SAT         0s  Run OutOnOneRunInOnAnother for 3 but 1 Cert, 1 Probe, 0 Region
-SAT         1s  Run InWhileOwnConductShowsNothing for 3 but 2 Probe, 0 Cert, 0 Region
+UNSAT      19s  Check LeavingIsFinal_whole for 3 but 1 Cert, 1 Probe, 0 Region
+SAT         0s  Run RenewalReenters for 4 but 3 Tick, 1 Cert, 1 Probe, 1 Loop, 1 Law, 2 Run
+SAT         1s  Run OutOnOneRunInOnAnother for 3 but 1 Cert, 1 Probe, 0 Region
+SAT         0s  Run InWhileOwnConductShowsNothing for 3 but 2 Probe, 0 Cert, 0 Region
 UNSAT       1s  Check ZeroCouplingHasNoContrast_whole for 3 but 0 Cert, 0 Probe, 0 Region
-UNSAT       0s  Check ContrastNeedsTwoActions_whole for 3 but 0 Cert, 0 Probe, 0 Region
+UNSAT       1s  Check ContrastNeedsTwoActions_whole for 3 but 0 Cert, 0 Probe, 0 Region
 SAT         1s  Run NoContrastButNotZero for 3 but 1 Cert, 0 Probe, 0 Run, 0 Loop, 1 Law, 0 Region
-SAT         1s  Run ContrastThroughPerceptionAlone for 3 but 0 Cert, 0 Probe, 0 Region
-SAT         0s  Run ContrastWithoutAdaptiveScope for 3 but 1 Cert, 0 Probe, 0 Region
-SAT         1s  Run SomethingIsIn for 3 but 1 Probe, 0 Cert, 0 Region
-SAT         0s  Run AKnownReadLoopRuns for 3 but 0 Probe, 0 Cert, 0 Region
+SAT         0s  Run ContrastThroughPerceptionAlone for 3 but 0 Cert, 0 Probe, 0 Region
+SAT         1s  Run ContrastWithoutAdaptiveScope for 3 but 1 Cert, 0 Probe, 0 Region
+SAT         0s  Run SomethingIsIn for 3 but 1 Probe, 0 Cert, 0 Region
+SAT         1s  Run AKnownReadLoopRuns for 3 but 0 Probe, 0 Cert, 0 Region
 SAT         1s  Run ASilentChannelWithUncertainty for 3 but 0 Probe, 0 Cert, 0 Region
 SAT         0s  Run AZeroCoupledRunWithChoice for 3 but 0 Probe, 0 Cert, 0 Region
 UNSAT       5s  Check UnreachableDoesNotCount_whole for 3 but 1 Probe, 0 Cert, 1 Region
-SAT         1s  Run UnreachableUncertaintyExists for 3 but 0 Probe, 0 Cert, 1 Region
-SAT         0s  Run ATabularLoop for 3 but exactly 2 Omega, exactly 1 Act, exactly 4 Law, 1 Loop, 2 Run, 0 Probe, 0 Cert, 0 Region
+SAT         0s  Run UnreachableUncertaintyExists for 3 but 0 Probe, 0 Cert, 1 Region
+SAT         1s  Run ATabularLoop for 3 but exactly 2 Omega, exactly 1 Act, exactly 4 Law, 1 Loop, 2 Run, 0 Probe, 0 Cert, 0 Region
 UNSAT       1s  Check TabularInMeansUnvisitedReachable_whole for 3 but 4 Tick, exactly 2 Omega, exactly 1 Act, exactly 4 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region
-UNSAT      60s  Check TabularInMeansUnvisitedReachable2_whole for 3 but 4 Tick, exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region
-SAT         0s  Check TabularUnvisitedReachableMeansIn_whole for 3 but 2 Omega, exactly 1 Act, 4 Law, 1 Loop, 2 Run, 0 Probe, 1 Cert, 0 Region
+UNSAT      59s  Check TabularInMeansUnvisitedReachable2_whole for 3 but 4 Tick, exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region
+SAT         1s  Check TabularUnvisitedReachableMeansIn_whole for 3 but 2 Omega, exactly 1 Act, 4 Law, 1 Loop, 2 Run, 0 Probe, 1 Cert, 0 Region
 UNSAT       1s  Check TabularUnvisitedReachableMeansInWithTwoStates_whole for 3 but exactly 2 Omega, exactly 1 Act, exactly 4 Law, 1 Loop, 2 Run, 0 Probe, 1 Cert, 0 Region
-UNSAT      16s  Check TabularUnvisitedReachableMeansInWithTwoStates2_whole for 3 but exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 0 Probe, 1 Cert, 0 Region
+UNSAT      15s  Check TabularUnvisitedReachableMeansInWithTwoStates2_whole for 3 but exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 0 Probe, 1 Cert, 0 Region
 UNSAT       7s  Check VisitedRowsAreFixed_whole for 3 but 4 Tick, 1 Loop, 2 Run, 0 Probe, 0 Cert, 0 Region
 SAT         1s  Run CorrelatedRowsBreakTheTabularSentence for 3 but exactly 2 Omega, exactly 1 Act, 2 Law, 1 Loop, 2 Run, 0 Probe, 1 Cert, 0 Region
-SAT         0s  Run HousingTwin for 3 but exactly 1 Act, 2 Loop, 4 Run, 1 Probe, 1 Cert, 0 Region
-SAT        10s  Run ATabularLoopWithTwoActions for 3 but exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 0 Probe, 0 Cert, 0 Region
+SAT         1s  Run HousingTwin for 3 but exactly 1 Act, 2 Loop, 4 Run, 1 Probe, 1 Cert, 0 Region
+SAT         9s  Run ATabularLoopWithTwoActions for 3 but exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 0 Probe, 0 Cert, 0 Region
 UNSAT       4s  Check ReadStateFollowsTheChronica_whole for 4
 UNSAT       8s  Check KnownAndReadLeavesOnePair_whole for 4
 UNSAT       3s  Check SameStateSameFuture_whole for 4
 UNSAT       8s  Check ZeroCouplingIgnoresTheAction_whole for 4
 UNSAT       7s  Check OutIsKept_whole for 3 but 1 Cert, 0 Probe, 0 Region
-SAT         0s  Run OutIsNotKeptUnderChance for 3 but 1 Cert, 0 Probe, 0 Region
-SAT         1s  Run TabularHypothesisBeforeTheEnd for 3 but 4 Tick, exactly 2 Omega, exactly 1 Act, exactly 4 Law, 1 Loop, 2 Run, 0 Probe, 0 Cert, 1 Region
+SAT         1s  Run OutIsNotKeptUnderChance for 3 but 1 Cert, 0 Probe, 0 Region
+SAT         0s  Run TabularHypothesisBeforeTheEnd for 3 but 4 Tick, exactly 2 Omega, exactly 1 Act, exactly 4 Law, 1 Loop, 2 Run, 0 Probe, 0 Cert, 1 Region
 SAT         7s  Run TabularHypothesisBeforeTheEnd2 for 3 but 4 Tick, exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 0 Probe, 0 Cert, 1 Region
-UNSAT       0s  Check ReasonWhenOnePairIsLeft_whole for 4 but 1 Tick, 0 Loop, 0 Run, 0 Probe, 0 Cert, 0 Region
-UNSAT       1s  Check ReasonWhenOneObservation_whole for 4 but 1 Tick, 0 Loop, 0 Run, 0 Probe, 0 Cert, 0 Region
-UNSAT       0s  Check ReasonWhenChannelCarriesNothing_whole for 4 but 1 Tick, 1 Loop, 0 Run, 0 Probe, 0 Cert, 0 Region
-UNSAT       1s  Check ReasonWhenUnreachable_whole for 4 but 1 Tick, 0 Loop, 0 Run, 0 Probe, 0 Cert, 1 Region
+UNSAT       1s  Check ReasonWhenOnePairIsLeft_whole for 4 but 1 Tick, 0 Loop, 0 Run, 0 Probe, 0 Cert, 0 Region
+UNSAT       0s  Check ReasonWhenOneObservation_whole for 4 but 1 Tick, 0 Loop, 0 Run, 0 Probe, 0 Cert, 0 Region
+UNSAT       1s  Check ReasonWhenChannelCarriesNothing_whole for 4 but 1 Tick, 1 Loop, 0 Run, 0 Probe, 0 Cert, 0 Region
+UNSAT       0s  Check ReasonWhenUnreachable_whole for 4 but 1 Tick, 0 Loop, 0 Run, 0 Probe, 0 Cert, 1 Region
 SAT         1s  Check ReasonWhenUnreachableWithoutClosure_whole for 4 but 1 Tick, 0 Loop, 0 Run, 0 Probe, 0 Cert, 1 Region

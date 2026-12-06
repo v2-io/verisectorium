@@ -298,7 +298,7 @@ Worse on what the segment is for, as above. And this very line shows the hazard:
 
 For the causal postulate: no. The postulate is one sentence, `CausalOrder` is a reading of it that holds by construction, and the segment's interest is in what it carefully does not claim ("a statement about the structure of *possible* influence, not about actual influence").
 
-For the theory from chapter 2 on, I am guessing from an outline: a model of this kind would show what depends on what, and which claims are about every step, and would be silent on the mathematics. Whether that is illumination depends on whether the reader already has the mathematics.
+For the theory from chapter 2 on I have read only the outline's tables, through Part II, and my first guess from them was too sweeping. The chapters on mismatch, gain, persistence and the sector condition are analysis and probability, and there a model of this kind would show what depends on what and be silent on the mathematics. But a cross-family audit of these spikes pointed out, rightly, that the outline also lists claims whose content is graphs and relations: that status propagation is exact if and only if the strategy graph is an AND/OR tree (`#deriv-graph-structure`), the AND/OR scope, the order of the orient cascade, directed separation as the absence of a causal path, class coercion by wrapping. Those are the kind of statement a relational model can say, and unlike chapter 1 they are not all true by construction, so a search for counterexamples might find something there that reading would not. I have not read any of those segments.
 
 ## About the notation as against plain Alloy, for this purpose only
 

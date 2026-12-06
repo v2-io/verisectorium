@@ -81,7 +81,7 @@ Both are now `gap` lines. They are two more places where the text leaves somethi
 
 Joseph, 2026-12-05, relayed by the main session: the agent "is free to add/insert additional working notes wherever it would like-- just don't remove any or change anything else over in ASF for now please."
 
-Two ASF commits, neither pushed. `761fcb54` (three lines added, none removed) follows the second read: a correction bullet beneath the item (c) note, which is left as first written, and a paragraph under the nominal note naming the two audits and the open item's world / channel / self typing. The second reader confirmed by `vsect check`, against an exported copy of the commit before, that `e7e4b450` lapsed no recorded check.
+Two ASF commits. I pushed neither; as of 2026-12-06 both are on ASF's `origin/main`, pushed by someone else. `761fcb54` (three lines added, none removed) follows the second read: a correction bullet beneath the item (c) note, which is left as first written, and a paragraph under the nominal note naming the two audits and the open item's world / channel / self typing. The second reader confirmed by `vsect check`, against an exported copy of the commit before, that `e7e4b450` lapsed no recorded check.
 
 First, ASF commit `e7e4b450`, twelve lines added and none removed, in three segments' Working Notes:
 

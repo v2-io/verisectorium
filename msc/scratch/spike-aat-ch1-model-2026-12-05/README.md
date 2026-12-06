@@ -51,11 +51,12 @@ The opening taken: the seven segments of chapter 1 of `~/src/arch/asf/01-aat-cor
 - Reading Nelson et al. 2012, whose bound computation is what a lowering that owned its formulas would use where mine has a text test that was broken twice.
 - The averaged predicate, and the agent's own conduct before the time of assessment (the model has the pointwise predicate at one run's history).
 - A lowering to OCaml. The declarations could be lowered; the rules and claims are Alloy text (`notes/20`).
-- Chapter 2 onward. I read none of it.
+- Chapter 2 onward. I read none of it beyond the outline's tables. A later audit names segments in Parts II and III whose content is graphs and relations (`#deriv-graph-structure`, `#scope-and-or`, `#der-orient-cascade`, `#der-directed-separation`); those are the obvious next thing to model, and more likely than chapter 1 to yield something reading would not.
 - A reader of the generated Alloy other than Alloy.
 
 ## Status at the foot
 
 - 2026-12-05, evening: a first independent read (`de-novo-feedback-1.md`), after the first commit; answered in `notes/08`.
 - 2026-12-05, later: a second independent read (`de-novo-feedback-2.md`), of the corrected state. It re-derived the lemma and table of `notes/45`, both tabular directions, both claims of `notes/10` and Part 1 of `notes/30`, and reran the four main modules with the same 84 results. It found three examples whose instances were not what they were named for, an insufficient repair in a note I had added to ASF, six statements that did not match the files, and that "the model found" overstated the model's part. Answered in `notes/09`.
-- What has been read by nobody but me: `notes/09`, the changes it lists (three examples, two new entries, the gaps), and the second ASF commit.
+- 2026-12-06: a cross-family audit (Gemini; `../../notes/33-2026-12-06-small-scope-four-spikes.feedback-1.md`, §3). It re-derived ten of the eleven step proofs as sound and found the eleventh's size leans on a rule of the model; found that an example I added after the second read had a degenerate instance I had not opened; and confirmed the "nominal agent" finding from the segments. Answered in the last section of `notes/09`.
+- What has been read by nobody but me (as of the second read): `notes/09`, the changes it lists (three examples, two new entries, the gaps), and the second ASF commit.

@@ -270,7 +270,7 @@ assert VisitedRowsAreFixed {
 VisitedRowsAreFixed_whole : check VisitedRowsAreFixed for 3 but 4 Tick, 1 Loop, 2 Run, 0 Probe, 0 Cert, 0 Region
 
 CorrelatedRowsBreakTheTabularSentence : run {
-  (det[] and (some r, r2 : Run, t : Tick, k : t + t.nexts | (all l, m : r.loop.poss.Omega | l.h = m.h and l.h1 = m.h1 and reads[l]) and (all x : Omega, a : Act | not lone r.loop.poss.Omega.T[x][a]) and sameHist[r2, r, t] and not visited[r2, k, r2.om[k], r2.ac[k]] and Out[r, t]))
+  (det[] and (some r, r2 : Run, t : Tick, k : t + t.nexts | (all l, m : r.loop.poss.Omega | l.h = m.h and l.h1 = m.h1 and reads[l]) and (all x : Omega, a : Act | not lone r.loop.poss.Omega.T[x][a]) and r.loop.poss = r.loop.poss.Omega -> r.loop.poss[Law] and not lone r.K[first] and sameHist[r2, r, t] and not visited[r2, k, r2.om[k], r2.ac[k]] and Out[r, t]))
 } for 3 but exactly 2 Omega, exactly 1 Act, 2 Law, 1 Loop, 2 Run, 0 Probe, 1 Cert, 0 Region
 
 HousingTwin : run {

@@ -261,8 +261,8 @@ WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers i
 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
 
 00. run   CorrelatedRowsBreakTheTabularSentence     0    1/1     SAT
-c last restart ## conflicts  :  21 263 
-c last restart ## conflicts  :  0 262 
+c last restart ## conflicts  :  25 257 
+c last restart ## conflicts  :  0 275 
 Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
 WARNING: A restricted method in java.lang.System has been called
 WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
