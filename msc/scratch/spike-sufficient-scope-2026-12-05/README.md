@@ -88,4 +88,4 @@ From the brief: "For a given model, can a scope be computed, per signature, at w
 - All runs named in this file have finished or been stopped, as stated above. `runs/final-batch.sh` was killed partway (I do not know by what) and `runs/final-batch-2.sh` finished it.
 - Independent read: done once (`de-novo-feedback-1.md`), against the files as they stood at about 17:40 MST. Its findings were accepted and applied; `05-what-the-guesses-came-to.md` lists them. Nobody has read the corrected files, the `light` and `hard` fuzz arms, `u10`, `u11`, or the changes to the three tools made after it.
 - The lead's proposal for AAT (a separate piece of work on ASF's first chapter) is in `DEBRIEF.md` point 11.
-- 2026-12-06: `30-…` and `witness-count/` added. `sed`-style paths in `witness-count/run.sh` assume the Homebrew JDK and Alloy jar.
+- 2026-12-06: `30-…` and `witness-count/` added. `witness-count/run.sh` has the paths of the Homebrew JDK and Alloy jar written into it.
