@@ -133,3 +133,30 @@ Beyond that, I think the next step is a decision of Joseph's and not another spi
 - Two cautions the agent gave, which I repeat because they bear on how far to lean on this: it changed the counter's rules twice after seeing where it fell short, so the table is not an independent test of the final counter; and it compared one uniform scope per row, not spike 3's per-signature numbers.
 
 What is not done: the three unexplained rows; a second reader for the counter; the per-signature comparison.
+
+## 4. What a reader of a different architecture found
+
+*Added 2026-12-06. Joseph asked for a de novo audit by `agy` starting at this note. It ran as Gemini 4 Neon (xhigh) with a three-sentence brief and wrote `33-2026-12-06-small-scope-four-spikes.feedback-1.md` beside this file, which I read whole. It is the first reader in this work that is not the same model family as the writers. Below: what it found that changes something above, and which of those I checked myself. Its report has a section on what it did and did not check; it reran none of the large sweeps. Sections 1 to 3 are left as written; this section is the correction.*
+
+**Reproduced by me, each in a few lines of Alloy 6.2.0:**
+
+- **A trap in what section 2 recommends for Chikara.** "Lower 'always' claims in one-step form" is unsound if the lowering uses Alloy 6's own time. With a system that must go A to B to C to A, `check { cur != B implies cur' != B } for 2 steps` reports no counterexample, because a behaviour must close into a loop within the bound and the offending step lies on no two-state loop; at 3 steps the counterexample appears. With a fourth state that loops on itself, `run {}` at 2 steps succeeds while the check still passes falsely, so the emptiness guard this note also recommends does not catch it. A one-step check has to be emitted as two plain moments with no "always", which is what spike 4 did.
+- **Spike 1's "per signature" does not mean per sub-signature.** A failure naming one atom of a parent signature that must belong to a child is missed at `1 Super, 0 Sub1`. The count has to be taken over top-level signatures with the children left unbounded.
+- **Spike 3's open puzzle about forbidding overflow.** It is not that a check and the run of its negation disagree. `check { s implies o }` and `run { not (s implies o) }` agree (both find the false counterexample); `check { (not s) or o }` and `run { s and not o }` agree (both find none). So two ways of writing the same condition are treated differently under that option. The audit attributes this to how the 2012 overflow paper's translation handles `implies`; I did not read that paper and repeat the attribution as its.
+- **ASF's two commits are pushed** (they are on `origin/main` there), where section 1 says unpushed. I had not pushed them and do not know when that changed.
+
+**Not reproduced by me, and bearing on section 3:**
+
+- The three "unexplained" rows where the count fell short in the 7% class are, by its account, student `run` commands that entered spike 3's table through a filter that did not ask whether a command was a check: 22 such rows in all. With them removed the count never falls short in that class at a uniform scope.
+- The count was inflated on 41.7% of rows by a wrapper the teaching platform puts around each check, whose two halves were both counted. Without that, mean waste falls from 3.78 to 2.73 over all rows, and inside the 7% class to 0.93 with 100% coverage, which is as tight as a constant 2 and covers more. So section 3's "no better than a constant 3, and more than twice as wasteful" is partly an artifact, and inside the class where the theorem applies the count does better than I reported.
+- Compared per signature and not at one uniform scope (the comparison section 3 lists as not done), the counter falls short on about a third of the rows in that class, nearly all because it never reads what the declarations force (`one sig`, an ordered signature), and once because of a missing case for `lone`, which the audit confirmed with a run: no counterexample at the counter's numbers, one at the next size.
+- It judges that the 7% figure survives roughly (a small single-digit share), and that section 2's "nobody got a tool to do the labelling reliably" is strengthened: a third tool, written carefully over Alloy's own parsed form, was unsound in two ways.
+
+**Where I was wrong in section 2, by its reading, and I agree:**
+
+- **"Only chapter 1 is sayable this way"** and "Alloy is the wrong place for most of ASF" were ungrounded. They came from one agent's look at the first four chapters' table, relayed by me and then stated flatly as my own conclusion. Neither that agent nor spike 4 read the rest of the outline. The audit read it and names graph- and relation-shaped material in the later parts (status propagation over a graph, directed separation and its behaviour under composition, class coercion by wrapping, the orient cascade, observability dominance). I have not read those segments either. What can honestly be said is that chapter 1 was modeled and nothing else was looked at.
+- "Five of seven every-step claims are proofs" mixes two counts; across spike 4's two models there are twelve such claims, eleven claimed as one-step proofs, and one of the eleven leans on another without saying so.
+
+**Also found, in the spikes themselves** (each is in the audit with its files): two errors beside spike 2's pruning lemma (its lightest form can lengthen a sequence; its Alloy command is too small when a claim names names or kinds directly); a degenerate saved instance in an example spike 4 added after its second read; and smaller slips in this note's section 1, listed in the audit's table.
+
+**What I make of the audit itself.** Its findings concentrate where this note said the risk was: in post-review corrections nobody had read, and in section 3's counter. Every earlier reader had been the same model family as the writers and none had found these. One run is one run, but it is the first evidence here for something section 2 only asserted, that agreement among same-family readers is weaker than it looks.
