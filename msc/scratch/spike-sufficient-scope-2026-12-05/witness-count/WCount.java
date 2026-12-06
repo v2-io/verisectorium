@@ -93,6 +93,18 @@ public class WCount {
     static V vars(ExprQt q) { V r = zero(); for (Decl d : q.decls) for (ExprHasName v : d.names) r = r.add(cols(d.expr)).add(hid(d.expr)); return r; }
     static V fe(V body) { return V.mx(body.hi) > 0 ? body.flag(FE) : body; }
 
+    static final boolean STRIP = "1".equals(System.getenv("STRIP_WRAPPER"));
+    // Alloy4Fun wraps many hidden checks as `(some ThisShouldBeRejected iff (s and not o)) and (p implies (s iff o))`.
+    // The first conjunct is bookkeeping for the platform; counting it adds the two predicates' needs a second time.
+    static boolean wrapper(Expr e) {
+        if (!STRIP) return false;
+        e = strip(e);
+        if (!(e instanceof ExprBinary) || ((ExprBinary) e).op != ExprBinary.Op.IFF) return false;
+        Expr l = strip(((ExprBinary) e).left);
+        if (!(l instanceof ExprUnary) || ((ExprUnary) l).op != ExprUnary.Op.SOME) return false;
+        String t = ((ExprUnary) l).sub.toString();
+        return t.contains("ThisShouldBeRejected") || t.contains("RejectedByOracle");
+    }
     static V T(Expr f) {
         f = strip(f);
         // (second fix: the remaining unflagged shortfalls were `r in A some -> B`, which the rules below read as a plain containment)
@@ -109,7 +121,7 @@ public class WCount {
                     default: return T(u.sub); } }
             if (f instanceof ExprBinary) { ExprBinary b = (ExprBinary) f;
                 switch (b.op) {
-                    case AND: return T(b.left).add(T(b.right));
+                    case AND: return (wrapper(b.left) ? zero() : T(b.left)).add(wrapper(b.right) ? zero() : T(b.right));
                     case OR: return T(b.left).sel(T(b.right));
                     case IMPLIES: return F(b.left).sel(T(b.right));
                     case IFF: return T(b.left).add(T(b.right)).sel(F(b.left).add(F(b.right)));
@@ -124,7 +136,7 @@ public class WCount {
                     case UNTIL: case RELEASES: case SINCE: case TRIGGERED: return T(b.left).add(T(b.right)).flag(TEMP);
                     default: return zero(); } }
             if (f instanceof ExprList) { ExprList l = (ExprList) f; V r = null;
-                if (l.op == ExprList.Op.AND) { r = zero(); for (Expr a : l.args) r = r.add(T(a)); return r; }
+                if (l.op == ExprList.Op.AND) { r = zero(); for (Expr a : l.args) if (!wrapper(a)) r = r.add(T(a)); return r; }
                 if (l.op == ExprList.Op.OR) { for (Expr a : l.args) r = (r == null) ? T(a) : r.sel(T(a)); return r == null ? zero() : r; }
                 return zero(); }
             if (f instanceof ExprQt) { ExprQt q = (ExprQt) f;
@@ -132,6 +144,9 @@ public class WCount {
                     case ALL: return fe(T(q.sub));
                     case NO: return fe(F(q.sub));
                     case SOME: case ONE: return vars(q).add(T(q.sub));
+                    // lone x | f is "for all x, y: not f(x) or not f(y) or x = y": the body's falsity can need atoms for every pair.
+                    // (Missing until the outside audit found it: note 33's feedback-1, section 1.3; it fell to `default` and returned zero.)
+                    case LONE: return fe(F(q.sub));
                     default: return zero(); } }
             if (f instanceof ExprITE) { ExprITE i = (ExprITE) f; return T(i.cond).add(T(i.left)).sel(F(i.cond).add(T(i.right))); }
             if (f instanceof ExprLet) return T(((ExprLet) f).sub);
@@ -157,7 +172,7 @@ public class WCount {
                     default: return F(u.sub); } }
             if (f instanceof ExprBinary) { ExprBinary b = (ExprBinary) f;
                 switch (b.op) {
-                    case AND: return F(b.left).sel(F(b.right));
+                    case AND: return wrapper(b.left) ? F(b.right) : wrapper(b.right) ? F(b.left) : F(b.left).sel(F(b.right));
                     case OR: return F(b.left).add(F(b.right));
                     case IMPLIES: return T(b.left).add(F(b.right));
                     case IFF: return T(b.left).add(F(b.right)).sel(F(b.left).add(T(b.right)));
@@ -170,7 +185,7 @@ public class WCount {
                     case UNTIL: case RELEASES: case SINCE: case TRIGGERED: return F(b.left).add(F(b.right)).flag(TEMP);
                     default: return zero(); } }
             if (f instanceof ExprList) { ExprList l = (ExprList) f; V r = null;
-                if (l.op == ExprList.Op.AND) { for (Expr a : l.args) r = (r == null) ? F(a) : r.sel(F(a)); return r == null ? zero() : r; }
+                if (l.op == ExprList.Op.AND) { for (Expr a : l.args) if (!wrapper(a)) r = (r == null) ? F(a) : r.sel(F(a)); return r == null ? zero() : r; }
                 if (l.op == ExprList.Op.OR) { r = zero(); for (Expr a : l.args) r = r.add(F(a)); return r; }
                 if (l.op == ExprList.Op.DISJOINT && l.args.size() > 0) return cols(l.args.get(0));
                 return zero(); }

@@ -3,15 +3,17 @@
 import gzip, csv, collections, glob, os, sys
 S = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "spike-scope-in-real-models-2026-12-05")
 cnt = {}
-for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "out-*.tsv"))):
+PREFIX = sys.argv[1] if len(sys.argv) > 1 else "out"     # "out" or "out-stripped"
+for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), PREFIX + "-[0-9].tsv"))):
     for l in open(f):
         p = l.rstrip("\n").split("\t")
         key = (p[0].split("/")[-2], p[0].split("/")[-1][:-4], p[1])
-        cnt[key] = None if p[2].startswith("ERR") else dict(hi=int(p[2]), lo=int(p[3]), fl=p[4], hivec=p[5])
+        cnt[key] = None if p[2].startswith("ERR") else dict(hi=int(p[2]), lo=int(p[3]), fl=p[4], hivec=p[5], kind=p[7])
 rows = []; skipped = collections.Counter()
 for r in csv.DictReader(gzip.open(os.path.join(S, "runs", "a4f-rows.csv.gz"), "rt")):
     c = cnt.get((r["stem"], r["code"], r["cmd_index"]))
     if c is None: skipped["no count (parse error)"] += 1; continue
+    if c["kind"] != "check": skipped["a student's own `run` command with a hidden check's name (found by the outside audit)"] += 1; continue
     if "TEMP" in c["fl"]: skipped["temporal operator in the check"] += 1; continue
     if r["minN"] == "": skipped["no counterexample found at any scope 0..6 (accepted, or timed out)"] += 1; continue
     rows.append(dict(ch=r["challenge"], label=r["label"], need=int(r["minN"]), orig=r["orig"], subs=int(r["submissions"]), **c))

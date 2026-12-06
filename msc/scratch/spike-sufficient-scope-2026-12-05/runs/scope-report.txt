@@ -23,6 +23,8 @@ model udon_core: 8 kinds a thing can be (Text, Nil, Int, Float, Bool, Element, R
      2   7                    9              4                                                     things - 1, or any fixed length
      3   11                   14             6                                                     things - 1, or any fixed length
    (things between two kept things, per re-hung link: 1; for the light column: 0)
+   Sequence scope: for the light column it must be things - 1; 'any fixed length' holds only for the other two columns.
+   If the claim names keys or type values of its own (not through a kept thing), add that many to those types' scopes.
    Declared types with a constant (Kind: RootKind): the constant takes one atom of that type's scope, so give the type one more than the things.
    Names/keys: at most one per kept keyed thing. Value types (int, bool): held whole; a check proves nothing about other widths.
 
@@ -58,4 +60,6 @@ model strata: 6 kinds a thing can be (A1, A2, A3, A4, A5, A6)
      k   things, no holders   with holders   light (at most one named thing is held under a key)   sequence scope
      2   16                   18             12                                                    things - 1, or any fixed length
    (things between two kept things, per re-hung link: 4; for the light column: 4)
+   Sequence scope: for the light column it must be things - 1; 'any fixed length' holds only for the other two columns.
+   If the claim names keys or type values of its own (not through a kept thing), add that many to those types' scopes.
    Names/keys: at most one per kept keyed thing. Value types (int, bool): held whole; a check proves nothing about other widths.

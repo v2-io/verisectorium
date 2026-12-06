@@ -28,3 +28,11 @@
 - A sentence about the 2012 paper that the paper contradicts (G1 above).
 - Item 6's wording; "never lengthens a sequence"; the 2k clause reaching atoms the light lemma does not keep; a fourth hand count off; a pointer to a result that was not there; "two ways" in one file and "three ways" in another.
 - That my Alloy-side random tests had no demonstrated power, no arm at the light scope, and one kind in the Python test. The control arm has since finished: 200 claims, no miss, so the reader's doubt about it was right.
+
+## Errors an outside audit caught (note 33's `feedback-1.md`, a different model family), all accepted
+
+- Light pruning can lengthen a sequence (three elements under three attributes of one root). My "holds at each sequence scope separately" was false for the light version. Reasoned through by me: it holds.
+- The Alloy command `for N but (N+1) Kind` is too small when the claim names names or kinds directly.
+- `20-three-routes.md` still said the fourth route was not built.
+- In the witness counter (`30-…`): student `run` commands counted as checks, a platform wrapper counted twice, a missing `lone` case, and declarations not read. The first two rerun by me and confirmed.
+

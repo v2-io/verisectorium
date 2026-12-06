@@ -21,7 +21,7 @@ From the brief: "For a given model, can a scope be computed, per signature, at w
 3. `20-three-routes.md`: the routes compared on udon's six checks; cost; what a lowering could report.
 4. `05-what-the-guesses-came-to.md` beside `00-map-and-guesses.md`: what I expected, where I was wrong, and the errors the runs caught.
 5. `de-novo-feedback-1.md`: the independent read. Worth reading before trusting anything in 2.
-6. `30-witness-count-against-measured-scopes.md`: added 2026-12-06 at Joseph's request. A count of "atoms named by the failure" over Alloy's syntax tree, run against spike 3's 63,014 measured minimum scopes. Short answer: it does not predict what real errors need, and only 7% of the rows are in the class where such a count is a theorem. Unread by anyone but me.
+6. `30-witness-count-against-measured-scopes.md`: added 2026-12-06 at Joseph's request. A count of "atoms named by the failure" over Alloy's syntax tree, run against spike 3's 63,014 measured minimum scopes. Short answer: it does not predict what real errors need, and only 7% of the rows are in the class where such a count is a theorem; in that class it covers every row at half a constant's waste. Read and corrected once, by an outside audit (its corrections are the first section of that file).
 
 ## What exists
 

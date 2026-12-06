@@ -88,5 +88,7 @@ ks.each do |k|
   puts format("   %3d   %-19s  %-13s  %-52s  %s", k, a, b, c, "things - 1, or any fixed length")
 end
 puts "   (things between two kept things, per re-hung link: #{between}; for the light column: #{worst - 1})"
+puts "   Sequence scope: for the light column it must be things - 1; 'any fixed length' holds only for the other two columns."
+puts "   If the claim names keys or type values of its own (not through a kept thing), add that many to those types' scopes."
 puts "   Declared types with a constant (#{m.constants.map { |c, of, _| "#{of}: #{c}" }.join(', ')}): the constant takes one atom of that type's scope, so give the type one more than the things." unless m.constants.empty?
 puts "   Names/keys: at most one per kept keyed thing. Value types (int, bool): held whole; a check proves nothing about other widths."
