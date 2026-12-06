@@ -21,6 +21,7 @@ From the brief: "For a given model, can a scope be computed, per signature, at w
 3. `20-three-routes.md`: the routes compared on udon's six checks; cost; what a lowering could report.
 4. `05-what-the-guesses-came-to.md` beside `00-map-and-guesses.md`: what I expected, where I was wrong, and the errors the runs caught.
 5. `de-novo-feedback-1.md`: the independent read. Worth reading before trusting anything in 2.
+6. `30-witness-count-against-measured-scopes.md`: added 2026-12-06 at Joseph's request. A count of "atoms named by the failure" over Alloy's syntax tree, run against spike 3's 63,014 measured minimum scopes. Short answer: it does not predict what real errors need, and only 7% of the rows are in the class where such a count is a theorem. Unread by anyone but me.
 
 ## What exists
 
@@ -87,3 +88,4 @@ From the brief: "For a given model, can a scope be computed, per signature, at w
 - All runs named in this file have finished or been stopped, as stated above. `runs/final-batch.sh` was killed partway (I do not know by what) and `runs/final-batch-2.sh` finished it.
 - Independent read: done once (`de-novo-feedback-1.md`), against the files as they stood at about 17:40 MST. Its findings were accepted and applied; `05-what-the-guesses-came-to.md` lists them. Nobody has read the corrected files, the `light` and `hard` fuzz arms, `u10`, `u11`, or the changes to the three tools made after it.
 - The lead's proposal for AAT (a separate piece of work on ASF's first chapter) is in `DEBRIEF.md` point 11.
+- 2026-12-06: `30-…` and `witness-count/` added. `sed`-style paths in `witness-count/run.sh` assume the Homebrew JDK and Alloy jar.

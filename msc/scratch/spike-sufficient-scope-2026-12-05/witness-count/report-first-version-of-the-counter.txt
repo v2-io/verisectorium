@@ -1,0 +1,70 @@
+rows of spike 3's table: 63014; used here: 45987
+  left out, no counterexample found at any scope 0..6 (accepted, or timed out): 13831
+  left out, temporal operator in the check: 3196
+
+ALL static rows with a counterexample  (45987 rows)
+  constant 2                         covers  92.3%   exactly right  33.9%   mean scope wasted where it covers 0.67
+  constant 3                         covers  99.7%   exactly right   7.4%   mean scope wasted where it covers 1.54
+  count, larger branch (hi)          covers  99.7%   exactly right   8.2%   mean scope wasted where it covers 3.27
+  count, cheaper branch (lo)         covers  94.1%   exactly right  36.2%   mean scope wasted where it covers 0.90
+  hi, but at least 1                 covers  99.7%   exactly right   8.2%   mean scope wasted where it covers 3.27
+  hi capped at 3                     covers  99.4%   exactly right  14.8%   mean scope wasted where it covers 1.32
+
+rows whose count carries no flag (no for-all-exists, no closure asserted, no integers)  (4378 rows)
+  constant 2                         covers  99.8%   exactly right  19.3%   mean scope wasted where it covers 0.91
+  constant 3                         covers 100.0%   exactly right   0.2%   mean scope wasted where it covers 1.91
+  count, larger branch (hi)          covers  99.5%   exactly right  34.0%   mean scope wasted where it covers 1.24
+  count, cheaper branch (lo)         covers  89.3%   exactly right  71.2%   mean scope wasted where it covers 0.22
+  hi, but at least 1                 covers  99.5%   exactly right  33.8%   mean scope wasted where it covers 1.24
+  hi capped at 3                     covers  99.5%   exactly right  34.1%   mean scope wasted where it covers 0.99
+
+rows flagged FE  (40801 rows)
+  constant 2                         covers  91.5%   exactly right  35.5%   mean scope wasted where it covers 0.64
+  constant 3                         covers  99.7%   exactly right   8.2%   mean scope wasted where it covers 1.50
+  count, larger branch (hi)          covers  99.9%   exactly right   5.0%   mean scope wasted where it covers 3.53
+  count, cheaper branch (lo)         covers  95.2%   exactly right  32.1%   mean scope wasted where it covers 0.98
+  hi, but at least 1                 covers  99.9%   exactly right   5.0%   mean scope wasted where it covers 3.53
+  hi capped at 3                     covers  99.6%   exactly right  12.4%   mean scope wasted where it covers 1.36
+
+rows flagged CL  (8028 rows)
+  constant 2                         covers  83.6%   exactly right  40.0%   mean scope wasted where it covers 0.55
+  constant 3                         covers  98.6%   exactly right  15.0%   mean scope wasted where it covers 1.32
+  count, larger branch (hi)          covers  99.0%   exactly right   5.3%   mean scope wasted where it covers 4.94
+  count, cheaper branch (lo)         covers  91.2%   exactly right  30.6%   mean scope wasted where it covers 1.25
+  hi, but at least 1                 covers  99.0%   exactly right   5.3%   mean scope wasted where it covers 4.94
+  hi capped at 3                     covers  97.7%   exactly right  18.3%   mean scope wasted where it covers 1.21
+
+rows flagged CARD  (1277 rows)
+  constant 2                         covers  85.0%   exactly right  31.6%   mean scope wasted where it covers 0.66
+  constant 3                         covers  99.8%   exactly right  14.8%   mean scope wasted where it covers 1.42
+  count, larger branch (hi)          covers  98.2%   exactly right  12.0%   mean scope wasted where it covers 3.53
+  count, cheaper branch (lo)         covers  90.8%   exactly right  36.3%   mean scope wasted where it covers 0.95
+  hi, but at least 1                 covers  98.2%   exactly right  12.0%   mean scope wasted where it covers 3.53
+  hi capped at 3                     covers  98.0%   exactly right  26.0%   mean scope wasted where it covers 1.14
+
+Measured need against the count (hi), all rows: rows are need 0..4, columns are hi 0,1,2,3,4,5,6+
+  need 0:     10      41     352     380     239     233     245
+  need 1:      3    1295    5272    5485    3883    3542    5863
+  need 2:      0      46    2176    3730    2332    2662    4651
+  need 3:      0       0      88     282     546     655    1841
+  need 4:      0       0       2       4       9      14     106
+
+Rank correlation (Spearman) of need with hi: 0.226 ; with lo: 0.375 ; unflagged rows, with hi: 0.056
+
+Where the count (hi) falls short of the need, by exercise (top 15), with the flags seen there:
+     54  Graphs                 weaklyConnected flags [('CL', 54)]  shortfall [(1, 54)]
+     12  Production line v2     inv2         flags [('none', 11), ('CARD', 1)]  shortfall [(1, 12)]
+     12  Graphs                 acyclic      flags [('CL', 12)]  shortfall [(1, 12)]
+      8  Production line v3     inv2         flags [('CARD', 8)]  shortfall [(1, 8)]
+      6  Courses v1             inv3         flags [('none', 4), ('CARD', 2)]  shortfall [(1, 6)]
+      6  Production line v2     inv5         flags [('FE', 6)]  shortfall [(1, 6)]
+      5  Production line v2     inv6         flags [('FE CL', 5)]  shortfall [(1, 4), (2, 1)]
+      4  Courses v2             inv12        flags [('FE CARD', 4)]  shortfall [(1, 4)]
+      4  Courses v1             inv13        flags [('FE', 4)]  shortfall [(1, 4)]
+      4  Courses v1             inv12        flags [('FE CARD', 3), ('FE', 1)]  shortfall [(1, 4)]
+      4  Production line v3     inv5         flags [('FE', 4)]  shortfall [(1, 4)]
+      3  Courses v2             inv1         flags [('CARD', 2), ('none', 1)]  shortfall [(1, 3)]
+      3  Courses v1             inv1         flags [('none', 3)]  shortfall [(1, 3)]
+      2  Courses v2             inv13        flags [('FE', 2)]  shortfall [(1, 2)]
+      2  Courses v1             inv5         flags [('FE', 1), ('FE CARD', 1)]  shortfall [(1, 2)]
+  total short: 143 of 45987; of those, unflagged: 23
