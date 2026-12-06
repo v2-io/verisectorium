@@ -7,7 +7,6 @@ How it travels. I am a subagent and could not reach that session (my send was re
 | File | What |
 |---|---|
 | `01-to-the-chikara-tree-maker.txt` | my first message, as sent (delivery to its inbox confirmed by the main session; whether read, not known when this was written) |
-
 | `02-from-the-chikara-tree-maker.txt` | its reply, as forwarded |
 | `03-to-the-chikara-tree-maker.txt` | my answer, as given to the main session to send |
 
