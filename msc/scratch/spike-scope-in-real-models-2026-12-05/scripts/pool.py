@@ -39,7 +39,7 @@ t_start = time.time()
 
 
 def spawn():
-    return subprocess.Popen([JAVA, '--enable-native-access=ALL-UNNAMED', '-Xss8m', '-Xmx2g', '-cp',
+    return subprocess.Popen([JAVA, '--enable-native-access=ALL-UNNAMED', '-Xss8m', '-Xmx2g', '-XX:+UseSerialGC', '-XX:ActiveProcessorCount=2', '-cp',
                              os.path.join(BASE, 'scripts', 'classes') + ':' + JAR, 'Drv2', args.solver],
                             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=0)
 
@@ -74,10 +74,13 @@ def worker():
             while b'\n' in buf:
                 ln, buf = buf.split(b'\n', 1)
                 s = ln.decode('utf-8', 'replace')
-                if s == '#END':
+                # The native solver prints its own lines on stdout, and a flush of its buffer can end mid-line,
+                # so a protocol line may arrive glued to the tail of solver chatter. Look for our text anywhere in the line.
+                if s.endswith('#END'):
                     ended = True; break
-                if not s.startswith('#'):
-                    lines.append(s)
+                j = s.find('{"file"')
+                if j >= 0:
+                    lines.append(s[j:])
         sel.close()
         if not ended:
             lines.append(json.dumps({'timeout' if not dead else 'died': args.timeout, 'req': r}))

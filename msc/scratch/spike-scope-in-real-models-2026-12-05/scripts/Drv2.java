@@ -98,6 +98,12 @@ public class Drv2 {
         int need = 1; while ((1 << (need - 1)) - 1 < n) need++;
         return Math.max(need, c.bitwidth < 0 ? 4 : c.bitwidth);
     }
+    // bitwidth wide enough to count n^3 tuples without wrapping (a ternary relation over n atoms), capped at 12
+    static int bwWide(Command c, int n) {
+        int need = 1; long cap = (long) n * n * n;
+        while ((1L << (need - 1)) - 1 < cap) need++;
+        return Math.min(12, Math.max(need, c.bitwidth < 0 ? 4 : c.bitwidth));
+    }
     static Command mk(Command c, int overall, int maxprefix, Iterable<CommandScope> scopes) { return mk(c, overall, maxprefix, scopes, c.bitwidth); }
     static Command mk(Command c, int overall, int maxprefix, Iterable<CommandScope> scopes, int bw) {
         int minp = c.minprefix, maxp = c.maxprefix;
@@ -120,6 +126,14 @@ public class Drv2 {
             StringBuilder sb = new StringBuilder(head);
             sb.append(",\"t\":\"").append(tag).append("\",\"sat\":").append(sol.satisfiable() ? 1 : 0).append(",\"ms\":").append(dt);
             if (sol.satisfiable()) {
+                int na = 0;
+                for (Sig s0 : world.getAllReachableSigs()) {
+                    if (s0.builtin || !(s0 instanceof Sig.PrimSig) || !s0.isTopLevel()) continue;
+                    int mx0 = 0;
+                    for (int st = 0; st < sol.getTraceLength(); st++) mx0 = Math.max(mx0, sol.eval(s0, st).size());
+                    na += mx0;
+                }
+                sb.append(",\"na\":").append(na);
                 sb.append(",\"len\":").append(sol.getTraceLength()).append(",\"sz\":{");
                 boolean first = true;
                 for (Sig s : world.getAllReachableSigs()) {
@@ -223,6 +237,107 @@ public class Drv2 {
                         if (what.contains("s")) { maxp = Math.max(1, (c.maxprefix < 0 ? 10 : c.maxprefix) + d); minp = c.minprefix < 0 ? 1 : Math.min(c.minprefix, maxp); }
                         Command c2 = new Command(c.pos, c.nameExpr, c.label, c.check, overall, bw, mseq, minp, maxp, c.expects, sc, c.additionalExactScopes, c.commandKeyword, c.formula, c.parent);
                         solve(world, c2, "r", head + ",\"d\":" + d + ",\"what\":\"" + what + "\",\"cmd2\":\"" + esc(c2.toString()) + "\"");
+                        if (what.contains("p") && d == 0) {
+                            // probe: are the facts alone satisfiable at this scope? (a check on an inconsistent model passes vacuously)
+                            Command c3 = new Command(c.pos, c.nameExpr, c.label, false, overall, bw, mseq, minp, maxp, -1, sc, c.additionalExactScopes, c.commandKeyword, ExprConstant.TRUE, null);
+                            solve(world, c3, "p", head + ",\"d\":" + d);
+                        }
+                    }
+                } else if (mode.equals("vec")) {
+                    // vec <path> <ci> <minN> [k]: at uniform scope minN (wide bitwidth, wrap allowed), lower each top-level
+                    // signature's scope in declaration order while a counterexample remains. Abstract signatures included;
+                    // one/lone signatures skipped. Tag "vec3"; "sz" is the instance found at the final vector.
+                    int minN = Integer.parseInt(a[3]);
+                    int kk = a.length > 4 ? Integer.parseInt(a[4]) : -1;
+                    List<CommandScope> none = new ArrayList<>();
+                    Command cur = mk(c, minN, kk, none, bwWide(c, minN));
+                    StringBuilder v = new StringBuilder();
+                    for (Sig sg : world.getAllReachableSigs()) {
+                        if (sg.builtin || !(sg instanceof Sig.PrimSig) || !sg.isTopLevel() || sg.isOne != null || sg.isLone != null) continue;
+                        int best = minN;
+                        for (int m = minN - 1; m >= 0; m--) {
+                            Command tryc;
+                            try { tryc = cur.change(sg, false, m); } catch (Throwable e) { break; }
+                            int r = solve(world, tryc, "v3", head + ",\"sig\":\"" + esc(sg.label) + "\",\"m\":" + m, false);
+                            if (r == 1) { best = m; cur = tryc; } else break;
+                        }
+                        if (v.length() > 0) v.append(',');
+                        v.append('"').append(esc(sg.label)).append("\":").append(best);
+                    }
+                    solve(world, cur, "vec3", head + ",\"minN\":" + minN + ",\"vec\":{" + v + "}", false);
+                } else if (mode.equals("shrink")) {
+                    // shrink <path> <ci>: starting from the authored command (which should be satisfiable), lower one scope
+                    // dimension at a time (overall, then each per-sig scope in written order, then steps) while the command
+                    // stays satisfiable. Exactness of per-sig scopes is kept. Reports the locally minimal command.
+                    int overall = c.overall;
+                    boolean anyExplicit = c.overall >= 0 || c.scope.size() > 0;
+                    if (overall < 0 && !anyExplicit) overall = 3;
+                    int[] st = new int[c.scope.size()], en = new int[c.scope.size()];
+                    for (int q = 0; q < c.scope.size(); q++) { st[q] = c.scope.get(q).startingScope; en[q] = c.scope.get(q).endingScope; }
+                    int maxp = c.maxprefix;
+                    boolean temporal = false;
+                    for (Sig sg : world.getAllReachableSigs()) { if (sg.isVariable != null) temporal = true; for (Sig.Field f : sg.getFields()) if (f.isVariable != null) temporal = true; }
+                    if (temporal && maxp < 0) maxp = 10;
+                    int ndim = 1 + c.scope.size() + 1;
+                    int base = solve(world, c, "s0", head + ",\"cmd2\":\"" + esc(c.toString()) + "\"");
+                    if (base == 1) {
+                      boolean changed = true; int passes = 0;
+                      while (changed && passes < 4) {
+                        changed = false; passes++;
+                        for (int dim = 0; dim < ndim; dim++) {
+                            while (true) {
+                                int o2 = overall, mp2 = maxp; int[] st2 = st.clone(), en2 = en.clone();
+                                if (dim == 0) { if (overall <= 0) break; o2 = overall - 1; }
+                                else if (dim <= c.scope.size()) { int q = dim - 1; if (en[q] <= 0) break; en2[q] = en[q] - 1; st2[q] = Math.min(st[q], en2[q]); if (c.scope.get(q).isExact) st2[q] = en2[q]; }
+                                else { if (!temporal || maxp <= 1) break; mp2 = maxp - 1; }
+                                List<CommandScope> sc = new ArrayList<>();
+                                for (int q = 0; q < c.scope.size(); q++) { CommandScope cs = c.scope.get(q); sc.add(new CommandScope(cs.pos, cs.sigPos, cs.sig, cs.isExact, st2[q], en2[q], cs.increment)); }
+                                int minp = c.minprefix; if (temporal) { minp = c.minprefix < 0 ? 1 : Math.min(c.minprefix, mp2); }
+                                Command c2 = new Command(c.pos, c.nameExpr, c.label, c.check, o2, c.bitwidth, c.maxseq, minp, temporal ? mp2 : c.maxprefix, c.expects, sc, c.additionalExactScopes, c.commandKeyword, c.formula, c.parent);
+                                int r = solve(world, c2, "s", head + ",\"dim\":" + dim + ",\"cmd2\":\"" + esc(c2.toString()) + "\"");
+                                if (r != 1) break;
+                                overall = o2; maxp = mp2; st = st2; en = en2; changed = true;
+                            }
+                        }
+                      }
+                        List<CommandScope> sc = new ArrayList<>();
+                        for (int q = 0; q < c.scope.size(); q++) { CommandScope cs = c.scope.get(q); sc.add(new CommandScope(cs.pos, cs.sigPos, cs.sig, cs.isExact, st[q], en[q], cs.increment)); }
+                        int minp = c.minprefix; if (temporal) { minp = c.minprefix < 0 ? 1 : Math.min(c.minprefix, maxp); }
+                        Command cf = new Command(c.pos, c.nameExpr, c.label, c.check, overall, c.bitwidth, c.maxseq, minp, temporal ? maxp : c.maxprefix, c.expects, sc, c.additionalExactScopes, c.commandKeyword, c.formula, c.parent);
+                        solve(world, cf, "sfinal", head + ",\"temporal\":" + temporal + ",\"from\":\"" + esc(c.toString()) + "\",\"cmd2\":\"" + esc(cf.toString()) + "\"");
+                    }
+                } else if (mode.equals("sweepwide")) {
+                    // sweepwide <path> <ci> <nmin> <nmax> <kspec> <vec>: uniform sweep with wrap-around allowed and bitwidth bwWide(n). Tag "u2".
+                    int nmin = Integer.parseInt(a[3]), nmax = Integer.parseInt(a[4]);
+                    String kspec = a[5];
+                    boolean vec = a.length > 6 && a[6].equals("1");
+                    int k0 = -1, k1 = -1;
+                    if (!kspec.equals("-")) { String[] kk = kspec.split("\\.\\."); k0 = Integer.parseInt(kk[0]); k1 = Integer.parseInt(kk[1]); }
+                    int minN = -1;
+                    List<CommandScope> none = new ArrayList<>();
+                    for (int n = nmin; n <= nmax; n++) {
+                        for (int k = (k0 < 0 ? -1 : k0); k <= (k0 < 0 ? -1 : k1); k++) {
+                            int r = solve(world, mk(c, n, k, none, bwWide(c, n)), "u2", head + ",\"n\":" + n + (k0 < 0 ? "" : ",\"k\":" + k) + ",\"bw\":" + bwWide(c, n), false);
+                            if (r == 1 && minN < 0) minN = n;
+                        }
+                    }
+                    if (vec && minN > 0) {
+                        Command cur = mk(c, minN, k1, none, bwWide(c, minN));
+                        StringBuilder v = new StringBuilder();
+                        for (Sig s : world.getAllReachableSigs()) {
+                            if (s.builtin || !(s instanceof Sig.PrimSig) || !s.isTopLevel() || s.isOne != null || s.isLone != null) continue;
+                            if (s.isAbstract != null) continue;
+                            int best = minN;
+                            for (int m = minN - 1; m >= 0; m--) {
+                                Command tryc;
+                                try { tryc = cur.change(s, false, m); } catch (Throwable e) { break; }
+                                int r = solve(world, tryc, "v2", head + ",\"sig\":\"" + esc(s.label) + "\",\"m\":" + m, false);
+                                if (r == 1) { best = m; cur = tryc; } else break;
+                            }
+                            if (v.length() > 0) v.append(',');
+                            v.append('"').append(esc(s.label)).append("\":").append(best);
+                        }
+                        out.println(head + ",\"t\":\"vec2\",\"minN\":" + minN + ",\"vec\":{" + v + "}}");
                     }
                 } else if (mode.equals("sweep")) {
                     int nmin = Integer.parseInt(a[3]), nmax = Integer.parseInt(a[4]);
@@ -231,7 +346,7 @@ public class Drv2 {
                     int k0 = -1, k1 = -1;
                     if (!kspec.equals("-")) { String[] kk = kspec.split("\\.\\."); k0 = Integer.parseInt(kk[0]); k1 = Integer.parseInt(kk[1]); }
                     String txt = norm(new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(path)), "UTF-8"));
-                    boolean usesInt = java.util.regex.Pattern.compile("#|\\b(Int|int|sum|plus|minus|mul|div|rem|max|min|next|prev|seq|String)\\b").matcher(txt).find();
+                    boolean usesInt = java.util.regex.Pattern.compile("#|\\b(Int|int|sum|plus|minus|mul|div|rem|seq|String)\\b").matcher(txt).find();
                     if (nmin == 0) solve(world, c, "orig", head + ",\"usesInt\":" + usesInt + ",\"cmd\":\"" + esc(c.toString()) + "\"");
                     int minN = -1;
                     List<CommandScope> none = new ArrayList<>();
