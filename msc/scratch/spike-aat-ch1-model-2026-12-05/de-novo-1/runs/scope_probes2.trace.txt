@@ -1,0 +1,5 @@
+# scope_probes2.trace, 2026-12-05 19:12, glucose, limit 200s
+SAT         1s  Run P7_Unreachable_HypNotLast for 3 but 0 Probe, 0 Cert, 1 Region
+SAT        26s  Run P8_TabUnvisited_Hyp for 3 but exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 0 Probe, 1 Cert, 0 Region
+SAT         1s  Run P9_Renewal_SingletonAtOut for 4 but 3 Tick, 1 Cert, 1 Probe, 1 Loop, 1 Law, 2 Run
+SAT         2s  Run P10_TwoKernelsSameSupport_Out for 3 but 1 Cert, 1 Probe, 0 Region

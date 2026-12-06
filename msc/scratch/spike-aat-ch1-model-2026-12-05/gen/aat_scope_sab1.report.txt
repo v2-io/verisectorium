@@ -3,6 +3,50 @@ rules kept in the step module that can make something exist (crude syntactic tes
   Run: r.K = { l : Law, x : Omega | l -> x in r.loop.poss and r.ob in l.h1[x] }
   Run: r.K' = { l : Law, y : Omega | some x : Omega | l -> x in r.K and y in l.T[x][r.ac] and r.ob' in l.h[x][r.ac] }
 claim KSound (always): whole-run check KSound_whole (bounded by the number of steps);
-    step checks KSound_start_c at 1 moment(s), KSound_step_c at 2 moments; some rule can make things exist, so the size argument has to be made by hand
+    step checks KSound_start_c at 1 moment(s), KSound_step_c at 2 moments; SIZE BY HAND: a rule of the model can make things exist
 claim KIsOfTheChronica (always): whole-run check KIsOfTheChronica_whole (bounded by the number of steps);
-    step checks KIsOfTheChronica_start_c at 2 moment(s), KIsOfTheChronica_step_c at 4 moments; some rule can make things exist, so the size argument has to be made by hand
+    step checks KIsOfTheChronica_start_c at 2 moment(s), KIsOfTheChronica_step_c at 4 moments; SIZE BY HAND: a rule of the model can make things exist
+claim NotBoth (holds): whole-run check only; any path it speaks of is as long as the steps allow
+claim ResidualIsNeeded (holds): whole-run check only; any path it speaks of is as long as the steps allow
+example ResidualIsNotEnough: an instance, if found, is an instance at every larger size
+claim ChannelMustVary (holds): whole-run check only; any path it speaks of is as long as the steps allow
+claim KnownAndReadIsOut (holds): whole-run check only; any path it speaks of is as long as the steps allow
+claim CarriesNothingIsOut (holds): whole-run check only; any path it speaks of is as long as the steps allow
+claim LeavingIsFinal (holds): whole-run check only; any path it speaks of is as long as the steps allow
+example RenewalReenters: an instance, if found, is an instance at every larger size
+example OutOnOneRunInOnAnother: an instance, if found, is an instance at every larger size
+example InWhileOwnConductShowsNothing: an instance, if found, is an instance at every larger size
+claim ZeroCouplingHasNoContrast (holds): whole-run check only; any path it speaks of is as long as the steps allow
+claim ContrastNeedsTwoActions (holds): whole-run check only; any path it speaks of is as long as the steps allow
+example NoContrastButNotZero: an instance, if found, is an instance at every larger size
+example ContrastThroughPerceptionAlone: an instance, if found, is an instance at every larger size
+example ContrastWithoutAdaptiveScope: an instance, if found, is an instance at every larger size
+example SomethingIsIn: an instance, if found, is an instance at every larger size
+example AKnownReadLoopRuns: an instance, if found, is an instance at every larger size
+example ASilentChannelWithUncertainty: an instance, if found, is an instance at every larger size
+example AZeroCoupledRunWithChoice: an instance, if found, is an instance at every larger size
+claim UnreachableDoesNotCount (holds): whole-run check only; any path it speaks of is as long as the steps allow
+example UnreachableUncertaintyExists: an instance, if found, is an instance at every larger size
+example ATabularLoop: an instance, if found, is an instance at every larger size
+claim TabularInMeansUnvisitedReachable (holds): whole-run check only; any path it speaks of is as long as the steps allow
+claim TabularInMeansUnvisitedReachable2 (holds): whole-run check only; any path it speaks of is as long as the steps allow
+claim TabularUnvisitedReachableMeansIn (holds): whole-run check only; any path it speaks of is as long as the steps allow
+claim TabularUnvisitedReachableMeansInWithTwoStates (holds): whole-run check only; any path it speaks of is as long as the steps allow
+claim TabularUnvisitedReachableMeansInWithTwoStates2 (holds): whole-run check only; any path it speaks of is as long as the steps allow
+example HousingTwin: an instance, if found, is an instance at every larger size
+example ATabularLoopWithTwoActions: an instance, if found, is an instance at every larger size
+claim ReadStateFollowsTheChronica (always): whole-run check ReadStateFollowsTheChronica_whole (bounded by the number of steps);
+    step checks ReadStateFollowsTheChronica_start_c at 2 moment(s), ReadStateFollowsTheChronica_step_c at 4 moments; SIZE BY HAND: a rule of the model can make things exist; and the claim uses the definition reads, whose words are not counted
+claim KnownAndReadLeavesOnePair (always): whole-run check KnownAndReadLeavesOnePair_whole (bounded by the number of steps);
+    step checks KnownAndReadLeavesOnePair_start_c at 1 moment(s), KnownAndReadLeavesOnePair_step_c at 2 moments; SIZE BY HAND: a rule of the model can make things exist; and the claim uses the definition reads, whose words are not counted
+claim SameStateSameFuture (each step): whole-run check SameStateSameFuture_whole; step check SameStateSameFuture_step_c at 4 moments; SIZE BY HAND: a rule of the model can make things exist; and the claim uses the definition det, whose words are not counted
+claim ZeroCouplingIgnoresTheAction (each step): whole-run check ZeroCouplingIgnoresTheAction_whole; step check ZeroCouplingIgnoresTheAction_step_c at 4 moments; SIZE BY HAND: a rule of the model can make things exist; and the claim uses the definitions det, zero, whose words are not counted
+claim OutIsKept (each step): whole-run check OutIsKept_whole; step check OutIsKept_step_c at 2 moments; SIZE BY HAND: a rule of the model can make things exist; and the claim has its own quantifier; uses the definitions det, matched, whose words are not counted
+example OutIsNotKeptUnderChance: an instance, if found, is an instance at every larger size
+example TabularHypothesisBeforeTheEnd: an instance, if found, is an instance at every larger size
+example TabularHypothesisBeforeTheEnd2: an instance, if found, is an instance at every larger size
+claim ReasonWhenOnePairIsLeft (holds): whole-run check only; any path it speaks of is as long as the steps allow
+claim ReasonWhenOneObservation (holds): whole-run check only; any path it speaks of is as long as the steps allow
+claim ReasonWhenChannelCarriesNothing (holds): whole-run check only; any path it speaks of is as long as the steps allow
+claim ReasonWhenUnreachable (holds): whole-run check only; any path it speaks of is as long as the steps allow
+claim ReasonWhenUnreachableWithoutClosure (holds): whole-run check only; any path it speaks of is as long as the steps allow

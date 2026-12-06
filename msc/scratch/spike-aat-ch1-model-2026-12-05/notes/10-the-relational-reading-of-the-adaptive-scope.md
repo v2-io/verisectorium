@@ -1,6 +1,6 @@
 # The relational reading of the adaptive scope
 
-*2026-12-05. An argument from `scope-adaptive-system` (read whole), by the agent that built the model. Read by nobody else. What is run and what is argued is marked.*
+*2026-12-05. An argument from `scope-adaptive-system` (read whole), by the agent that built the model. Corrected after the independent read (`de-novo-feedback-1.md` §4): the first version described a `Law` atom two incompatible ways and did not say what each result means for the segment under chance. The reader checked Claim 1 against item (h′) as the segment states it and agreed with Claim 2's argument. What is run and what is argued is marked.*
 
 ## The segment's predicate
 
@@ -8,7 +8,7 @@ A loop is in the adaptive scope at $t$ when $\sup_{\pi'} I_{\pi'}(S_t ; F_t \mid
 
 ## What the model has instead
 
-A `Law` is the *support* of the segment's kernels: for each state and action, which next states are possible; for each state reached and the action that reached it, which observations are possible. A `Loop` is a set of (law, first state) pairs, the support of $\pi_0$. A `Run` carries `K`, the set of (law, state now) pairs its chronica so far leaves possible, computed step by step:
+A `Law` atom is **one kernel pair, of which the model records only the support**: for each state and action, which next states are possible; for each state reached and the action that reached it, which observations are possible. Two different kernels with the same support are two atoms with equal fields, which the model cannot tell apart. (The other reading, an atom as a support *pattern* standing for every kernel with that support, would make "one possible law" not mean "the law is known", and the claims about a known law would then be false of the segment: a tabular learner under full-support Dirichlet rows is one pattern.) A `Loop` is a set of (law, first state) pairs, the support of $\pi_0$. A `Run` carries `K`, the set of (law, state now) pairs its chronica so far leaves possible, computed step by step:
 
 ```
 starts "r.K = { l : Law, x : Omega | l -> x in r.loop.poss and r.ob in l.h1[x] }"
@@ -47,9 +47,29 @@ The segment's item (c) contains both kinds side by side, which makes the boundar
 
 Why it is written as a found relation and not as "there is no probe": an Alloy instance contains only the runs it contains. "No run in this instance rules anything out" is true of any instance that happens to lack the run. A relation that Alloy must find is a reason that does not depend on which runs are present.
 
+## What each result says about the segment (added after the independent read)
+
+With chance in the kernels, three things hold, and no more:
+
+- `In` implies the segment's "in".
+- `Out` implies that `In` never holds (`notes/45`, the lemma). It implies the segment's "out" only where one pair is left, or where every kernel is a function.
+- "not `In`" by itself implies nothing about the segment.
+
+The reader ran the sharp case: two laws with identical fields, not functions, both left possible, a matched relation relating them, nothing `In`. The model says `Out`. If those two atoms are a coin of bias $0.3$ and one of bias $0.7$, the segment says in.
+
+So, for the results in `notes/40` that are not under "every kernel is a function":
+
+| Result | What it says about the segment |
+|---|---|
+| `ResidualIsNeeded`, `ChannelMustVary` (their conclusions follow from `In`) | The model's statement is "`In` needs more than one pair, and more than one observation". The segment's items are about its own "in", which is wider than `In`. Item (a) and condition 2 are true of the segment by its own short arguments; these checks show the model agrees where it can see. |
+| `KnownAndReadIsOut`, `KnownAndReadLeavesOnePair` | One pair is left, which is a point-mass posterior under either reading. These are item (d), with or without chance. |
+| `CarriesNothingIsOut` | Item (e) only for functions for kernels, or a known law. Under chance its hypothesis includes a case item (e) puts *in* by name: "A noise channel whose law the agent was not given … its observations carry information about $\theta_h$, and the loop is in". The model cannot see that case. |
+| `NotBoth` | That a reason for being out excludes a witness of being in. Not that the segment's predicate is a yes or no. |
+| examples that show `Out` (`ResidualIsNotEnough`, `OutOnOneRunInOnAnother`, `RenewalReenters`) | As first written they did not require functions for kernels or a single pair, so the instance Alloy found might not have been the segment's "out". They now do (the first two require every kernel a function; the third requires one pair left at the step where it is `Out`). |
+
 ## What is run
 
-`NotBoth` (no run and step is both `In` and `Out`) has no counterexample at the sizes tried (`notes/40`). That `In` or `Out` always holds when every kernel is a function is argued above and is not a check: stating it would need "there is no probe" on one side.
+`NotBoth` (no run and step is both `In` and `Out`) has no counterexample at the sizes tried (`notes/40`), and is proved on paper as the lemma of `notes/45`. That `In` or `Out` always holds when every kernel is a function is argued above and is not a check: stating it would need "there is no probe" on one side.
 
 ## What the reading loses, in the segment's terms
 

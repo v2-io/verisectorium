@@ -1,12 +1,16 @@
 # When a one-step check is a proof, and at what size
 
-*2026-12-05. An argument, by the agent that built the lowering. It has been read by nobody else. The runs it refers to are in `runs/*.step.txt`.*
+*2026-12-05. An argument, by the agent that built the lowering. Corrected after the independent read (`de-novo-feedback-1.md` §1 and §7). The reader re-derived Part 1, re-derived Part 2 for the loop model's five claims and for the scope model's six, and found them right; and showed that the first version's main sentence claimed more for the tool than the tool does. The runs referred to are in `runs/*.step.txt`.*
 
 ## What is claimed
 
 For an `always` or `step` claim, the lowering writes checks in the step module (`gen/<model>.step.als`) and gives each a scope it computes. The claim here is:
 
-> If a step check has no counterexample at its computed scope, it has none at any scope. And if a claim's `_start` and `_step` checks have none, the claim holds of every run of every finite number of steps, at every size of every kind.
+> If a step check has no counterexample at its computed scope, **and the claim's own words reach at most one atom of each kind past the field values of the moments it names, and survive deleting atoms**, it has none at any scope. And if a claim's `_start` and `_step` checks have none, the claim holds of every run of every finite number of steps, at every size of every kind.
+
+The condition in bold is not something the lowering establishes. It computes the size from the declarations alone: so many field values per named moment, plus a constant. It never reads the claim to see how far the claim reaches. The reader's specimen (`chikara/loop-adv.model.kdl`, the claim `no r.ch'.prev.prev.prev`: no chronica has three earlier ones) is false of any run of four steps, passes its step check at the computed size, passes its liveness search, and passes the whole-run check at three steps. It fails with one more chronica allowed. In the first spike's terms it is the expensive case, a claim that denies a path, and the constant allows a path of one.
+
+After the read the lowering has a crude test of the claim's text (`reaches_past`: a `^` or `*`, two or more fields followed beyond a stepped field, a quantifier of the claim's own, a use of a definition) and its report now says `SIZE NOT ESTABLISHED` for that specimen and never says a size is exact. For each claim counted as a proof in `notes/40`, that the condition holds is a reading done by hand, by me and again by the reader.
 
 It has two parts with different standing.
 
@@ -39,16 +43,18 @@ What this rests on: the general fact that a statement with only "for all" in it,
 r.K' = { l, y | some x | l -> x in r.K and y in l.T[x][r.ac] and r.ob' in l.h[y][r.ac] }
 ```
 
-Deleting the witness `x` of a kept member breaks the rule. The repair, by hand: after deleting, *recompute* `K` at the later moment from the rule. The recomputed set is no larger. For `KSound` the failure is "the true pair is missing from the later set", which survives the set getting smaller, and its hypothesis is about the earlier set, which is untouched. For `KIsOfTheChronica` the failure is a pair in one run's later set and not the other's; keep that pair's law, state and witness, and it is still in the first after recomputing and still not in the second. So two more atoms per kind suffice there, which is the slack the lowering uses when it sees such a rule. This argument is specific to those two claims; I would not extend it to a third without redoing it.
+Deleting the witness `x` of a kept member breaks the rule. The repair, by hand: after deleting, *recompute* `K` at the later moment from the rule. The recomputed set is no larger. For `KSound` the failure is "the true pair is missing from the later set", which survives the set getting smaller, and its hypothesis is about the earlier set, which is untouched. For `KIsOfTheChronica` the failure is a pair in one run's later set and not the other's; keep that pair's law, state and witness, and it is still in the first after recomputing and still not in the second. So two more atoms per kind suffice there, which is the slack the lowering uses when it sees such a rule. This argument is specific to those two claims. `notes/40` gives the same label to four more (`ReadStateFollowsTheChronica`, `KnownAndReadLeavesOnePair`, `SameStateSameFuture`, `ZeroCouplingIgnoresTheAction`), which I had not argued when I labelled them. The reader redid it for those four: three of them do not mention `K`, so `K` can simply be recomputed after deleting; for `KnownAndReadLeavesOnePair` the failure is a missing true pair or an extra pair, and each survives with its witness kept. I have checked that reasoning and agree. Those four also use definitions (`det`, `reads`, `zero`); each of those is a for-all statement with no "there is" in it (at most one value; no shared observation; equal sets), so it survives deleting atoms.
 
 ## What the runs show, and do not
 
 All step checks of the loop model and the scope model report no counterexample at the computed scopes, and each `_live` search finds an instance of the step check's hypotheses. Three sabotaged copies of the models (`chikara/*-sab*.model.kdl`) make a step check fail (see `runs/`). The earlier runs of the same checks at `for 4` (before the lowering computed scopes) also found nothing, which is a little corroboration and not more.
 
-The runs do not test Part 2. A wrong deletion argument would show up only as a counterexample at a scope above the computed one, and I have not searched above it systematically.
+The runs do not test Part 2. A wrong deletion argument would show up only as a counterexample at a scope above the computed one. The reader raised every bound by two: nine of the nineteen step checks finished, all with no counterexample; the loop model's three two-run step checks would not translate at that size (74 atoms, with relations of five columns), and the rest timed out or were not reached. So there is almost no evidence from runs, and the reader's other point stands: every one of the eleven claims also has a direct proof of two or three lines, so their passing shows the computed sizes are consistent with claims known true by other means, and nothing more. The evidence for the size argument is the argument.
+
+A limit of this encoding: a claim about three runs cannot be translated at the size computed for it (75 atoms; the reader ran it). The mechanical route stops at claims about two runs.
 
 ## What a step check cannot be made from
 
 - A claim about the existence of a path ("there is a continuation that …"): the `example`s. Those are settled the other way: an instance found is an instance at every larger size.
 - A claim whose hypothesis or conclusion is about some later step, unless it is restated as a condition kept at every step. `ChronicaGrows` ("every earlier chronica is in the past of every later one") is the pattern: it is not checked one step at a time, but it follows on paper from `ChronicaExtends` (one step back from the next chronica is this one), which is.
-- The claims about `In` (the adaptive scope's items). `In` is witnessed by a `Probe`, which follows a pair along a run; the notation has no way to say that a probe unfolds in step with its run, so there is nothing to induct on. See `40-the-checks.md` for what those claims have instead.
+- The claims about `In` (the adaptive scope's items), as written: `In` is witnessed by a `Probe`, which follows a pair along a run. They do not need a step form. One lemma on paper removes the probe from all of them (`45-the-membership-items-as-theorems.md`, the independent reader's route).

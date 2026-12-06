@@ -1,0 +1,10 @@
+# scope_probes.trace, 2026-12-05 19:08, glucose, limit 300s
+UNSAT       2s  Run P2_Tab2_HypNotLast for 3 but exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region
+SAT        28s  Run P2_Tab2_HypAny for 3 but exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region
+SAT         1s  Run P2_Tab1_HypNotLast for 3 but exactly 2 Omega, exactly 1 Act, exactly 4 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region
+UNSAT       1s  Run P2_Tab1_HypNotLast_BothStates for 3 but exactly 2 Omega, exactly 1 Act, exactly 4 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region
+UNSAT     122s  Check P2_Tab2_4ticks for 3 but 4 Tick, exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region
+SAT        15s  Run P2_Tab2_4ticks_HypNotLast for 3 but 4 Tick, exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region
+SAT         1s  Run P4_ResidualNotEnough_det for 3 but 1 Cert, 0 Probe, 0 Region
+SAT         2s  Run P5_OutOnOneInOnAnother_det for 3 but 1 Cert, 1 Probe, 0 Region
+UNSAT       1s  Run P6_InAtLast for 3 but 1 Probe, 0 Cert, 0 Region

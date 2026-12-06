@@ -1,12 +1,13 @@
 # The checks, and which of them are proofs
 
-*2026-12-05. Every claim and example in the two models, with where in chapter 1 it comes from, its result, and what the result is worth. Results are from `runs/*.txt` of the last full run (`./runall.sh`); "none" is Alloy's UNSAT on a check, "found" its SAT. The column "worth" is my judgment by the arguments in `notes/30` and `notes/10`, which nobody else has read.*
+*2026-12-05. Every claim and example in the two models, with where in chapter 1 it comes from, its result, and what the result is worth. Results are from `runs/*.txt` of the last full run (`./runall.sh`, after the independent read); "none" is Alloy's UNSAT on a check, "found" its SAT. The column "worth" is my judgment by the arguments in `notes/30`, `notes/10` and `notes/45`. Corrected after the independent read (`de-novo-feedback-1.md`; what changed is listed in `notes/08`).*
 
 ## How to read "worth"
 
-- **Proof (step).** The claim has a one-step form whose checks found nothing at the size the lowering computed, and the model's rules only forbid. By `notes/30` the claim then holds at every size and every number of steps. The size is in the table.
+- **Proof (step).** The claim has a one-step form whose checks found nothing at the size the lowering computed, the model's rules only forbid, and (read by hand, by me and by the independent reader) the claim's own words reach no further than that size allows. By `notes/30` the claim then holds at every size and every number of steps. The size is in the table. Each of these also has a direct proof of two or three lines; the step check is a second route to something already clear, and is not evidence for the size argument.
 - **Proof (step; size by hand).** The same, in the scope model, where one rule builds a set from a witness and the size argument was made by hand for that claim (`notes/30`).
 - **Follows on paper.** Not itself checked one step at a time, but an immediate consequence of claims that are.
+- **Theorem (reason + lemma).** A membership item. By the lemma of `notes/45` (a reason for being out excludes every witness of being in) the item reduces to "under its hypothesis, this relation is matched", argued in a line there and, where a `Reason…` claim is named, checked with no runs at 4 of every kind. The whole-run result beside it is then corroboration.
 - **Instance.** An example found. It is an instance at every larger size too; nothing more is needed.
 - **Bounded.** Checked over whole runs at the sizes given and no further. For the scope model that is every loop with at most 3 states, 3 observations, 3 actions, 3 laws, 3 declared worlds and 3 runs, over 3 steps, unless a line says otherwise.
 - **Step check only.** A one-step form found nothing at its computed size, but I have no argument that the size is enough; the paper argument given beside it is what carries it.
@@ -16,11 +17,11 @@
 | Claim | From | Result | Worth |
 |---|---|---|---|
 | `ChronicaExtends`: one step back from the next chronica is this one, extended by this action and the next observation | `def-chronica`: "events are added, never removed" | none | **Proof (step)**: 2 moments, 4 states, 3 observations, 3 actions, 5 draws, 2 laws, 3 chronicae, 2 policies |
-| `ChronicaGrows`: every earlier chronica is in the past of every later one | `def-chronica`: "monotonically growing" | none at 3 steps | Follows on paper from `ChronicaExtends` |
+| `ChronicaGrows`: every earlier chronica is in the past of every later one | `def-chronica`: "monotonically growing" | none at 3 steps, 9 chronicae | Follows on paper from `ChronicaExtends` |
 | `ChronicaAlternates`: a chronica's last entry is the observation just made, and it has an earlier chronica exactly when it has an action | `def-chronica`: the interleaved sequence | none | **Proof (step)**: 1 and 2 moments; same sizes |
 | `NoAnticipation`: two runs with one policy and the same chronica take the same action | `def-chronica`, `post-causal-structure`: "The agent could not have used $o_t$ to select $a_{t-1}$" | none | **Proof (step)**: 4 moments, 7 states, 5 observations, 5 actions, 9 draws, 3 laws, 5 chronicae, 3 policies |
 | `ForkIsPermanent`: two runs whose chronicae differ at a step differ at the next | `def-chronica`: "singular and non-forkable" | none | **Proof (step)**: same sizes |
-| `ForkNeverPrefix`: after a fork neither chronica is in the other's past | the same | none at 3 steps | Bounded. (On paper: a chronica's depth is its step, so it follows from `ForkIsPermanent`; I did not write the depth as a claim.) |
+| `ForkNeverPrefix`: after a fork neither chronica is in the other's past | the same | none at 3 steps, 9 chronicae | Bounded. (On paper: a chronica's depth is its step, so it follows from `ForkIsPermanent`; I did not write the depth as a claim. The reader agrees the depth argument is right.) |
 | `AForkExists` | the same | found | Instance |
 | `CausalOrder`: with the same law, policy, first state, and chance up to a step, everything up to that step is the same | `post-causal-structure`: "$A$ can be a cause of $B$ only if $A$ temporally precedes $B$" | none | **Proof (step)**: 2 moments at the start, 4 across a step; sizes as `NoAnticipation` |
 | `LaterChanceChangesOnlyLater`: two such runs that agree at a step and differ at the next | the same, the other half | found | Instance |
@@ -46,42 +47,46 @@ Abbreviations: "det" is "every kernel is a function" (no chance once the first s
 
 | Claim | From | Result | Worth |
 |---|---|---|---|
-| `NotBoth`: nothing is both In and Out | the predicate is a yes or no | none | Bounded |
-| `ResidualIsNeeded`: In implies more than one pair is left | item (a) | none | Bounded. On paper: a single pair left is the true one (`KSound`), and the truth is never ruled out. |
+| `NotBoth`: nothing is both In and Out | (a reason for being out excludes a witness of being in) | none | **Theorem**: it is the lemma of `notes/45` |
+| `ResidualIsNeeded`: In implies more than one pair is left | item (a) | none | **Theorem (reason + lemma)**: `ReasonWhenOnePairIsLeft`, none |
 | `ResidualIsNotEnough`: more than one pair left, and Out | item (a) | found | Instance |
-| `ChannelMustVary`: In implies at least two observations | condition 2: "Condition 1 implies this one" | none | Bounded |
-| `KnownAndReadIsOut` | item (d) | none | Bounded; carried by `KnownAndReadLeavesOnePair` (a proof) and the paper line under `ResidualIsNeeded` |
-| `CarriesNothingIsOut`: if every state and law give the same possible observations, never In | item (e) | none | Bounded |
-| `UnreachableDoesNotCount`: det; the state is known and the possible laws agree on a set of states closed under them that contains it; then not In | item (f) | none | Bounded |
+| `ChannelMustVary`: In implies at least two observations | condition 2: "Condition 1 implies this one" | none | **Theorem (reason + lemma)**: `ReasonWhenOneObservation`, none |
+| `KnownAndReadIsOut` | item (d) | none | **Theorem (reason + lemma)**: `KnownAndReadLeavesOnePair` (a step proof) leaves one pair |
+| `CarriesNothingIsOut`: if every state and law give the same possible observations, never In | item (e); under chance the hypothesis includes a case the segment puts in (`notes/10`) | none | **Theorem (reason + lemma)** of the model: `ReasonWhenChannelCarriesNothing`, none |
+| `UnreachableDoesNotCount`: det; the state is known and the possible laws agree on a set of states closed under them that contains it; then not In | item (f) | none | **Theorem (reason + lemma)**: `ReasonWhenUnreachable`, none; with the closure dropped, found |
 | `UnreachableUncertaintyExists` | (the hypothesis above can be met with more than one pair left) | found | Instance |
-| `LeavingIsFinal`: det; Out at a step implies not In at any later step | item (g) | none | Bounded |
+| `LeavingIsFinal`: det; Out at a step implies not In at any later step | item (g) | none | **Theorem (reason + lemma)**, by `OutIsKept` |
 | `OutIsKept`: det; a matched relation that covers what is left possible now covers what is left possible next | item (g) | none over runs of 3 steps; none in the step form | Step check only. Paper: a pair left next comes from a pair left now by the one action taken; matched pairs go to matched pairs; with functions for kernels the successor is the only one. With `NotBoth` this gives `LeavingIsFinal`. |
 | `OutIsNotKeptUnderChance` | item (g): "Without that condition, being out need not be final" | found | Instance |
 | `RenewalReenters`: Out at a step and In at a later one | the same | found | Instance |
 | `OutOnOneRunInOnAnother` | "a run can be pointwise-out while the loop is in" | found | Instance |
 | `InWhileOwnConductShowsNothing`: In at every step but the last, while the run's own actions never rule out a law | "Whose uncertainty" | found | Instance |
 | `SameStateSameFuture`: det; one law, one state, one action: the same next state and observation | under every "out" item | none | **Proof (step; size by hand)**: 4 moments |
-| `TabularInMeansUnvisitedReachable` (1 and 2 actions) | item (c), deterministic successor maps | none | Bounded, and narrowly: exactly 2 states, every successor map present (4 laws, 16 laws) |
+| `TabularInMeansUnvisitedReachable` (1 and 2 actions) | item (c), deterministic successor maps | none, now over 4 steps (see below) | **Theorem (reason + lemma)** for any number of states and actions (`notes/45`). The run is narrow: exactly 2 states, every successor map present (4 laws, 16 laws) |
 | `TabularUnvisitedReachableMeansIn` | the same sentence, other direction, as written | **found** (one state) | A counterexample to the sentence as written; see `notes/50` §5 |
-| `TabularUnvisitedReachableMeansInWithTwoStates` (1 and 2 actions) | the same, two states | none | Bounded, as above |
+| `TabularUnvisitedReachableMeansInWithTwoStates` (1 and 2 actions) | the same, two states | none | On paper for two or more states and any number of actions (`notes/45`); the run is narrow, as above |
 | `HousingTwin` | the housing result | found | Instance, of one loop and its twin. Not the result: the result says *every* loop has one. |
 
 ### Agency and coupling
 
 | Claim | From | Result | Worth |
 |---|---|---|---|
-| `ZeroCouplingHasNoContrast` | `post-causal-structure`: zero coupling is outside the agency scope | none | Bounded; carried by the next line |
+| `ZeroCouplingHasNoContrast` | `post-causal-structure`: zero coupling is outside the agency scope | none | Follows on paper from the next line and `SameStateSameFuture`, by induction on steps |
 | `ZeroCouplingIgnoresTheAction`: det; zero coupling; one law, one state: the same next state and observation whatever is done | the same | none | **Proof (step; size by hand)**: 4 moments |
 | `ContrastNeedsTwoActions` | `scope-agency`, conditions 3 and 4 | none | Immediate from the definition of a contrast |
 | `NoContrastButNotZero` | `scope-agency` against `post-causal-structure` | found | Instance; `notes/50` §2 |
 | `ContrastThroughPerceptionAlone` | `scope-agency`, "Which contrast counts" | found | Instance; `notes/50` §1 |
 | `ContrastWithoutAdaptiveScope`: a contrast in a loop that is Out from the start with one pair possible | the agency scope is an intersection | found | Instance |
 
-Plus six examples whose only job is to show that a claim's hypothesis can be met (`SomethingIsIn`, `AKnownReadLoopRuns`, `ASilentChannelWithUncertainty`, `AZeroCoupledRunWithChoice`, `ATabularLoop`, `ATabularLoopWithTwoActions`): all found.
+**An empty result in the first version.** The reader found that `TabularInMeansUnvisitedReachable2` at three steps could have its hypothesis met only at the last step, where `In` is never true (it needs a later step), so its "none" said nothing; and that the one-action version covered a single situation. Both now run over four steps, and two examples (`TabularHypothesisBeforeTheEnd`, `…2`) show the hypothesis is met before the last step. The hazard is general: for a claim "… implies not In", showing the hypothesis can be met is not enough unless it can be met at a step that has a later step.
 
-Control. With what is left possible filtered by the observation the *old* state would give (`scope-sab1`), `KSound`'s step check finds a counterexample.
+Plus eight examples whose only job is to show that a claim's hypothesis can be met (`SomethingIsIn`, `AKnownReadLoopRuns`, `ASilentChannelWithUncertainty`, `AZeroCoupledRunWithChoice`, `ATabularLoop`, `ATabularLoopWithTwoActions`, and the two just named): all found.
 
-## What "bounded" leaves open for the claims about In
+Controls. With what is left possible filtered by the observation the *old* state would give (`scope-sab1`, one rule changed), the step checks of `KSound` and `KnownAndReadLeavesOnePair` find counterexamples. And `loop-adv`, the reader's false claim `NoDeepPast`, passes its step check at the computed size and its whole-run check at three steps; the lowering's report now marks it `SIZE NOT ESTABLISHED`, which is all the lowering can do about it (`notes/30`).
+
+## What the number of steps leaves open for the whole-run checks of claims about In
+
+*After the independent read this section matters less: by `notes/45` the membership items do not depend on the number of steps at all. It is kept for what the whole-run checks alone show.*
 
 A claim "… implies not In" fails by a probe: a pair that some run rules out at some later step. The number of steps is how far ahead the model can see. Two things can be said.
 
@@ -91,11 +96,11 @@ A claim "… implies not In" fails by a probe: a pair that some run rules out at
 
 **With chance, no such bound of that size.** Ruling a pair out is then a question of which futures are possible from it, and the corresponding bound is on sets of pairs: exponential in their number. I did not pursue it.
 
-**The route to proofs for these** is the one the loop model took: say the claim one step at a time. That needs the probe to be something that unfolds beside its run, which the notation cannot say (`notes/20`). The four claims marked "Proof (step; size by hand)" in this section, with `OutIsKept`, are the parts of that route that could be said without it.
+**The route to proofs for these** turned out not to be a step form of the probe, as I first wrote here, but the lemma of `notes/45`.
 
 ## The answer in one paragraph
 
-Of the claims taken from the first five segments (the loop, the chronica, the causal postulate), every one that is a statement about all steps is a proof, at sizes between 2 moments with 2 to 5 atoms of each other kind and 4 moments with 3 to 9. Of the claims taken from the two scope segments, six are proofs in the same way (what the history leaves possible, and what det and zero coupling do in one step); the membership items themselves are bounded checks over all small loops, with the paper arguments beside them short enough to give in the table; and the rest are instances, which need no size.
+Of the seven claims taken from the first five segments (the loop, the chronica, the causal postulate), five are proofs by the step route, at sizes between 2 moments with 2 to 5 atoms of each other kind and 4 moments with 3 to 9; one follows from those on paper; one (`ForkNeverPrefix`) is bounded, with a paper argument I did not turn into a claim. Of the claims taken from the two scope segments, six are proofs by the step route (what the history leaves possible, and what det and zero coupling do in one step); the membership items are theorems of the model by one lemma on paper plus a relation named for each (the independent reader's route), which under "every kernel a function" makes them the segment's items at every size; and the rest are instances, which need no size. Every proof here is of something that also has a short direct proof. What the exercise shows is that the model and the segments agree, and which machinery reaches what; it did not establish anything about the theory that was in doubt.
 
 ## Results of the complete run at 2 by 2
 

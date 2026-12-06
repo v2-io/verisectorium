@@ -1,0 +1,4 @@
+# aat_loop_plus1.step, 2026-12-05 19:18, glucose, limit 105s
+UNSAT      12s  Check NoAnticipation_step_c_plus1 for 3 but 5 Run, 8 Omega, 6 Obs, 6 Act, 10 Noise, 4 Law, 6 Chron, 4 Policy
+TIMEOUT   105s  Check ForkIsPermanent_step_c_plus1 for 3 but 5 Run, 8 Omega, 6 Obs, 6 Act, 10 Noise, 4 Law, 6 Chron, 4 Policy
+TIMEOUT   105s  Check CausalOrder_step_c_plus1 for 3 but 5 Run, 8 Omega, 6 Obs, 6 Act, 10 Noise, 4 Law, 6 Chron, 4 Policy

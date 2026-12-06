@@ -1,0 +1,6 @@
+# loop_probes.trace, 2026-12-05 19:06, glucose, limit 240s
+UNSAT       3s  Run P1_FirstStepFork_5 for 3 but 5 Chron
+SAT         2s  Run P1_FirstStepFork_6 for 3 but 6 Chron
+UNSAT      87s  Check P1_ForkNeverPrefix_9 for 3 but 9 Chron
+UNSAT      35s  Check P1_ForkIsPermanent_9 for 3 but 9 Chron
+UNSAT       2s  Run P1_ThreeDistinctRuns_5 for 3 but 5 Chron

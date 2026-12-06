@@ -1,6 +1,8 @@
 # Debrief: chapter 1 of AAT as a model, and which of its checks are proofs
 
-*To Joseph, 2026-12-05, from the agent that ran the fourth spike (Claude Fable 5.2, launched by the main session). Written by re-reading my files and the run tallies, not from memory of the work. Every fragment of notation is from `chikara/loop.model.kdl` or `chikara/scope.model.kdl`; every fragment of Alloy is from `gen/`, which the lowering wrote (line breaks are mine, and `…` in one of them stands for the condition that the two moments are not on one chain); every result is a line in `runs/*.txt`. Where something is my argument and not a run, it says so. Status of independent reading is at the foot of `README.md`.*
+*To Joseph, 2026-12-05, from the agent that ran the fourth spike (Claude Fable 5.2, launched by the main session). Written by re-reading my files and the run tallies, not from memory of the work. Every fragment of notation is from `chikara/loop.model.kdl` or `chikara/scope.model.kdl`; every fragment of Alloy is from `gen/`, which the lowering wrote (line breaks are mine, and `…` in one of them stands for the condition that the two moments are not on one chain); every result is a line in `runs/*.txt`. Where something is my argument and not a run, it says so.*
+
+*Second version. An independent agent read the directory the same evening (`de-novo-feedback-1.md`). It confirmed the results as run and re-derived the eleven step proofs and both arguments; it also found that I had credited the lowering with more than it does, that one result was empty, that my headline finding in the text was already in ASF's ledger, that Alloy's "hang" was a forty-second answer, and it found a way to make the membership items theorems. `notes/08` lists every change. The corrections have been read by nobody but me.*
 
 ## The short version
 
@@ -8,9 +10,9 @@ I read the seven segments of chapter 1 whole and wrote them as two models in a g
 
 **The model.** The loop, the chronica, the causal postulate and the two scopes are all sayable, in about a page of declarations each. The adaptive scope is sayable in one particular reading: *a loop is in when some possible future can still rule out something the history leaves possible*. By the segment's own item (h′) that reading is exact when chance enters only through the first state and the law, and it is blind to learning that only shifts weights (Dirichlet rows, the Kalman filter). That blindness is the place a relational model of this theory stops inside chapter 1. From the look I had at the outline, chapter 2 onward is past it almost entirely, as the second spike's agent guessed; I did not read chapter 2.
 
-**Which checks are proofs.** Every claim about all steps of a run in the first five segments is a proof, at 2 to 4 "moments" and under ten atoms of anything else. The method is the first spike's point 4 (say it one step at a time), and the new part is that the notation's `always` claim lets the lowering write the one-step form itself, in a module whose rules only forbid, and compute the size. The membership items of the adaptive scope are bounded checks over all small loops, with a few one-step proofs under them.
+**Which checks are proofs.** Of the seven claims about all steps of a run in the first five segments, five are proofs by a one-step check, at 2 to 4 "moments" and under ten atoms of anything else; the other two follow on paper. The method is the first spike's point 4 (say it one step at a time), and the new part is that the notation's `always` claim lets the lowering write the one-step form itself, in a module whose rules only forbid, with a size counted from the declarations. That the size is *enough* for a given claim is still a reading done by hand (point 3). The membership items of the adaptive scope are theorems of the model too, by a route the independent reader found: one lemma on paper, then one relation named per item (point 5). Every one of these proofs is of something that also has a two-line direct proof. They show the model agrees with the segments; they did not settle anything that was in doubt.
 
-**What the model found in the text.** Five places, in `notes/50`. The one I would look at: `scope-agency`'s condition 4 and its Discussion draw two different boundaries around the agency scope, and `post-causal-structure` agrees with the first.
+**What the model found in the text.** Five places, in `notes/50`. The largest (`scope-agency`'s condition 4 and its Discussion draw two different boundaries) turned out to be an open item in ASF's ledger already, with a decision of yours from 2026-04-01 in it; I had not looked. The one that seems new: "nominal agent" is strictly wider than "zero coupling", where an open naming item proposes to align them.
 
 ## 1. The loop, in the notation
 
@@ -97,15 +99,35 @@ CausalOrder_step_c : check CausalOrder_step
 | `CausalOrder_step_live` | found |
 | `CausalOrder_step_c` in the sabotaged copy `loop-sab1` | found |
 
-The sabotaged copy changes one rule: the observation depends on the action chosen *at* that step, which is chosen from a chronica containing that observation. That is a cause running backwards through the policy, and the step check catches it.
+The sabotaged copy changes one rule: the observation depends on the action chosen *at* that step, which is chosen from a chronica containing that observation. That is a circular definition inside one step, with possibly several solutions (the reader's better description than my "a cause running backwards"), and the step check catches it.
 
 ## 3. Why the step check is a proof, and where its numbers come from
 
 In the step module every declaration is weakened so that it only forbids: "exactly one" becomes "at most one", and there is no ordered step type. The rules of the loop model then only forbid as well, and the first spike's theorem applies: a counterexample of any size can be cut down to the atoms its failure names. The failure of `CausalOrder_step` names four moments. Every other atom it needs is the value of one of their fields: one per run for a field that does not change (`law`, `pol`, `om1`), one per moment for one that does. Add one more of each kind for anything the claim's words reach past those. That is where "7 Omega" comes from: 2 for `om1`, 4 for `om`, 1 more. The lowering does this count from the declarations.
 
+**What the lowering does not do** (I first wrote that it "computes the size at which the check is exact"; the reader showed otherwise). It never reads the claim. The "1 more" is a constant, and a claim whose words reach further than one atom past its moments' fields can be false and pass. The reader's specimen, now `chikara/loop-adv.model.kdl`:
+
+```kdl
+claim "NoDeepPast" form="step" {
+  for "r" "Run"
+  holds "no r.ch'.prev.prev.prev"
+}
+```
+
+"No chronica has three earlier ones": false of any run of four steps.
+
+| command | result |
+|---|---|
+| `NoDeepPast_step_c` at the computed size (3 chronicae) | none |
+| `NoDeepPast_step_live` | found |
+| `NoDeepPast_whole` (3 steps) | none |
+| the same step check with 4 chronicae (the reader's run) | found |
+
+It is the first spike's expensive case, a claim that denies a path, arriving through a claim's own words. The lowering now tests a claim's text crudely for this (a `^` or `*`, two fields followed past a stepped one, a quantifier, a definition) and prints `SIZE NOT ESTABLISHED` for the specimen; it never prints that a size is exact. For the claims below, that their words stay inside the count was read by hand, by me and then by the reader. A lowering that owned its formulas could count it; one that passes them through cannot.
+
 The step from "true at the start and kept by every step" to "true of every run of any length" is the ordinary induction, and it is on paper.
 
-So, **for each `always` claim in the loop model, no counterexample in the step module is a proof for every size of everything and every number of steps.** That argument is in `notes/30`. It is mine, the generic theorem under it I know only from the two earlier debriefs, and nobody has read my application of it.
+So, **for each `always` claim in the loop model, no counterexample in the step module is a proof for every size of everything and every number of steps.** That argument is in `notes/30`. The generic theorem under it I know only from the two earlier debriefs. The independent reader re-derived my application of it for these five claims and found it right, and made the point that matters for how much to make of it: each of the five also has a direct proof of two or three lines, so their passing is not evidence for the size argument. The only evidence for the argument is the argument.
 
 This is why the chronica is written with constructors. "No two chronicae have the same content" reads, underneath, as "any two chronicae differ somewhere", which makes something exist, and a deleted atom can break it. "`ext` gives at most one chronica" says the same thing and only forbids. A language that lowers values this way gets the cheap proof; one that lowers them the first way does not. (`notes/20`.)
 
@@ -138,7 +160,7 @@ kind "Run" as="r" {
 }
 ```
 
-`K` is what the run's history leaves possible for the segment's typed target $S_t = (\Omega_t, \theta)$: start from the declared pairs consistent with the first observation; at each step, move each pair by the action taken and keep it if the new observation was possible from it. A `Loop` is the support of the segment's $\pi_0$, which is exactly what its item (h′) says membership depends on in finite worlds.
+A `Law` atom is one kernel pair of which the model records only what it makes possible; two kernels with the same support are two atoms it cannot tell apart. `K` is what the run's history leaves possible for the segment's typed target $S_t = (\Omega_t, \theta)$: start from the declared pairs consistent with the first observation; at each step, move each pair by the action taken and keep it if the new observation was possible from it. A `Loop` is the support of the segment's $\pi_0$, which is exactly what its item (h′) says membership depends on in finite worlds.
 
 Then:
 
@@ -147,7 +169,7 @@ Then:
 
 Why both are things to find. "No continuation shows anything" cannot be written as "there is no such run", because an Alloy instance holds only the runs it holds, and the sentence would be true of any instance that lacks the run. So "out" is its *reason*, and every claim is of the form "… implies not In" or "… implies not Out": its failure is two things found. Chapter 1 says "no continuation", "no policy can reach", "whatever is done" on every page; this is the shape all of those need.
 
-How exact the reading is (argued in `notes/10`, from item (h′); not run). If every kernel is a function, In is exactly the segment's predicate at that history. With chance in the kernels, In implies the segment's "in" and misses every loop that is in only because weights shift: a coin of bias $0.3$ or $0.7$ never rules either out. The segment's item (c) has both kinds in consecutive sentences: deterministic successor maps (seen here) and Dirichlet rows (not).
+How exact the reading is (argued in `notes/10`, from item (h′); the reader checked the argument against the segment; not run). If every kernel is a function, In is exactly the segment's predicate at that history, and Out is exactly its negation. With chance in the kernels, In implies the segment's "in" and misses every loop that is in only because weights shift: a coin of bias $0.3$ or $0.7$ never rules either out. And Out, with chance, means only "nothing can be ruled out": the reader ran a loop with two laws of one support, both possible, which the model calls Out and the segment calls in. So with chance the model's Out is the segment's "out" only where one pair is left. The segment's item (c) has both kinds in consecutive sentences: deterministic successor maps (seen here) and Dirichlet rows (not).
 
 ## 5. The membership items, run
 
@@ -165,18 +187,18 @@ How exact the reading is (argued in `notes/10`, from item (h′); not run). If e
 | (g) "being out need not be final" otherwise | `RenewalReenters` | found |
 | "a run can be pointwise-out while the loop is in" | `OutOnOneRunInOnAnother` | found |
 | in, while the agent's own conduct shows nothing | `InWhileOwnConductShowsNothing` | found |
-| (c) deterministic successor maps: in only while an unvisited pair is reachable | `TabularInMeansUnvisitedReachable` (2 states; 1 and 2 actions) | none |
+| (c) deterministic successor maps: in only while an unvisited pair is reachable | `TabularInMeansUnvisitedReachable` (2 states; 1 and 2 actions; 4 steps) | none |
 | (c) the other direction, as written | `TabularUnvisitedReachableMeansIn` | **found**: a world with one state |
 | (c) the other direction, two states | `…WithTwoStates` (1 and 2 actions) | none |
 
-So the segment's items hold in this reading at these sizes, with one sentence of (c) needing "at least two states" (with one state there is one successor map, and nothing to learn while every pair is unvisited).
+So the model agrees with the segment's items at these sizes, with one sentence of (c) needing "at least two states" (with one state there is one successor map, and nothing to learn while every pair is unvisited). Three cautions from the independent read. The two-action row for (c) was empty in my first run: at three steps its hypothesis could be met only at the last step, where nothing is ever In; it now runs over four. The rows not marked det say about the segment only what `notes/10` allows: (e)'s row is the segment's item (e) only for functions for kernels or a known law, since under chance its hypothesis includes the noise channel of unknown law that the segment puts *in*. And the three "found" rows that show something Out now require functions for kernels or a single pair, so that what is found is the segment's "out".
 
 **The housing result on one loop.** The segment says every loop has an observationally identical twin that is out. I pinned the smallest case I could think of as an example, and Alloy confirms it is an instance:
 
 - the original: one state; a hidden bit that never changes, so by the segment's invariance cut it is law, and there are two possible laws; the first observation is blank and every later one shows the bit;
 - the twin: one known law; three states "not yet shown", "shown 0", "shown 1"; from the first, chance moves to one of the others; the channel reads the state.
 
-The two have the same possible histories. The original is In at the first step (the next observation rules out a law). The twin is Out at every step (one pair possible throughout). `HousingTwin`: found. This is one loop and its twin, not the result, which is about every loop.
+By hand, the two have the same possible histories (what the example itself asserts is equal observations on four chosen runs). The original is In at the first step (the next observation rules out a law). The twin is Out at every step (one pair possible throughout). `HousingTwin`: found. This is one loop and its twin, not the result, which is about every loop.
 
 **What has a proof under it.** Four claims about what the history settles, and two about what det and zero coupling do in a single step, are `always` or `step` claims and pass their step checks (`runs/aat_scope.step.txt`):
 
@@ -189,32 +211,52 @@ The two have the same possible histories. The original is In at the first step (
 | `SameStateSameFuture` | det: one law, one state, one action, the same next state and observation | none |
 | `ZeroCouplingIgnoresTheAction` | det, zero coupling: the same whatever is done | none |
 
-Their sizes rest on a by-hand version of the deletion argument, because the rule for `K` builds a set from a witness (`notes/30`). The membership items themselves stay bounded, because a `Probe` follows a pair *along a run* and the notation has no way to say that one thing unfolds beside another; with that word, they could be said a step at a time too. `notes/40` has every check with what its result is worth.
+Their sizes rest on a by-hand version of the deletion argument, because the rule for `K` builds a set from a witness (`notes/30`; I had argued it for two of the six, and the reader did the other four).
+
+**The membership items as theorems (the independent reader's route; `notes/45`).** I had left the items in the first table as bounded checks, believing a proof needed the probe to unfold beside its run. The reader found one lemma that removes the probe: *if there is a reason for being out, no probe is ever ruled out*, at every size and number of steps, with or without chance. Its proof is four lines from `KSound` and `KIsOfTheChronica` (both step proofs): the probe's pair starts related to the true pair, and a matched relation keeps a related pair alive in the probe's track at every step. I re-derived it and agree. After the lemma each item is "under this hypothesis, *this* relation is matched", with no run in it:
+
+```kdl
+claim "ReasonWhenChannelCarriesNothing" form="holds" {
+  holds "all L : Loop | let laws = L.poss.Omega | (all l, m : laws, x, y : Omega, a : Act | l.h[x][a] = m.h[y][a]) implies matchedR[laws -> Omega -> laws -> Omega]"
+}
+```
+
+| item | the relation | check, at 4 of every kind, no runs |
+|---|---|---|
+| (a) one pair left | each pair to itself | `ReasonWhenOnePairIsLeft`: none |
+| condition 2, one observation | every pair to every pair | `ReasonWhenOneObservation`: none |
+| (e) the channel carries nothing | every possible pair to every other | `ReasonWhenChannelCarriesNothing`: none |
+| (f) unreachable | same state, any two laws left, on the region | `ReasonWhenUnreachable`: none |
+| (f) with the region's closure dropped | | `ReasonWhenUnreachableWithoutClosure`: found |
+
+Items (d), (g) and (c) follow the same way from claims already proved (`notes/45` has the table). So the number of steps, which I had spent a section and a run on bounding, drops out. `notes/40` has every check with what its result is worth.
 
 ## 6. What the model found in the text
 
 Detail and quotations in `notes/50`.
 
-1. **Two boundaries for the agency scope.** Condition 4 is stated on what the agent can observe, and `post-causal-structure` says query-only coupling is "still within scope". `scope-agency`'s Discussion ends: "The agency scope is thus the *observable* environment-interventional contrast — neither the unobservable $\Omega$-effect nor the $\Omega$-inert observation-rearrangement alone." An agent whose actions only choose what it sees satisfies the first and is excluded by the second (`ContrastThroughPerceptionAlone`: found).
-2. **"Nominal agent" is wider than "zero coupling."** A Working Note in `post-causal-structure` says the zero-coupling row "is what actually equals" `scope-agency`'s nominal agents. An action that moves the world where it never shows has no contrast and is not zero coupling (`NoContrastButNotZero`: found). The four coupling strengths are defined by effect on $\Omega$, the scope by effect on observations, and that case has no row.
+1. **Two boundaries for the agency scope** (already `item:influx-agency-condition-4-two-readings` in ASF's ledger, which also records your 2026-04-01 decision for the $\Omega$-routed reading; I found it only when the reader did). Condition 4 is stated on what the agent can observe, and `post-causal-structure` says query-only coupling is "still within scope". `scope-agency`'s Discussion ends: "The agency scope is thus the *observable* environment-interventional contrast — neither the unobservable $\Omega$-effect nor the $\Omega$-inert observation-rearrangement alone." An agent whose actions only choose what it sees satisfies the first and is excluded by the second (`ContrastThroughPerceptionAlone`: found).
+2. **"Nominal agent" is wider than "zero coupling"** (not in the ledger that the reader or I could find; the open naming item proposes aligning the two). A Working Note in `post-causal-structure` says the zero-coupling row "is what actually equals" `scope-agency`'s nominal agents. An action that moves the world where it never shows has no contrast and is not zero coupling (`NoContrastButNotZero`: found). The four coupling strengths are defined by effect on $\Omega$, the scope by effect on observations, and that case has no row.
 3. **The first observation has no prior action** (already in a Working Note; the model could not leave it).
 4. **Condition 3 of `scope-agency` is implied by condition 4**, as `scope-adaptive-system` says of its own conditions 1 and 2. The parallel remark is missing.
 5. **The one-state case of item (c)**, above.
 
-None of these says the theory is wrong. I have entered none of them in ASF.
+None of these says the theory is wrong. One more, the reader's: `ForkIsPermanent` is not a derivation of non-forkability. A chronica in the model is a value, so two runs with the same events have the same chronica, which is exactly the formalism in which ASF's `item:influx-non-forkability-tier` says "token uniqueness has no formal object". The model now carries a `gap` saying so.
+
+What was added to ASF under your permission of this evening is at the foot of `notes/50`.
 
 ## 7. For Chikara
 
 - **The notation needed three things for this chapter that it did not have for udon's tree**: maps of several arguments, steps, and formulas. The formulas are Alloy's, passed through, as you and the main session settled. `notes/20` counts the eleven shapes they took. No numbers anywhere: every count is none, one, at most one, or more than one.
-- **A claim with a shape is what makes the proof mechanical.** `always` with `given`, `assuming`, `keeps` is enough for the lowering to write the start check, the step check, a search showing the step check is not empty, and the size. I wrote none of those by hand.
+- **A claim with a shape is what makes the checks mechanical.** `always` with `given`, `assuming`, `keeps` is enough for the lowering to write the start check, the step check, and a search showing the step check is not empty. I wrote none of those by hand. The size it prints is a count from the declarations; whether a claim fits inside it needs the claim's formula read, which a pass-through lowering cannot do and a lowering that owned its formulas could (point 3). That is the sharpest cost of pass-through that this spike met.
 - **Lower values as constructors** (point 3).
 - **Say "there is no way" as "there is a reason"** (point 4). A language could own this: a word for "nothing reachable", "no continuation", lowered to a found witness.
-- **A word for "unfolds beside"** would bring the membership items into the one-step form.
+- **A reason given as an expression.** The membership items became theorems once a claim could name the relation (`matchedR[…]`) and not only ask for one to be found. I had thought they needed a word for "unfolds beside"; they do not.
 - **What does not lower to OCaml**: every rule and claim, as written. The declarations could. The shapes where a solver and a program differ most are the set built from a witness (a constraint for Alloy, a loop for OCaml) and the found witness (Alloy finds it; a program would have to compute it).
 
 ## 8. Things about Alloy 6.2.0 worth having
 
-- **A field with three or more arrows and a count on the last does not come back.** `sig Law { T : Omega -> Act -> Noise -> lone Omega }` with one trivial check at scope 2 ran until I stopped it (30 seconds; and five minutes before I knew the cause); with two arrows, or with plain arrows and the count stated as a fact, it answers at once. Both solvers. Found by bisection; the three small files are in `alloy-hang/`.
+- **A field with three or more arrows and a count on the last is about a hundred times slower.** `sig Law { T : Omega -> Act -> Noise -> lone Omega }` with one trivial check at scope 2: I stopped it at 30 seconds and called it a hang; the reader let it run and it answered in 41 and 44 seconds. With two arrows, or with plain arrows and the count stated as a fact, it answers in under a second. In my full model at scope 4 it had not answered in five minutes. Found by bisection; the three small files are in `alloy-slow-declaration/`.
 - `t'` is not a name in Alloy 6; the prime is the next-state operator.
 - Field names `run` and `since` are keywords, and the message does not say so.
 - A bound variable named like a field (`o`, `h`) shadows it.
@@ -226,9 +268,10 @@ Answered at length in `notes/60-as-an-instrument.md`, from experience. In four s
 
 ## 10. What I would not lean on yet
 
-- `notes/30`'s size argument, until someone else has read it. The runs do not test it.
-- `notes/10`'s claim that In is exactly the segment's predicate when every kernel is a function. It leans on item (h′) as stated.
-- Any "none" in the scope model's whole-run table as more than "none within two steps of the step in question, at those sizes". `notes/40` says what number of steps would be enough and has one complete run at a smaller size.
+- `notes/30`'s size argument beyond the eleven claims it has been checked for by two minds. The runs do not test it, and the tool does not enforce its condition.
+- `notes/10`'s claim that In is exactly the segment's predicate when every kernel is a function. It leans on item (h′) as stated, which neither the reader nor I re-derived.
+- `notes/45`. The lemma and the table are the reader's, re-derived by me knowing the answer. No one has read them cold.
+- The corrections in this version, which only I have read.
 - My reading of the causal postulate as `CausalOrder`. It is one reading.
 - The notation. It was made for these two files this evening.
 

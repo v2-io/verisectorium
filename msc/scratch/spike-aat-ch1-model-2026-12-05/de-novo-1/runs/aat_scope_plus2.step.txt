@@ -1,0 +1,7 @@
+# aat_scope_plus2.step, 2026-12-05 19:12, glucose, limit 240s
+UNSAT       1s  Check KSound_start_c_plus2 for 4 but 3 Run, 5 Omega, 5 Obs, 6 Act, 5 Law, 5 Loop, 4 Cert, 4 Region
+UNSAT      11s  Check KSound_step_c_plus2 for 4 but 4 Run, 6 Omega, 6 Obs, 8 Act, 5 Law, 5 Loop, 4 Cert, 4 Region
+UNSAT      10s  Check KIsOfTheChronica_start_c_plus2 for 4 but 4 Run, 6 Omega, 6 Obs, 8 Act, 6 Law, 6 Loop, 4 Cert, 4 Region
+TIMEOUT   241s  Check KIsOfTheChronica_step_c_plus2 for 4 but 6 Run, 8 Omega, 8 Obs, 12 Act, 6 Law, 6 Loop, 4 Cert, 4 Region
+UNSAT       5s  Check ReadStateFollowsTheChronica_start_c_plus2 for 4 but 4 Run, 6 Omega, 6 Obs, 8 Act, 6 Law, 6 Loop, 4 Cert, 4 Region
+# stopped by hand here; the commands after this line were not run

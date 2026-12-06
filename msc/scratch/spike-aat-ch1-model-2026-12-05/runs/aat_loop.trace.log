@@ -47,8 +47,8 @@ WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers i
 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
 
 00. run   AForkExists              0    1/1     SAT
-c last restart ## conflicts  :  86 1905 
-c last restart ## conflicts  :  0 1936 
+c last restart ## conflicts  :  90 4296 
+c last restart ## conflicts  :  85 4354 
 Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
 WARNING: A restricted method in java.lang.System has been called
 WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
@@ -63,5 +63,5 @@ WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers i
 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
 
 00. run   LaterChanceChangesOnlyLater     0    1/1     SAT
-c last restart ## conflicts  :  246 1962 
-c last restart ## conflicts  :  1 1971 
+c last restart ## conflicts  :  222 4699 
+c last restart ## conflicts  :  0 4809 

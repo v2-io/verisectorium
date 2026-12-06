@@ -1,0 +1,9 @@
+# aat_loop_plus2.step, 2026-12-05 19:12, glucose, limit 240s
+UNSAT      10s  Check ChronicaExtends_step_c_plus2 for 4 but 4 Run, 6 Omega, 5 Obs, 5 Act, 7 Noise, 4 Law, 5 Chron, 4 Policy
+UNSAT       2s  Check ChronicaAlternates_start_c_plus2 for 4 but 3 Run, 5 Omega, 4 Obs, 4 Act, 5 Noise, 4 Law, 4 Chron, 4 Policy
+UNSAT      10s  Check ChronicaAlternates_step_c_plus2 for 4 but 4 Run, 6 Omega, 5 Obs, 5 Act, 7 Noise, 4 Law, 5 Chron, 4 Policy
+UNSAT       4s  Check NoAnticipation_start_c_plus2 for 4 but 4 Run, 7 Omega, 5 Obs, 5 Act, 7 Noise, 5 Law, 5 Chron, 5 Policy
+ERROR(exit 1)    1s  Check NoAnticipation_step_c_plus2 for 4 but 6 Run, 9 Omega, 7 Obs, 7 Act, 11 Noise, 5 Law, 7 Chron, 5 Policy
+ERROR(exit 1)    1s  Check ForkIsPermanent_step_c_plus2 for 4 but 6 Run, 9 Omega, 7 Obs, 7 Act, 11 Noise, 5 Law, 7 Chron, 5 Policy
+UNSAT      13s  Check CausalOrder_start_c_plus2 for 4 but 4 Run, 7 Omega, 5 Obs, 5 Act, 7 Noise, 5 Law, 5 Chron, 5 Policy
+ERROR(exit 1)    0s  Check CausalOrder_step_c_plus2 for 4 but 6 Run, 9 Omega, 7 Obs, 7 Act, 11 Noise, 5 Law, 7 Chron, 5 Policy

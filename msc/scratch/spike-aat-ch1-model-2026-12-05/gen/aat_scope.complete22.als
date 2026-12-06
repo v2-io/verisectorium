@@ -93,8 +93,12 @@ pred In[r : Run, t : Tick] {   -- pointwise, at r's chronica at t: some possible
   some p : Probe | p.origin = t and sameHist[p.along, r, t] and (some u : t.nexts | no p.trk[u])
 }
 
-pred matched[c : Cert] {   -- related pairs stay related under every action and show the same possible observations (a bisimulation)
-  all l, m : Law, x, y : Omega | l -> x -> m -> y in c.E implies (all a : Act | (all x2 : l.T[x][a] | some y2 : m.T[y][a] | l -> x2 -> m -> y2 in c.E and l.h[x2][a] = m.h[y2][a]) and (all y2 : m.T[y][a] | some x2 : l.T[x][a] | l -> x2 -> m -> y2 in c.E and l.h[x2][a] = m.h[y2][a]))
+pred matchedR[E : Law -> Omega -> Law -> Omega] {   -- related pairs stay related under every action and show the same possible observations (a bisimulation)
+  all l, m : Law, x, y : Omega | l -> x -> m -> y in E implies (all a : Act | (all x2 : l.T[x][a] | some y2 : m.T[y][a] | l -> x2 -> m -> y2 in E and l.h[x2][a] = m.h[y2][a]) and (all y2 : m.T[y][a] | some x2 : l.T[x][a] | l -> x2 -> m -> y2 in E and l.h[x2][a] = m.h[y2][a]))
+}
+
+pred matched[c : Cert] {
+  matchedR[c.E]
 }
 
 pred Out[r : Run, t : Tick] {   -- every two pairs the chronica leaves possible are matched: no continuation can tell them apart. Exact when det; sufficient otherwise
@@ -238,6 +242,28 @@ assert OutIsKept {
 }
 
 
+
+
+assert ReasonWhenOnePairIsLeft {
+  (matchedR[{ l : Law, x : Omega, m : Law, y : Omega | l = m and x = y }])
+}
+
+assert ReasonWhenOneObservation {
+  (lone Obs implies matchedR[Law -> Omega -> Law -> Omega])
+}
+
+assert ReasonWhenChannelCarriesNothing {
+  (all L : Loop | let laws = L.poss.Omega | (all l, m : laws, x, y : Omega, a : Act | l.h[x][a] = m.h[y][a]) implies matchedR[laws -> Omega -> laws -> Omega])
+}
+
+assert ReasonWhenUnreachable {
+  (det[] implies (all ls : set Law, m0 : ls, g : Region | (all l : ls, x : g.R, a : Act | l.T[x][a] = m0.T[x][a] and l.T[x][a] in g.R and l.h[x][a] = m0.h[x][a]) implies matchedR[{ l : ls, x : g.R, m : ls, y : g.R | x = y }]))
+}
+
+assert ReasonWhenUnreachableWithoutClosure {
+  (det[] implies (all ls : set Law, m0 : ls, g : Region | (all l : ls, x : g.R, a : Act | l.T[x][a] = m0.T[x][a] and l.h[x][a] = m0.h[x][a]) implies matchedR[{ l : ls, x : g.R, m : ls, y : g.R | x = y }]))
+}
+
 -- GAP: probabilities: a law here says what is possible, not how likely. Learning that only reweights (Dirichlet rows, a Kalman filter) is in the segment's scope and is invisible here
 
 -- GAP: the adaptive scope is defined averaged over histories and for a loop with a given agent; this model has the pointwise predicate at one run's chronica, and leaves the agent's own conduct before t free
@@ -245,6 +271,8 @@ assert OutIsKept {
 -- GAP: P(o | do(a)): scope-agency states the contrast on distributions; here it is a contrast on what happens in one world from one state, which under det is the same thing and otherwise is not
 
 -- GAP: the first observation has no prior action (see the loop model)
+
+-- GAP: what a Law atom is: one kernel, of which the model records only the support. Two kernels with one support are two atoms the model cannot tell apart, so with chance Out can hold of a loop the segment calls in (the independent reader ran such an instance)
 
 -- GAP: Out is exact only when every kernel is a function; with chance, a matched relation is sufficient for 'nothing can be ruled out' and not necessary
 

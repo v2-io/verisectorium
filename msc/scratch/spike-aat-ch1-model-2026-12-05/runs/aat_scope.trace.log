@@ -39,8 +39,8 @@ WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers i
 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
 
 00. run   ResidualIsNotEnough      0    1/1     SAT
-c last restart ## conflicts  :  46 2478 
-c last restart ## conflicts  :  1 2410 
+c last restart ## conflicts  :  39 3095 
+c last restart ## conflicts  :  1 2985 
 Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
 WARNING: A restricted method in java.lang.System has been called
 WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
@@ -82,8 +82,8 @@ WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers i
 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
 
 00. run   RenewalReenters          0    1/1     SAT
-c last restart ## conflicts  :  46 1486 
-c last restart ## conflicts  :  0 1515 
+c last restart ## conflicts  :  39 1514 
+c last restart ## conflicts  :  0 1519 
 Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
 WARNING: A restricted method in java.lang.System has been called
 WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
@@ -91,8 +91,8 @@ WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers i
 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
 
 00. run   OutOnOneRunInOnAnother     0    1/1     SAT
-c last restart ## conflicts  :  27 3755 
-c last restart ## conflicts  :  1 3539 
+c last restart ## conflicts  :  67 2750 
+c last restart ## conflicts  :  0 2754 
 Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
 WARNING: A restricted method in java.lang.System has been called
 WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
@@ -218,6 +218,12 @@ WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers i
 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
 
 00. check TabularInMeansUnvisitedReachable2_whole     0       UNSAT
+c
+c Try to adapt solver strategies
+c 
+c Adjusting solver for the SAT Race 2015 (alpha feature)
+c Nothing extreme in this problem, continue with glucose default strategies.
+c
 Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
 WARNING: A restricted method in java.lang.System has been called
 WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
@@ -303,3 +309,58 @@ WARNING: Restricted methods will be blocked in a future release unless native ac
 00. run   OutIsNotKeptUnderChance     0    1/1     SAT
 c last restart ## conflicts  :  45 2837 
 c last restart ## conflicts  :  0 2742 
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+00. run   TabularHypothesisBeforeTheEnd     0    1/1     SAT
+c last restart ## conflicts  :  22 279 
+c last restart ## conflicts  :  1 289 
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+00. run   TabularHypothesisBeforeTheEnd2     0    1/1     SAT
+c last restart ## conflicts  :  56 1918 
+c last restart ## conflicts  :  1 2030 
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+00. check ReasonWhenOnePairIsLeft_whole     0       UNSAT
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+00. check ReasonWhenOneObservation_whole     0       UNSAT
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+00. check ReasonWhenChannelCarriesNothing_whole     0       UNSAT
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+00. check ReasonWhenUnreachable_whole     0       UNSAT
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by kodkod.engine.satlab.SATFactory in an unnamed module
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+00. check ReasonWhenUnreachableWithoutClosure_whole     0    1/1     SAT
+c last restart ## conflicts  :  54 2572 
+c last restart ## conflicts  :  1 2491 

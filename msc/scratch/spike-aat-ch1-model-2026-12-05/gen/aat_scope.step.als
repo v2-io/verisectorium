@@ -75,8 +75,12 @@ pred det[] {   -- every kernel is a function (each already has at least one valu
   (all l : Law, x : Omega, a : Act | lone l.T[x][a] and lone l.h[x][a]) and (all l : Law, x : Omega | lone l.h1[x])
 }
 
-pred matched[c : Cert] {   -- related pairs stay related under every action and show the same possible observations (a bisimulation)
-  all l, m : Law, x, y : Omega | l -> x -> m -> y in c.E implies (all a : Act | (all x2 : l.T[x][a] | some y2 : m.T[y][a] | l -> x2 -> m -> y2 in c.E and l.h[x2][a] = m.h[y2][a]) and (all y2 : m.T[y][a] | some x2 : l.T[x][a] | l -> x2 -> m -> y2 in c.E and l.h[x2][a] = m.h[y2][a]))
+pred matchedR[E : Law -> Omega -> Law -> Omega] {   -- related pairs stay related under every action and show the same possible observations (a bisimulation)
+  all l, m : Law, x, y : Omega | l -> x -> m -> y in E implies (all a : Act | (all x2 : l.T[x][a] | some y2 : m.T[y][a] | l -> x2 -> m -> y2 in E and l.h[x2][a] = m.h[y2][a]) and (all y2 : m.T[y][a] | some x2 : l.T[x][a] | l -> x2 -> m -> y2 in E and l.h[x2][a] = m.h[y2][a]))
+}
+
+pred matched[c : Cert] {
+  matchedR[c.E]
 }
 
 pred reads[l : Law] {   -- the channel reads the state: no observation is possible from two states

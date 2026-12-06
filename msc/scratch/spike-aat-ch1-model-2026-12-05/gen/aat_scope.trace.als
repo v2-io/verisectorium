@@ -93,8 +93,12 @@ pred In[r : Run, t : Tick] {   -- pointwise, at r's chronica at t: some possible
   some p : Probe | p.origin = t and sameHist[p.along, r, t] and (some u : t.nexts | no p.trk[u])
 }
 
-pred matched[c : Cert] {   -- related pairs stay related under every action and show the same possible observations (a bisimulation)
-  all l, m : Law, x, y : Omega | l -> x -> m -> y in c.E implies (all a : Act | (all x2 : l.T[x][a] | some y2 : m.T[y][a] | l -> x2 -> m -> y2 in c.E and l.h[x2][a] = m.h[y2][a]) and (all y2 : m.T[y][a] | some x2 : l.T[x][a] | l -> x2 -> m -> y2 in c.E and l.h[x2][a] = m.h[y2][a]))
+pred matchedR[E : Law -> Omega -> Law -> Omega] {   -- related pairs stay related under every action and show the same possible observations (a bisimulation)
+  all l, m : Law, x, y : Omega | l -> x -> m -> y in E implies (all a : Act | (all x2 : l.T[x][a] | some y2 : m.T[y][a] | l -> x2 -> m -> y2 in E and l.h[x2][a] = m.h[y2][a]) and (all y2 : m.T[y][a] | some x2 : l.T[x][a] | l -> x2 -> m -> y2 in E and l.h[x2][a] = m.h[y2][a]))
+}
+
+pred matched[c : Cert] {
+  matchedR[c.E]
 }
 
 pred Out[r : Run, t : Tick] {   -- every two pairs the chronica leaves possible are matched: no continuation can tell them apart. Exact when det; sufficient otherwise
@@ -149,7 +153,7 @@ assert ResidualIsNeeded {
 ResidualIsNeeded_whole : check ResidualIsNeeded for 3 but 1 Probe, 0 Region
 
 ResidualIsNotEnough : run {
-  (some r : Run, t : Tick | not lone r.K[t] and Out[r, t])
+  (det[] and (some r : Run, t : Tick | not lone r.K[t] and Out[r, t]))
 } for 3 but 1 Cert, 0 Probe, 0 Region
 
 assert ChannelMustVary {
@@ -173,11 +177,11 @@ assert LeavingIsFinal {
 LeavingIsFinal_whole : check LeavingIsFinal for 3 but 1 Cert, 1 Probe, 0 Region
 
 RenewalReenters : run {
-  (some r : Run, t : Tick, u : t.nexts | Out[r, t] and In[r, u])
+  (some r : Run, t : Tick, u : t.nexts | Out[r, t] and one r.K[t] and In[r, u])
 } for 4 but 3 Tick, 1 Cert, 1 Probe, 1 Loop, 1 Law, 2 Run
 
 OutOnOneRunInOnAnother : run {
-  (some r1, r2 : Run, t : Tick | r1.loop = r2.loop and In[r1, t] and Out[r2, t])
+  (det[] and (some r1, r2 : Run, t : Tick | r1.loop = r2.loop and In[r1, t] and Out[r2, t]))
 } for 3 but 1 Cert, 1 Probe, 0 Region
 
 InWhileOwnConductShowsNothing : run {
@@ -238,12 +242,12 @@ ATabularLoop : run {
 assert TabularInMeansUnvisitedReachable {
   (all r : Run, t : Tick, g : Region | (det[] and tab[r.loop] and r.om[t] in g.R and (all x : g.R, a : Act | visited[r, t, x, a] and r.law.T[x][a] in g.R)) implies not In[r, t])
 }
-TabularInMeansUnvisitedReachable_whole : check TabularInMeansUnvisitedReachable for 3 but exactly 2 Omega, exactly 1 Act, exactly 4 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region
+TabularInMeansUnvisitedReachable_whole : check TabularInMeansUnvisitedReachable for 3 but 4 Tick, exactly 2 Omega, exactly 1 Act, exactly 4 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region
 
 assert TabularInMeansUnvisitedReachable2 {
   (all r : Run, t : Tick, g : Region | (det[] and tab[r.loop] and r.om[t] in g.R and (all x : g.R, a : Act | visited[r, t, x, a] and r.law.T[x][a] in g.R)) implies not In[r, t])
 }
-TabularInMeansUnvisitedReachable2_whole : check TabularInMeansUnvisitedReachable2 for 3 but exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region
+TabularInMeansUnvisitedReachable2_whole : check TabularInMeansUnvisitedReachable2 for 3 but 4 Tick, exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region
 
 assert TabularUnvisitedReachableMeansIn {
   (all r, r2 : Run, t : Tick, k : t + t.nexts | (det[] and tab[r.loop] and sameHist[r2, r, t] and not visited[r2, k, r2.om[k], r2.ac[k]]) implies not Out[r, t])
@@ -307,6 +311,39 @@ OutIsNotKeptUnderChance : run {
   (some r : Run, t : Tick, u : t.next, c : Cert | matched[c] and r.K[t] -> r.K[t] in c.E and r.K[u] -> r.K[u] not in c.E)
 } for 3 but 1 Cert, 0 Probe, 0 Region
 
+TabularHypothesisBeforeTheEnd : run {
+  (some r : Run, t : Tick - last, g : Region | det[] and tab[r.loop] and r.om[t] in g.R and (all x : g.R, a : Act | visited[r, t, x, a] and r.law.T[x][a] in g.R))
+} for 3 but 4 Tick, exactly 2 Omega, exactly 1 Act, exactly 4 Law, 1 Loop, 2 Run, 0 Probe, 0 Cert, 1 Region
+
+TabularHypothesisBeforeTheEnd2 : run {
+  (some r : Run, t : Tick - last, g : Region | det[] and tab[r.loop] and r.om[t] in g.R and (all x : g.R, a : Act | visited[r, t, x, a] and r.law.T[x][a] in g.R))
+} for 3 but 4 Tick, exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 0 Probe, 0 Cert, 1 Region
+
+assert ReasonWhenOnePairIsLeft {
+  (matchedR[{ l : Law, x : Omega, m : Law, y : Omega | l = m and x = y }])
+}
+ReasonWhenOnePairIsLeft_whole : check ReasonWhenOnePairIsLeft for 4 but 1 Tick, 0 Loop, 0 Run, 0 Probe, 0 Cert, 0 Region
+
+assert ReasonWhenOneObservation {
+  (lone Obs implies matchedR[Law -> Omega -> Law -> Omega])
+}
+ReasonWhenOneObservation_whole : check ReasonWhenOneObservation for 4 but 1 Tick, 0 Loop, 0 Run, 0 Probe, 0 Cert, 0 Region
+
+assert ReasonWhenChannelCarriesNothing {
+  (all L : Loop | let laws = L.poss.Omega | (all l, m : laws, x, y : Omega, a : Act | l.h[x][a] = m.h[y][a]) implies matchedR[laws -> Omega -> laws -> Omega])
+}
+ReasonWhenChannelCarriesNothing_whole : check ReasonWhenChannelCarriesNothing for 4 but 1 Tick, 1 Loop, 0 Run, 0 Probe, 0 Cert, 0 Region
+
+assert ReasonWhenUnreachable {
+  (det[] implies (all ls : set Law, m0 : ls, g : Region | (all l : ls, x : g.R, a : Act | l.T[x][a] = m0.T[x][a] and l.T[x][a] in g.R and l.h[x][a] = m0.h[x][a]) implies matchedR[{ l : ls, x : g.R, m : ls, y : g.R | x = y }]))
+}
+ReasonWhenUnreachable_whole : check ReasonWhenUnreachable for 4 but 1 Tick, 0 Loop, 0 Run, 0 Probe, 0 Cert, 1 Region
+
+assert ReasonWhenUnreachableWithoutClosure {
+  (det[] implies (all ls : set Law, m0 : ls, g : Region | (all l : ls, x : g.R, a : Act | l.T[x][a] = m0.T[x][a] and l.h[x][a] = m0.h[x][a]) implies matchedR[{ l : ls, x : g.R, m : ls, y : g.R | x = y }]))
+}
+ReasonWhenUnreachableWithoutClosure_whole : check ReasonWhenUnreachableWithoutClosure for 4 but 1 Tick, 0 Loop, 0 Run, 0 Probe, 0 Cert, 1 Region
+
 -- GAP: probabilities: a law here says what is possible, not how likely. Learning that only reweights (Dirichlet rows, a Kalman filter) is in the segment's scope and is invisible here
 
 -- GAP: the adaptive scope is defined averaged over histories and for a loop with a given agent; this model has the pointwise predicate at one run's chronica, and leaves the agent's own conduct before t free
@@ -314,5 +351,7 @@ OutIsNotKeptUnderChance : run {
 -- GAP: P(o | do(a)): scope-agency states the contrast on distributions; here it is a contrast on what happens in one world from one state, which under det is the same thing and otherwise is not
 
 -- GAP: the first observation has no prior action (see the loop model)
+
+-- GAP: what a Law atom is: one kernel, of which the model records only the support. Two kernels with one support are two atoms the model cannot tell apart, so with chance Out can hold of a loop the segment calls in (the independent reader ran such an instance)
 
 -- GAP: Out is exact only when every kernel is a function; with chance, a matched relation is sufficient for 'nothing can be ruled out' and not necessary

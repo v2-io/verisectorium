@@ -1,0 +1,3 @@
+# adv.trace, 2026-12-05 19:08, glucose, limit 200s
+UNSAT       3s  Check NoDeepPast_whole for 3 but 5 Chron
+SAT         1s  Check NoDeepPast_whole_4ticks for 3 but 4 Tick, 5 Chron

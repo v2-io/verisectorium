@@ -1,10 +1,16 @@
 # What writing the model found in the text
 
-*2026-12-05. Five places in chapter 1 of `~/src/arch/asf/01-aat-core/` where the model needed a decision the text does not make, or found two statements that do not agree. Each has the instance or check that shows it. None is entered anywhere in ASF: this spike writes only in its own directory, and whether any of these is an item for ASF's ledger is Joseph's or the lead's to say. Quotations are from the segments as they stood at ASF commit `68f6864`.*
+*2026-12-05. Five places in chapter 1 of `~/src/arch/asf/01-aat-core/` where the model needed a decision the text does not make, or found two statements that do not agree. Each has the instance or check that shows it. Quotations are from the segments as they stood at ASF commit `68f6864`.*
+
+*Corrected after the independent read. I had not looked at ASF's open ledger (`vsect open`) before writing this, and the reader did: **the first and largest of the five is already an open item there**, with more in it than I had. I have since read that item and two others whole. What is new to ASF, as far as the reader and I could find, is §2. With Joseph's permission of the same evening (Working Notes may be added in ASF; nothing else changed), §2 and §5 were added as Working Notes; see the foot.*
 
 *What kind of finding these are: every one is about the fit between sentences. None says the theory is wrong.*
 
-## 1. Two boundaries for the agency scope (the one with most content)
+## 1. Two boundaries for the agency scope (already in ASF's ledger)
+
+**This is `item:influx-agency-condition-4-two-readings`**, opened 2026-10-30: "Condition 4 of #scope-agency is read two ways in canon, and the decision that was to settle it is tracked nowhere". It has what is below and things I did not have: that `#def-pearl-causal-hierarchy` and `#example-kalman` use the literal reading while `04-eli-core #der-severed-actuation-dynamics` needs the $\Omega$-routed one for a result marked exact; that the decision was routed to a proposal later pruned; and that "Joseph's own 2026-04-01 decision … chose 'genuine interventional leverage ... actions must causally affect the environment'; the observation-stated operationalization and the inclusion of query-only coupling were an agent's." So my closing sentence below, "which reading is meant is a decision", understates: by that item a decision exists and canon has drifted from it. A neighbouring item, `item:agentic-boundary-three-definitions`, I have not read past its title.
+
+What this section is, then: a rediscovery from seven segments read cold, with one instance the item does not carry (`ContrastThroughPerceptionAlone`). The rest is as first written.
 
 `scope-agency`, Formal Expression, condition 4: "there exist distinct actions $a, a'$ whose interventional outcome distributions differ … the agent's choices make a difference to what it can observe", stated on $P(o \mid do(a))$.
 
@@ -18,7 +24,9 @@ The instance: `ContrastThroughPerceptionAlone` in `chikara/scope.model.kdl` asks
 
 The Discussion can be read as saying only that downstream results *use* the $\Omega$-routed contrast. If so, the sentence "The agency scope is thus …" says more than it means, and the downstream results that need the narrower contrast would each be citing a scope that is wider than what they need. Which reading is meant is a decision.
 
-## 2. "Nominal agent" is wider than "zero coupling"
+## 2. "Nominal agent" is wider than "zero coupling" (not found in the ledger; the one finding that adds to what ASF holds)
+
+The nearest ledger item is `item:todo-nominal-denotes-opposite-scope-membershi-c7a1`, the naming collision. Its proposed direction includes: "`#post-causal-structure:38`'s 'zero coupling' is what actually equals `#scope-agency`'s 'nominal agents,' so consider aligning that too". The instance below is an argument against that alignment: renaming "nominal agents" to "zero-coupling agents" would change which agents the term covers.
 
 `scope-agency`: "**Nominal agents** ($P(o \mid do(a)) = P(o \mid do(a'))$ for all $a, a'$): Have choices that make no difference."
 
@@ -46,8 +54,26 @@ Already noticed: `def-chronica`'s Working Notes carry "the missing $a_0$ for the
 
 With one state every successor map is the same map, so no row is ever in doubt, and the learner is out while every pair is unvisited. `TabularUnvisitedReachableMeansIn` finds this (one state, one action). With exactly two states and one or two actions, both directions of the sentence have no counterexample (`TabularInMeansUnvisitedReachable`, `…2`, `TabularUnvisitedReachableMeansInWithTwoStates`, `…2`). The general test stated just before it in the same item ("an action $a$ whose row $T(\cdot \mid s, a)$ the history $\mathcal C_k$ does not fix") is right as it stands and already covers the one-state case. This is the smallest finding here.
 
+## 6. What `ForkIsPermanent` is not (the reader's point)
+
+ASF's ledger has `item:influx-non-forkability-tier`: "Non-forkability is asserted at three tiers and derived nowhere … in a single-loop formalism two runs with equal event values have equal C_t, so token uniqueness has no formal object". The loop model is that formalism exactly. A chronica there is a value: two runs with the same events have the *same* chronica (`NoAnticipation` depends on it). `ForkIsPermanent` shows that two different event sequences stay different when extended. It does not give a copied agent anything of its own, and so it is not a derivation of the non-forkability that item says is missing. The loop model now carries a `gap` line saying so. The item's suggested strengthening, "a branching (tree-of-loops) model would give the token a formal object", is something a model like this one could try: the chronicae already form a tree, and what is missing is a thing that *is at* a node of it.
+
 ## Looked for and not found
 
 - `scope-adaptive-system`'s items (a), (d), (e), (f), (g), condition 2, and the three "a run can be …" remarks (pointwise-out while the loop is in; in while the agent's own conduct shows nothing; out need not be final where something renews) all came out as written, at the sizes in `notes/40`.
 - The housing result's twin, built for one small loop (`HousingTwin`), is out while its original is in, with the same observations on the runs compared.
 - The causal postulate's "consequences for the feedback loop" that the model can state (the update depends only on what came before; the chronica only grows) hold one step at a time.
+
+## What was added to ASF
+
+Joseph, 2026-12-05, relayed by the main session: the agent "is free to add/insert additional working notes wherever it would like-- just don't remove any or change anything else over in ASF for now please."
+
+ASF commit `e7e4b450` (not pushed), twelve lines added and none removed, in three segments' Working Notes:
+
+- `post-causal-structure`: §2 above, with the instance in words and its bearing on the open naming item.
+- `scope-adaptive-system`: §5 above; and a forward pointer to the support-level reading of the predicate (`notes/10`, `notes/45`).
+- `scope-agency`: §4 above, one bullet.
+
+Not added: §1 (already an open item; adding to an item is not adding a Working Note), §3 (already in a Working Note), §6 (the ledger item already says it).
+
+How it was done: `vsect claim` on each segment first and `vsect release` after; appended by script with a check that nothing was removed (`git diff` shows no deleted line); `md-press` reports nothing to change; `vsect check` reports the structure clean. vsect's version of a segment is its body without Working Notes, so no recorded check should lapse from these. I did not verify that beyond reading `vsect help model`.

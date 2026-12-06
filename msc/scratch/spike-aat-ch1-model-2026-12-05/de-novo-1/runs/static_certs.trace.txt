@@ -1,0 +1,4 @@
+# static_certs.trace, 2026-12-05 19:15, glucose, limit 240s
+UNSAT       1s  Check S1_CarriesNothing_Certificate for 4 but 1 Tick, 1 Loop, 0 Run, 0 Probe, 0 Cert, 0 Region
+UNSAT       1s  Check S2_Unreachable_Certificate for 4 but 1 Tick, 0 Loop, 0 Run, 0 Probe, 0 Cert, 1 Region
+SAT         1s  Check S3_Unreachable_Certificate_NoClosure_control for 4 but 1 Tick, 0 Loop, 0 Run, 0 Probe, 0 Cert, 1 Region

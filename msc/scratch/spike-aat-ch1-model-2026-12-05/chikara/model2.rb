@@ -47,6 +47,8 @@ class Model2
         abort "#{c.name}: needs `holds`" if c.form != "always" && c.holds.nil?
         abort "#{c.name}: `given` belongs to always and step claims" if c.given && !%w[always step].include?(c.form)
         abort "#{c.name}: form must be always, step or holds" unless %w[always step holds example].include?(c.form)
+        @pending_given_checks ||= []
+        @pending_given_checks << c if c.form == "always" && c.given
         @claims << c
       else abort "unknown `#{n.name}` in #{path}"
       end
@@ -68,6 +70,14 @@ class Model2
       end
     end
     k
+  end
+
+  # an always-claim's `given` must not change along a run: it may not mention a stepped field
+  def check_givens
+    (@pending_given_checks || []).each do |c|
+      bad = stepped_fields.select { |f| c.given.match?(/\.#{f}\b/) }
+      abort "#{c.name}: `given` mentions the stepped field(s) #{bad.join(', ')}; use `assuming`" unless bad.empty?
+    end
   end
 
   def unfolding = @kinds.select { |k| k.fields.any?(&:stepped) }

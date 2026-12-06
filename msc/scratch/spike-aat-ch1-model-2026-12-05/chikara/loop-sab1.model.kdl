@@ -61,43 +61,43 @@ kind "Run" as="r" note="one run of the loop" {
 
 // ---- def-chronica ----
 
-claim "ChronicaExtends" form="step" scope="3 but 5 Chron" from="def-chronica: monotonically growing; events are added, never removed" {
+claim "ChronicaExtends" form="step" scope="3 but 9 Chron" from="def-chronica: monotonically growing; events are added, never removed" {
   for "r" "Run"
   holds "r.ch'.prev = r.ch and r.ch'.did = r.ac and r.ch'.saw = r.ob'"
 }
-claim "ChronicaGrows" form="holds" scope="3 but 5 Chron" from="def-chronica: monotonically growing" {
+claim "ChronicaGrows" form="holds" scope="3 but 9 Chron" from="def-chronica: monotonically growing" {
   holds "all r : Run, t : Tick, u : t.nexts | r.ch@t in r.ch@u.^prev"
 }
-claim "ChronicaAlternates" form="always" scope="3 but 5 Chron" from="def-chronica: the interleaved sequence (o1, a1, o2, ..., o_t); its last entry is the observation just made" {
+claim "ChronicaAlternates" form="always" scope="3 but 9 Chron" from="def-chronica: the interleaved sequence (o1, a1, o2, ..., o_t); its last entry is the observation just made" {
   for "r" "Run"
   keeps "r.ch.saw = r.ob and (some r.ch.prev iff some r.ch.did)"
 }
-claim "NoAnticipation" form="always" scope="3 but 5 Chron" from="def-chronica, post-causal-structure: the agent could not have used a later observation to select an earlier action" {
+claim "NoAnticipation" form="always" scope="3 but 9 Chron" from="def-chronica, post-causal-structure: the agent could not have used a later observation to select an earlier action" {
   for "r1" "r2" "Run"
   given "r1.pol = r2.pol"
   keeps "r1.ch = r2.ch implies r1.ac = r2.ac"
 }
-claim "ForkIsPermanent" form="step" scope="3 but 5 Chron" from="def-chronica: singular and non-forkable; two copies that take different events have divergent chronicae" {
+claim "ForkIsPermanent" form="step" scope="3 but 9 Chron" from="def-chronica: singular and non-forkable; two copies that take different events have divergent chronicae" {
   for "r1" "r2" "Run"
   given "r1.ch != r2.ch"
   holds "r1.ch' != r2.ch'"
 }
-claim "ForkNeverPrefix" form="holds" scope="3 but 5 Chron" from="def-chronica: after a fork neither chronica continues the other" {
+claim "ForkNeverPrefix" form="holds" scope="3 but 9 Chron" from="def-chronica: after a fork neither chronica continues the other" {
   holds "all r1, r2 : Run, t : Tick, u, v : t + t.nexts | r1.ch@t != r2.ch@t implies r1.ch@u not in r2.ch@v.*prev"
 }
-example "AForkExists" scope="3 but 5 Chron" from="def-chronica: duplicating an agent and letting both copies take events" {
+example "AForkExists" scope="3 but 9 Chron" from="def-chronica: duplicating an agent and letting both copies take events" {
   holds "some disj r1, r2 : Run, t : Tick, u : t.nexts | r1.ch@t = r2.ch@t and r1.ch@u != r2.ch@u"
 }
 
 // ---- post-causal-structure ----
 
-claim "CausalOrder" form="always" scope="3 but 5 Chron" from="post-causal-structure: A can be a cause of B only if A precedes B. Read here as: everything up to a step is settled by the law, the policy, the first state, and the chance up to that step" {
+claim "CausalOrder" form="always" scope="3 but 9 Chron" from="post-causal-structure: A can be a cause of B only if A precedes B. Read here as: everything up to a step is settled by the law, the policy, the first state, and the chance up to that step" {
   for "r1" "r2" "Run"
   given "r1.law = r2.law and r1.pol = r2.pol and r1.om1 = r2.om1"
   assuming "r1.eps = r2.eps and r1.w = r2.w"
   keeps "r1.om = r2.om and r1.ob = r2.ob and r1.ch = r2.ch and r1.ac = r2.ac"
 }
-example "LaterChanceChangesOnlyLater" scope="3 but 5 Chron" from="post-causal-structure, the other half: a difference in chance at one step can show from that step on" {
+example "LaterChanceChangesOnlyLater" scope="3 but 9 Chron" from="post-causal-structure, the other half: a difference in chance at one step can show from that step on" {
   holds "some disj r1, r2 : Run, t : Tick, u : t.next | r1.law = r2.law and r1.pol = r2.pol and r1.om1 = r2.om1 and r1.ch@t = r2.ch@t and r1.om@t = r2.om@t and r1.ob@u != r2.ob@u"
 }
 

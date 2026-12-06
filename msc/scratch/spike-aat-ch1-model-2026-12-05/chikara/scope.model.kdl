@@ -59,7 +59,8 @@ kind "Region" as="g" note="a witness that nothing new can be reached: a set of s
 define "det" of="" is="(all l : Law, x : Omega, a : Act | lone l.T[x][a] and lone l.h[x][a]) and (all l : Law, x : Omega | lone l.h1[x])" note="every kernel is a function (each already has at least one value): no chance after the first state and the law are drawn"
 define "sameHist" of="r1 : Run, r2 : Run, t : Tick" is="r1.loop = r2.loop and (all k : t.prevs + t | r1.ob@k = r2.ob@k and r1.pa@k = r2.pa@k)" note="the same chronica at t"
 define "In" of="r : Run, t : Tick" is="some p : Probe | p.origin = t and sameHist[p.along, r, t] and (some u : t.nexts | no p.trk[u])" note="pointwise, at r's chronica at t: some possible continuation rules out a pair the chronica leaves possible"
-define "matched" of="c : Cert" is="all l, m : Law, x, y : Omega | l -> x -> m -> y in c.E implies (all a : Act | (all x2 : l.T[x][a] | some y2 : m.T[y][a] | l -> x2 -> m -> y2 in c.E and l.h[x2][a] = m.h[y2][a]) and (all y2 : m.T[y][a] | some x2 : l.T[x][a] | l -> x2 -> m -> y2 in c.E and l.h[x2][a] = m.h[y2][a]))" note="related pairs stay related under every action and show the same possible observations (a bisimulation)"
+define "matchedR" of="E : Law -> Omega -> Law -> Omega" is="all l, m : Law, x, y : Omega | l -> x -> m -> y in E implies (all a : Act | (all x2 : l.T[x][a] | some y2 : m.T[y][a] | l -> x2 -> m -> y2 in E and l.h[x2][a] = m.h[y2][a]) and (all y2 : m.T[y][a] | some x2 : l.T[x][a] | l -> x2 -> m -> y2 in E and l.h[x2][a] = m.h[y2][a]))" note="related pairs stay related under every action and show the same possible observations (a bisimulation)"
+define "matched" of="c : Cert" is="matchedR[c.E]"
 define "Out" of="r : Run, t : Tick" is="some c : Cert | matched[c] and r.K@t -> r.K@t in c.E" note="every two pairs the chronica leaves possible are matched: no continuation can tell them apart. Exact when det; sufficient otherwise"
 define "reads" of="l : Law" is="all disj x, y : Omega | no l.h1[x] & l.h1[y] and (all a : Act | no l.h[x][a] & l.h[y][a])" note="the channel reads the state: no observation is possible from two states"
 define "zero" of="l : Law" is="all x : Omega, a, b : Act | l.T[x][a] = l.T[x][b] and l.h[x][a] = l.h[x][b]" note="post-causal-structure's zero coupling: neither the next state nor the observation depends on the action"
@@ -90,7 +91,7 @@ claim "ResidualIsNeeded" form="holds" scope="3 but 1 Probe, 0 Region" from="scop
   holds "all r : Run, t : Tick | In[r, t] implies not lone r.K@t"
 }
 example "ResidualIsNotEnough" scope="3 but 1 Cert, 0 Probe, 0 Region" from="scope-adaptive-system (a): ... not sufficient" {
-  holds "some r : Run, t : Tick | not lone r.K@t and Out[r, t]"
+  holds "det[] and (some r : Run, t : Tick | not lone r.K@t and Out[r, t])"
 }
 claim "ChannelMustVary" form="holds" scope="3 but 1 Probe, 0 Region" from="scope-adaptive-system, condition 2: condition 1 implies this one" {
   holds "all r : Run, t : Tick | In[r, t] implies not lone Obs"
@@ -105,12 +106,12 @@ claim "LeavingIsFinal" form="holds" scope="3 but 1 Cert, 1 Probe, 0 Region" from
   holds "det[] implies (all r : Run, t : Tick, u : t.nexts | Out[r, t] implies not In[r, u])"
 }
 example "RenewalReenters" scope="4 but 3 Tick, 1 Cert, 1 Probe, 1 Loop, 1 Law, 2 Run" from="scope-adaptive-system (g): without that condition, being out need not be final" {
-  holds "some r : Run, t : Tick, u : t.nexts | Out[r, t] and In[r, u]"
+  holds "some r : Run, t : Tick, u : t.nexts | Out[r, t] and one r.K@t and In[r, u]"
 }
 example "OutOnOneRunInOnAnother" scope="3 but 1 Cert, 1 Probe, 0 Region" from="scope-adaptive-system: a run can be pointwise-out while the loop is in" {
-  holds "some r1, r2 : Run, t : Tick | r1.loop = r2.loop and In[r1, t] and Out[r2, t]"
+  holds "det[] and (some r1, r2 : Run, t : Tick | r1.loop = r2.loop and In[r1, t] and Out[r2, t])"
 }
-example "InWhileOwnConductShowsNothing" scope="3 but 2 Probe, 0 Cert, 0 Region" from="scope-adaptive-system, Whose uncertainty: an agent whose own policy reveals nothing it does not already know, while some other policy would, is in scope" {
+example "InWhileOwnConductShowsNothing" scope="3 but 2 Probe, 0 Cert, 0 Region" from="scope-adaptive-system, Whose uncertainty: an agent whose own policy reveals nothing it does not already know, while some other policy would, is in scope. Here only: its own conduct rules out no law" {
   holds "some r : Run | (all t : Tick - last | In[r, t]) and (all t : Tick | r.K@t.Omega = r.K@first.Omega)"
 }
 
@@ -158,10 +159,10 @@ example "UnreachableUncertaintyExists" scope="3 but 0 Probe, 0 Cert, 1 Region" f
 example "ATabularLoop" scope="3 but exactly 2 Omega, exactly 1 Act, exactly 4 Law, 1 Loop, 2 Run, 0 Probe, 0 Cert, 0 Region" from="(so that the two tabular claims are not empty)" {
   holds "det[] and (some r : Run | tab[r.loop])"
 }
-claim "TabularInMeansUnvisitedReachable" form="holds" scope="3 but exactly 2 Omega, exactly 1 Act, exactly 4 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region" from="scope-adaptive-system (c), deterministic successor maps: in only while some continuation can reach a pair it has not visited" {
+claim "TabularInMeansUnvisitedReachable" form="holds" scope="3 but 4 Tick, exactly 2 Omega, exactly 1 Act, exactly 4 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region" from="scope-adaptive-system (c), deterministic successor maps: in only while some continuation can reach a pair it has not visited" {
   holds "all r : Run, t : Tick, g : Region | (det[] and tab[r.loop] and r.om@t in g.R and (all x : g.R, a : Act | visited[r, t, x, a] and r.law.T[x][a] in g.R)) implies not In[r, t]"
 }
-claim "TabularInMeansUnvisitedReachable2" form="holds" scope="3 but exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region" from="the same with two actions" {
+claim "TabularInMeansUnvisitedReachable2" form="holds" scope="3 but 4 Tick, exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region" from="the same with two actions" {
   holds "all r : Run, t : Tick, g : Region | (det[] and tab[r.loop] and r.om@t in g.R and (all x : g.R, a : Act | visited[r, t, x, a] and r.law.T[x][a] in g.R)) implies not In[r, t]"
 }
 claim "TabularUnvisitedReachableMeansIn" form="holds" expect="found" scope="3 but 2 Omega, exactly 1 Act, 4 Law, 1 Loop, 2 Run, 0 Probe, 1 Cert, 0 Region" from="scope-adaptive-system (c), the other direction as the sentence is written: in whenever some continuation can reach a pair it has not visited" {
@@ -216,8 +217,36 @@ example "OutIsNotKeptUnderChance" scope="3 but 1 Cert, 0 Probe, 0 Region" from="
   holds "some r : Run, t : Tick, u : t.next, c : Cert | matched[c] and r.K@t -> r.K@t in c.E and r.K@u -> r.K@u not in c.E"
 }
 
+example "TabularHypothesisBeforeTheEnd" scope="3 but 4 Tick, exactly 2 Omega, exactly 1 Act, exactly 4 Law, 1 Loop, 2 Run, 0 Probe, 0 Cert, 1 Region" from="(the independent reader's point: In is never true at the last step, so the hypothesis of TabularInMeansUnvisitedReachable must be met before it)" {
+  holds "some r : Run, t : Tick - last, g : Region | det[] and tab[r.loop] and r.om@t in g.R and (all x : g.R, a : Act | visited[r, t, x, a] and r.law.T[x][a] in g.R)"
+}
+example "TabularHypothesisBeforeTheEnd2" scope="3 but 4 Tick, exactly 2 Omega, exactly 2 Act, exactly 16 Law, 1 Loop, 2 Run, 0 Probe, 0 Cert, 1 Region" from="the same with two actions" {
+  holds "some r : Run, t : Tick - last, g : Region | det[] and tab[r.loop] and r.om@t in g.R and (all x : g.R, a : Act | visited[r, t, x, a] and r.law.T[x][a] in g.R)"
+}
+
+// ---- the membership items with the reason written out (the independent reader's route; de-novo-feedback-1.md section 6) ----
+// Each says: under the item's hypothesis, THIS relation is matched. No run, no step, nothing to be found.
+// With "Out implies never In" (argued in notes/45, from KSound and KIsOfTheChronica) each gives its item at every number of steps.
+
+claim "ReasonWhenOnePairIsLeft" form="holds" scope="4 but 1 Tick, 0 Loop, 0 Run, 0 Probe, 0 Cert, 0 Region" from="item (a): the relation of each pair to itself is matched, so a single pair left is Out" {
+  holds "matchedR[{ l : Law, x : Omega, m : Law, y : Omega | l = m and x = y }]"
+}
+claim "ReasonWhenOneObservation" form="holds" scope="4 but 1 Tick, 0 Loop, 0 Run, 0 Probe, 0 Cert, 0 Region" from="condition 2: with one observation every pair is matched to every pair" {
+  holds "lone Obs implies matchedR[Law -> Omega -> Law -> Omega]"
+}
+claim "ReasonWhenChannelCarriesNothing" form="holds" scope="4 but 1 Tick, 1 Loop, 0 Run, 0 Probe, 0 Cert, 0 Region" from="item (e)" {
+  holds "all L : Loop | let laws = L.poss.Omega | (all l, m : laws, x, y : Omega, a : Act | l.h[x][a] = m.h[y][a]) implies matchedR[laws -> Omega -> laws -> Omega]"
+}
+claim "ReasonWhenUnreachable" form="holds" scope="4 but 1 Tick, 0 Loop, 0 Run, 0 Probe, 0 Cert, 1 Region" from="item (f)" {
+  holds "det[] implies (all ls : set Law, m0 : ls, g : Region | (all l : ls, x : g.R, a : Act | l.T[x][a] = m0.T[x][a] and l.T[x][a] in g.R and l.h[x][a] = m0.h[x][a]) implies matchedR[{ l : ls, x : g.R, m : ls, y : g.R | x = y }])"
+}
+claim "ReasonWhenUnreachableWithoutClosure" form="holds" expect="found" scope="4 but 1 Tick, 0 Loop, 0 Run, 0 Probe, 0 Cert, 1 Region" from="(control: item (f) with the region's closure dropped)" {
+  holds "det[] implies (all ls : set Law, m0 : ls, g : Region | (all l : ls, x : g.R, a : Act | l.T[x][a] = m0.T[x][a] and l.h[x][a] = m0.h[x][a]) implies matchedR[{ l : ls, x : g.R, m : ls, y : g.R | x = y }])"
+}
+
 gap "probabilities: a law here says what is possible, not how likely. Learning that only reweights (Dirichlet rows, a Kalman filter) is in the segment's scope and is invisible here"
 gap "the adaptive scope is defined averaged over histories and for a loop with a given agent; this model has the pointwise predicate at one run's chronica, and leaves the agent's own conduct before t free"
 gap "P(o | do(a)): scope-agency states the contrast on distributions; here it is a contrast on what happens in one world from one state, which under det is the same thing and otherwise is not"
 gap "the first observation has no prior action (see the loop model)"
+gap "what a Law atom is: one kernel, of which the model records only the support. Two kernels with one support are two atoms the model cannot tell apart, so with chance Out can hold of a loop the segment calls in (the independent reader ran such an instance)"
 gap "Out is exact only when every kernel is a function; with chance, a matched relation is sufficient for 'nothing can be ruled out' and not necessary"

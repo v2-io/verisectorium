@@ -1,0 +1,2 @@
+rerun exit=0 41s UNSAT
+scope1 exit=0 7s UNSAT

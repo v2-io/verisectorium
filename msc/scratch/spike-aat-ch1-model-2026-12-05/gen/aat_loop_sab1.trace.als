@@ -103,52 +103,52 @@ assert ChronicaExtends {
   all r : Run, t : Tick, tn : t.next |
     (r.ch[tn].prev = r.ch[t] and r.ch[tn].did = r.ac[t] and r.ch[tn].saw = r.ob[tn])
 }
-ChronicaExtends_whole : check ChronicaExtends for 3 but 5 Chron
+ChronicaExtends_whole : check ChronicaExtends for 3 but 9 Chron
 
 assert ChronicaGrows {
   (all r : Run, t : Tick, u : t.nexts | r.ch[t] in r.ch[u].^prev)
 }
-ChronicaGrows_whole : check ChronicaGrows for 3 but 5 Chron
+ChronicaGrows_whole : check ChronicaGrows for 3 but 9 Chron
 
 assert ChronicaAlternates {
   all r : Run, t : Tick |
     ((r.ch[t].saw = r.ob[t] and (some r.ch[t].prev iff some r.ch[t].did)))
 }
-ChronicaAlternates_whole : check ChronicaAlternates for 3 but 5 Chron
+ChronicaAlternates_whole : check ChronicaAlternates for 3 but 9 Chron
 
 assert NoAnticipation {
   all r1, r2 : Run, t : Tick |
     ((r1.pol = r2.pol)) implies
     ((r1.ch[t] = r2.ch[t] implies r1.ac[t] = r2.ac[t]))
 }
-NoAnticipation_whole : check NoAnticipation for 3 but 5 Chron
+NoAnticipation_whole : check NoAnticipation for 3 but 9 Chron
 
 assert ForkIsPermanent {
   all r1, r2 : Run, t : Tick, tn : t.next |
     (r1.ch[t] != r2.ch[t]) implies
     (r1.ch[tn] != r2.ch[tn])
 }
-ForkIsPermanent_whole : check ForkIsPermanent for 3 but 5 Chron
+ForkIsPermanent_whole : check ForkIsPermanent for 3 but 9 Chron
 
 assert ForkNeverPrefix {
   (all r1, r2 : Run, t : Tick, u, v : t + t.nexts | r1.ch[t] != r2.ch[t] implies r1.ch[u] not in r2.ch[v].*prev)
 }
-ForkNeverPrefix_whole : check ForkNeverPrefix for 3 but 5 Chron
+ForkNeverPrefix_whole : check ForkNeverPrefix for 3 but 9 Chron
 
 AForkExists : run {
   (some disj r1, r2 : Run, t : Tick, u : t.nexts | r1.ch[t] = r2.ch[t] and r1.ch[u] != r2.ch[u])
-} for 3 but 5 Chron
+} for 3 but 9 Chron
 
 assert CausalOrder {
   all r1, r2 : Run, t : Tick |
     ((r1.law = r2.law and r1.pol = r2.pol and r1.om1 = r2.om1) and (all k : t.prevs + t | r1.eps[k] = r2.eps[k] and r1.w[k] = r2.w[k])) implies
     ((r1.om[t] = r2.om[t] and r1.ob[t] = r2.ob[t] and r1.ch[t] = r2.ch[t] and r1.ac[t] = r2.ac[t]))
 }
-CausalOrder_whole : check CausalOrder for 3 but 5 Chron
+CausalOrder_whole : check CausalOrder for 3 but 9 Chron
 
 LaterChanceChangesOnlyLater : run {
   (some disj r1, r2 : Run, t : Tick, u : t.next | r1.law = r2.law and r1.pol = r2.pol and r1.om1 = r2.om1 and r1.ch[t] = r2.ch[t] and r1.om[t] = r2.om[t] and r1.ob[u] != r2.ob[u])
-} for 3 but 5 Chron
+} for 3 but 9 Chron
 
 -- GAP: the first observation has no prior action: def-observation-function writes o_t = h(state_t, a_{t-1}, noise_t) and def-chronica starts at o_1, so a_0 does not exist. Modeled as a separate first-observation map h1
 

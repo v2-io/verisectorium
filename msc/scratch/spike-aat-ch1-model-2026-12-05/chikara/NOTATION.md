@@ -37,7 +37,7 @@ So this is not yet a language with its own formulas. What a real one would have 
 
 ## The three forms of claim, and what each is lowered to
 
-**`always`**: for some things that unfold (`for "r1" "r2" "Run"`), given a condition that does not change along a run (`given`), and assuming something at every step so far (`assuming`), a condition holds at every step (`keeps`). It is lowered twice:
+**`always`**: for some things that unfold (`for "r1" "r2" "Run"`), given a condition that does not change along a run (`given`; the reader refuses one that names a stepped field), and assuming something at every step so far (`assuming`), a condition holds at every step (`keeps`). It is lowered twice:
 
 - into the whole-run module, as one check over runs of as many steps as the scope allows;
 - into the step module, as two checks: `N_start_c` (it holds at a first step) and `N_step_c` (if it holds at a step, it holds at the next), plus `N_step_live`, an instance search showing the step check's hypotheses can be met at all.
@@ -50,11 +50,11 @@ So this is not yet a language with its own formulas. What a real one would have 
 
 `<model>.trace.als` has an ordered step type and every count as declared.
 
-`<model>.step.als` has no step type. A thing that unfolds becomes a chain of its *moments* joined by `nxt`, and every count is weakened to one that only forbids (`{1,1}` to at most one, `{1,N}` to any number). A claim's step checks then assume `whole[x]` (every exactly-one field has its value) of the moments the claim names and of nothing else. Fewer rules means more instances, so no counterexample there means none in the whole-run module, at any number of steps: the induction over steps is the one thing done on paper. Where the rules of the model only forbid, the first spike's argument applies and the step check is exact at the number of atoms its failure names; the lowering prints which rules do not only forbid (by a crude test on their words: `some`, `one`, `iff`, `#`, a set built with `{ … }`).
+`<model>.step.als` has no step type. A thing that unfolds becomes a chain of its *moments* joined by `nxt`, and every count is weakened to one that only forbids (`{1,1}` to at most one, `{1,N}` to any number). A claim's step checks then assume `whole[x]` (every exactly-one field has its value) of the moments the claim names and of nothing else. Fewer rules means more instances, so no counterexample there means none in the whole-run module, at any number of steps: the induction over steps is the one thing done on paper. Where the rules of the model only forbid, the first spike's argument applies and the step check is exact at the number of atoms its failure names. The lowering does not know that number. It prints a size counted from the declarations (the named moments' field values, plus one of each kind), which is enough only if the claim's own words reach no further; a false claim that reaches further passes (`loop-adv.model.kdl`). The lowering prints which rules do not only forbid, and which claims may reach further, each by a crude test on words (`some`, `one`, `iff`, `#`, a set built with `{ … }`; for claims, `^`, `*`, two fields followed past a stepped one, a quantifier, a definition). It reports; it does not decide.
 
 ## Things the lowering had to work around in Alloy 6.2.0
 
-- A field declared with three or more arrows and a count on the last (`T : A -> B -> C -> lone D`) does not come back, at scope 2, with either solver tried (sat4j, glucose; stopped at 30 seconds, and at five minutes before I knew the cause). Two arrows are fine. The lowering declares every keyed field with plain arrows and states its count as a rule.
+- A field declared with three or more arrows and a count on the last (`T : A -> B -> C -> lone D`) is very slow: about 40 seconds for a trivial check at scope 2 where two arrows take under one (the independent reader's measurement; I had stopped it at 30 seconds and called it a hang). The lowering declares every keyed field with plain arrows and states its count as a rule.
 - A primed name (`t'`) is the next-state operator in Alloy 6, not a name.
-- `run`, `since`, `at`-less: field names that are Alloy keywords (`run`, `since`) fail with a message that does not say so. The first notation had a list of two reserved names; this one has none and I renamed by hand.
+- Field names that are Alloy keywords (`run`, `since`) fail with a message that does not say so. The first notation had a list of two reserved names; this one has none and I renamed by hand.
 - A bound variable with the name of a field (`o`, `h`) shadows the field.

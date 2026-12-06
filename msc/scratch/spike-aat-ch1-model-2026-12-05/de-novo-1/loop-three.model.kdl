@@ -1,0 +1,111 @@
+// The coupled loop of AAT chapter 1, with chance written out as explicit noise.
+// Sources, each read whole on 2026-12-05 in ~/src/arch/asf/01-aat-core/src/:
+//   def-agent-environment, def-action-transition, def-observation-function,
+//   def-chronica, post-causal-structure.
+// The second throwaway notation; ../chikara/NOTATION.md says what each word means.
+
+model "aat_loop_three"
+
+type "Omega" note="a state of the environment (def-agent-environment)"
+type "Obs"   note="an observation: a member of the observation space (def-observation-function)"
+type "Act"   note="an action: a member of the action space (def-action-transition)"
+type "Noise" note="one draw of chance; fresh at every step by being a separate input at every step"
+steps "Tick" note="event ticks; the chronica is ordinal, not metric (def-chronica)"
+
+kind "Law" note="the environment's law: a transition part and an observation part, as functions of chance" {
+  map "T"  from="Omega Act Noise" to="Omega" count="{1,1}" note="the next state, from the state, the action, and chance"
+  map "h"  from="Omega Act Noise" to="Obs"   count="{1,1}" note="an observation, from the state it observes, the prior action, and chance"
+  map "h1" from="Omega Noise"     to="Obs"   count="{1,1}" note="the first observation, which has no prior action"
+}
+
+kind "Chron" note="a chronica: (o1) or an earlier chronica extended by one action and the observation after it" {
+  has "prev" "Chron" count="{0,1}"
+  has "did" "Act" count="{0,1}" note="the action that extended it"
+  has "saw" "Obs" count="{0,1}" note="its latest observation"
+  rule "c not in c.^prev" forbids=#true
+}
+
+kind "Hist" sole=#true as="H" note="how chronicae are built: a chronica is a value, the same whenever its content is the same" {
+  map "root" from="Obs" to="Chron" count="{0,1}"
+  map "ext"  from="Chron Act Obs" to="Chron" count="{0,1}"
+  rule "all o : Obs, c : Chron | H.root[o] = c implies (no c.prev and no c.did and c.saw = o)" forbids=#true
+  rule "all p, c : Chron, x : Act, o : Obs | H.ext[p][x][o] = c implies (c.prev = p and c.did = x and c.saw = o)" forbids=#true
+}
+
+kind "Policy" note="how the agent chooses: a function of the chronica so far and of nothing else" {
+  map "act" from="Chron" to="Act" count="{0,1}"
+}
+
+kind "Run" as="r" note="one run of the loop" {
+  has "law" "Law" count="{1,1}"
+  has "pol" "Policy" count="{1,1}"
+  has "om1" "Omega" count="{1,1}" note="the state the run begins in"
+  at-each-step "om"  "Omega" count="{1,1}"
+  at-each-step "ob"  "Obs"   count="{1,1}"
+  at-each-step "ac"  "Act"   count="{1,1}"
+  at-each-step "ch"  "Chron" count="{1,1}"
+  at-each-step "eps" "Noise" count="{1,1}" note="chance in the observation made at this step"
+  at-each-step "w"   "Noise" count="{1,1}" note="chance in the transition into this step (unused at the first)"
+  starts "r.om = r.om1"
+  starts "r.ob = r.law.h1[r.om][r.eps]"
+  starts "r.ch = Hist.root[r.ob]"
+  starts "r.ac = r.pol.act[r.ch]"
+  next "r.om' = r.law.T[r.om][r.ac][r.w']"
+  next "r.ob' = r.law.h[r.om'][r.ac][r.eps']"
+  next "r.ch' = Hist.ext[r.ch][r.ac][r.ob']"
+  next "r.ac' = r.pol.act[r.ch']"
+}
+
+// ---- def-chronica ----
+
+claim "ChronicaExtends" form="step" scope="3 but 5 Chron" from="def-chronica: monotonically growing; events are added, never removed" {
+  for "r" "Run"
+  holds "r.ch'.prev = r.ch and r.ch'.did = r.ac and r.ch'.saw = r.ob'"
+}
+claim "ChronicaGrows" form="holds" scope="3 but 5 Chron" from="def-chronica: monotonically growing" {
+  holds "all r : Run, t : Tick, u : t.nexts | r.ch@t in r.ch@u.^prev"
+}
+claim "ChronicaAlternates" form="always" scope="3 but 5 Chron" from="def-chronica: the interleaved sequence (o1, a1, o2, ..., o_t); its last entry is the observation just made" {
+  for "r" "Run"
+  keeps "r.ch.saw = r.ob and (some r.ch.prev iff some r.ch.did)"
+}
+claim "NoAnticipation" form="always" scope="3 but 5 Chron" from="def-chronica, post-causal-structure: the agent could not have used a later observation to select an earlier action" {
+  for "r1" "r2" "Run"
+  given "r1.pol = r2.pol"
+  keeps "r1.ch = r2.ch implies r1.ac = r2.ac"
+}
+claim "ForkIsPermanent" form="step" scope="3 but 5 Chron" from="def-chronica: singular and non-forkable; two copies that take different events have divergent chronicae" {
+  for "r1" "r2" "Run"
+  given "r1.ch != r2.ch"
+  holds "r1.ch' != r2.ch'"
+}
+claim "ForkNeverPrefix" form="holds" scope="3 but 5 Chron" from="def-chronica: after a fork neither chronica continues the other" {
+  holds "all r1, r2 : Run, t : Tick, u, v : t + t.nexts | r1.ch@t != r2.ch@t implies r1.ch@u not in r2.ch@v.*prev"
+}
+example "AForkExists" scope="3 but 5 Chron" from="def-chronica: duplicating an agent and letting both copies take events" {
+  holds "some disj r1, r2 : Run, t : Tick, u : t.nexts | r1.ch@t = r2.ch@t and r1.ch@u != r2.ch@u"
+}
+
+// ---- post-causal-structure ----
+
+claim "CausalOrder" form="always" scope="3 but 5 Chron" from="post-causal-structure: A can be a cause of B only if A precedes B. Read here as: everything up to a step is settled by the law, the policy, the first state, and the chance up to that step" {
+  for "r1" "r2" "Run"
+  given "r1.law = r2.law and r1.pol = r2.pol and r1.om1 = r2.om1"
+  assuming "r1.eps = r2.eps and r1.w = r2.w"
+  keeps "r1.om = r2.om and r1.ob = r2.ob and r1.ch = r2.ch and r1.ac = r2.ac"
+}
+example "LaterChanceChangesOnlyLater" scope="3 but 5 Chron" from="post-causal-structure, the other half: a difference in chance at one step can show from that step on" {
+  holds "some disj r1, r2 : Run, t : Tick, u : t.next | r1.law = r2.law and r1.pol = r2.pol and r1.om1 = r2.om1 and r1.ch@t = r2.ch@t and r1.om@t = r2.om@t and r1.ob@u != r2.ob@u"
+}
+
+gap "the first observation has no prior action: def-observation-function writes o_t = h(state_t, a_{t-1}, noise_t) and def-chronica starts at o_1, so a_0 does not exist. Modeled as a separate first-observation map h1"
+gap "independent randomness in the policy (scope-adaptive-system allows it) is left out: a policy here is a function of the chronica alone"
+gap "the agent's internal state (the second of the three channels) is not modeled; chapter 2 gives it as a compression of the chronica"
+gap "boundary integrity (the environment cannot write the agent's state): def-agent-environment's Working Notes carry it as a candidate second commitment; here it holds silently, because nothing but the policy and the chronica feeds an action"
+
+// de-novo-1: an always-claim about three runs, to see the size the lowering computes for it.
+claim "ThreeRunsAgree" form="always" scope="3 but 5 Chron" from="(not from the text)" {
+  for "r1" "r2" "r3" "Run"
+  given "r1.pol = r2.pol and r2.pol = r3.pol"
+  keeps "(r1.ch = r2.ch and r2.ch = r3.ch) implies (r1.ac = r3.ac)"
+}

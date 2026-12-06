@@ -71,12 +71,16 @@ fact Start_Run_rules {
   }
 }
 
-pred det[] {   -- every kernel is a function: no chance after the first state and the law are drawn
-  (all l : Law, x : Omega, a : Act | one l.T[x][a] and one l.h[x][a]) and (all l : Law, x : Omega | one l.h1[x])
+pred det[] {   -- every kernel is a function (each already has at least one value): no chance after the first state and the law are drawn
+  (all l : Law, x : Omega, a : Act | lone l.T[x][a] and lone l.h[x][a]) and (all l : Law, x : Omega | lone l.h1[x])
 }
 
-pred matched[c : Cert] {   -- related pairs stay related under every action and show the same possible observations (a bisimulation)
-  all l, m : Law, x, y : Omega | l -> x -> m -> y in c.E implies (all a : Act | (all x2 : l.T[x][a] | some y2 : m.T[y][a] | l -> x2 -> m -> y2 in c.E and l.h[x2][a] = m.h[y2][a]) and (all y2 : m.T[y][a] | some x2 : l.T[x][a] | l -> x2 -> m -> y2 in c.E and l.h[x2][a] = m.h[y2][a]))
+pred matchedR[E : Law -> Omega -> Law -> Omega] {   -- related pairs stay related under every action and show the same possible observations (a bisimulation)
+  all l, m : Law, x, y : Omega | l -> x -> m -> y in E implies (all a : Act | (all x2 : l.T[x][a] | some y2 : m.T[y][a] | l -> x2 -> m -> y2 in E and l.h[x2][a] = m.h[y2][a]) and (all y2 : m.T[y][a] | some x2 : l.T[x][a] | l -> x2 -> m -> y2 in E and l.h[x2][a] = m.h[y2][a]))
+}
+
+pred matched[c : Cert] {
+  matchedR[c.E]
 }
 
 pred reads[l : Law] {   -- the channel reads the state: no observation is possible from two states
@@ -130,3 +134,72 @@ KIsOfTheChronica_step_c : check KIsOfTheChronica_step for 2 but 4 Run, 6 Omega, 
 KIsOfTheChronica_step_live : run {
   some disj r1, r2 : Run | (r1 = r2 or (r1 not in r2.*nxt and r2 not in r1.*nxt)) and some r1.nxt and whole[r1] and whole[r1.nxt] and some r2.nxt and whole[r2] and whole[r2.nxt] and (r1.loop = r2.loop) and (r1.ob = r2.ob and r1.pa = r2.pa) and (r1.nxt.ob = r2.nxt.ob and r1.nxt.pa = r2.nxt.pa) and ((r1.K = r2.K))
 } for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+
+assert ReadStateFollowsTheChronica_start {
+  all r1, r2 : Start_Run |
+    ((r1 = r2 or (r1 not in r2.*nxt and r2 not in r1.*nxt)) and whole[r1] and whole[r2] and (r1.law = r2.law and reads[r1.law]) and (r1.ob = r2.ob and r1.pa = r2.pa)) implies
+    ((r1.om = r2.om))
+}
+ReadStateFollowsTheChronica_start_c : check ReadStateFollowsTheChronica_start for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+
+assert ReadStateFollowsTheChronica_step {
+  all r1, r2 : Run |
+    ((r1 = r2 or (r1 not in r2.*nxt and r2 not in r1.*nxt)) and some r1.nxt and whole[r1] and whole[r1.nxt] and some r2.nxt and whole[r2] and whole[r2.nxt] and (r1.law = r2.law and reads[r1.law]) and (r1.ob = r2.ob and r1.pa = r2.pa) and (r1.nxt.ob = r2.nxt.ob and r1.nxt.pa = r2.nxt.pa) and ((r1.om = r2.om))) implies
+    ((r1.nxt.om = r2.nxt.om))
+}
+ReadStateFollowsTheChronica_step_c : check ReadStateFollowsTheChronica_step for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+
+ReadStateFollowsTheChronica_step_live : run {
+  some disj r1, r2 : Run | (r1 = r2 or (r1 not in r2.*nxt and r2 not in r1.*nxt)) and some r1.nxt and whole[r1] and whole[r1.nxt] and some r2.nxt and whole[r2] and whole[r2.nxt] and (r1.law = r2.law and reads[r1.law]) and (r1.ob = r2.ob and r1.pa = r2.pa) and (r1.nxt.ob = r2.nxt.ob and r1.nxt.pa = r2.nxt.pa) and ((r1.om = r2.om))
+} for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+
+assert KnownAndReadLeavesOnePair_start {
+  all r : Start_Run |
+    (whole[r] and (r.loop.poss.Omega in r.law and reads[r.law])) implies
+    ((r.K = r.law -> r.om))
+}
+KnownAndReadLeavesOnePair_start_c : check KnownAndReadLeavesOnePair_start for 2 but 1 Run, 3 Omega, 3 Obs, 4 Act, 3 Law, 3 Loop, 2 Cert, 2 Region
+
+assert KnownAndReadLeavesOnePair_step {
+  all r : Run |
+    (some r.nxt and whole[r] and whole[r.nxt] and (r.loop.poss.Omega in r.law and reads[r.law]) and ((r.K = r.law -> r.om))) implies
+    ((r.nxt.K = r.law -> r.nxt.om))
+}
+KnownAndReadLeavesOnePair_step_c : check KnownAndReadLeavesOnePair_step for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 3 Law, 3 Loop, 2 Cert, 2 Region
+
+KnownAndReadLeavesOnePair_step_live : run {
+  some r : Run | some r.nxt and whole[r] and whole[r.nxt] and (r.loop.poss.Omega in r.law and reads[r.law]) and ((r.K = r.law -> r.om))
+} for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 3 Law, 3 Loop, 2 Cert, 2 Region
+
+assert SameStateSameFuture_step {
+  all r1, r2 : Run |
+    ((r1 = r2 or (r1 not in r2.*nxt and r2 not in r1.*nxt)) and some r1.nxt and whole[r1] and whole[r1.nxt] and some r2.nxt and whole[r2] and whole[r2.nxt] and (det[] and r1.law = r2.law and r1.om = r2.om and r1.ac = r2.ac)) implies
+    ((r1.nxt.om = r2.nxt.om and r1.nxt.ob = r2.nxt.ob))
+}
+SameStateSameFuture_step_c : check SameStateSameFuture_step for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+
+SameStateSameFuture_step_live : run {
+  some disj r1, r2 : Run | (r1 = r2 or (r1 not in r2.*nxt and r2 not in r1.*nxt)) and some r1.nxt and whole[r1] and whole[r1.nxt] and some r2.nxt and whole[r2] and whole[r2.nxt] and (det[] and r1.law = r2.law and r1.om = r2.om and r1.ac = r2.ac)
+} for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+
+assert ZeroCouplingIgnoresTheAction_step {
+  all r1, r2 : Run |
+    ((r1 = r2 or (r1 not in r2.*nxt and r2 not in r1.*nxt)) and some r1.nxt and whole[r1] and whole[r1.nxt] and some r2.nxt and whole[r2] and whole[r2.nxt] and (det[] and r1.law = r2.law and zero[r1.law] and r1.om = r2.om)) implies
+    ((r1.nxt.om = r2.nxt.om and r1.nxt.ob = r2.nxt.ob))
+}
+ZeroCouplingIgnoresTheAction_step_c : check ZeroCouplingIgnoresTheAction_step for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+
+ZeroCouplingIgnoresTheAction_step_live : run {
+  some disj r1, r2 : Run | (r1 = r2 or (r1 not in r2.*nxt and r2 not in r1.*nxt)) and some r1.nxt and whole[r1] and whole[r1.nxt] and some r2.nxt and whole[r2] and whole[r2.nxt] and (det[] and r1.law = r2.law and zero[r1.law] and r1.om = r2.om)
+} for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+
+assert OutIsKept_step {
+  all r : Run |
+    (some r.nxt and whole[r] and whole[r.nxt] and (det[] and (some c : Cert | matched[c] and r.K -> r.K in c.E))) implies
+    ((all c : Cert | (matched[c] and r.K -> r.K in c.E) implies r.nxt.K -> r.nxt.K in c.E))
+}
+OutIsKept_step_c : check OutIsKept_step for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 3 Law, 3 Loop, 2 Cert, 2 Region
+
+OutIsKept_step_live : run {
+  some r : Run | some r.nxt and whole[r] and whole[r.nxt] and (det[] and (some c : Cert | matched[c] and r.K -> r.K in c.E))
+} for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 3 Law, 3 Loop, 2 Cert, 2 Region

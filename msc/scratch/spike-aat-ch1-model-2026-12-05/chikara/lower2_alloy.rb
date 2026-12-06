@@ -153,6 +153,21 @@ class Lower2
     "2 but #{chains * per} #{kind_name}, " + others.map { |t| "#{need[t] + slack} #{t}" }.join(", ")
   end
 
+  # What the count above does NOT cover. It allows one atom per kind beyond the named moments'
+  # field values. A claim's own words can reach further (the independent reader's specimen:
+  # `no r.ch'.prev.prev.prev` passes at the computed size and is false). This is a crude test of
+  # the claim's text for the ways that can happen; it returns the reasons, or none.
+  def reaches_past(cl)
+    text = [cl.given, cl.assuming, cl.keeps, cl.holds].compact.join(" ; ")
+    why = []
+    why << "follows a field any number of times (^ or *)" if text.match?(/[\^*]/)
+    why << "follows two or more fields beyond a stepped field" if !sf.empty? && text.match?(/\.(#{sf.join('|')})'?(\.\w+){2,}/)
+    why << "has its own quantifier" if text.match?(/\b(all|some|no|one|lone)\s+(disj\s+)?\w+(\s*,\s*\w+)*\s*:/)
+    used = @m.defines.map(&:name).select { |d| text.match?(/\b#{d}\[/) }
+    why << "uses the definition#{used.size > 1 ? 's' : ''} #{used.join(', ')}, whose words are not counted" unless used.empty?
+    why
+  end
+
   def step_claims
     @m.claims.select { |cl| %w[always step].include?(cl.form) }.map do |cl|
       kinds = cl.vars.map(&:last).uniq
@@ -209,6 +224,18 @@ class Lower2
     parts.join("\n\n") + "\n"
   end
 
+  # What the lowering can honestly say about a step check's size. It never says "proof".
+  def verdict(cl, exist)
+    past = reaches_past(cl)
+    if !exist.empty?
+      "SIZE BY HAND: a rule of the model can make things exist#{past.empty? ? '' : "; and the claim #{past.join('; ')}"}"
+    elsif !past.empty?
+      "SIZE NOT ESTABLISHED: the claim #{past.join('; ')}"
+    else
+      "the rules only forbid and the claim's words follow at most one field past a stepped field, so the computed size is enough if the argument in notes/30 is right"
+    end
+  end
+
   def report
     lines = []
     exist = @m.kinds.flat_map { |k| (k.starts + k.nexts).select { |r| makes_exist?(r) }.map { |r| "#{k.name}: #{r.text}" } }
@@ -220,11 +247,9 @@ class Lower2
       when "always"
         n = cl.vars.flat_map(&:first).size
         lines << "claim #{cl.name} (always): whole-run check #{cl.name}_whole (bounded by the number of steps);"
-        lines << "    step checks #{cl.name}_start_c at #{n} moment(s), #{cl.name}_step_c at #{2 * n} moments" \
-                 "#{exist.empty? ? '; the rules only forbid, so the step checks are exact once every other kind has as many atoms as the failure names' : '; some rule can make things exist, so the size argument has to be made by hand'}"
+        lines << "    step checks #{cl.name}_start_c at #{n} moment(s), #{cl.name}_step_c at #{2 * n} moments; #{verdict(cl, exist)}"
       when "step"
-        lines << "claim #{cl.name} (each step): whole-run check #{cl.name}_whole; step check #{cl.name}_step_c at #{2 * cl.vars.flat_map(&:first).size} moments" \
-                 "#{exist.empty? ? '; the rules only forbid, so it is exact once every other kind has as many atoms as the failure names' : '; some rule can make things exist, so the size argument has to be made by hand'}"
+        lines << "claim #{cl.name} (each step): whole-run check #{cl.name}_whole; step check #{cl.name}_step_c at #{2 * cl.vars.flat_map(&:first).size} moments; #{verdict(cl, exist)}"
       when "holds"   then lines << "claim #{cl.name} (holds): whole-run check only; any path it speaks of is as long as the steps allow"
       when "example" then lines << "example #{cl.name}: an instance, if found, is an instance at every larger size"
       end
@@ -235,7 +260,7 @@ end
 
 if $PROGRAM_NAME == __FILE__
   path, outdir = ARGV
-  m = Model2.new(path); l = Lower2.new(m)
+  m = Model2.new(path); m.check_givens; l = Lower2.new(m)
   File.write(File.join(outdir, "#{m.name}.trace.als"), l.trace_text)
   File.write(File.join(outdir, "#{m.name}.step.als"), l.step_text)
   File.write(File.join(outdir, "#{m.name}.report.txt"), l.report + "\n")

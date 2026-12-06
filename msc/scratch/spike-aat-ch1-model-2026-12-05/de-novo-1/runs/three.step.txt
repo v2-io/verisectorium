@@ -1,0 +1,2 @@
+# three.step, 2026-12-05 19:13, glucose, limit 60s
+ERROR(exit 1)    0s  Check ThreeRunsAgree_step_c for 2 but 6 Run, 10 Omega, 7 Obs, 7 Act, 13 Noise, 4 Law, 7 Chron, 4 Policy

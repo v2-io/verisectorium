@@ -1,0 +1,4 @@
+# adv.step, 2026-12-05 19:08, glucose, limit 200s
+UNSAT       1s  Check NoDeepPast_step_c for 2 but 2 Run, 4 Omega, 3 Obs, 3 Act, 5 Noise, 2 Law, 3 Chron, 2 Policy
+SAT         2s  Check NoDeepPast_step_c_plus1Chron for 2 but 2 Run, 4 Omega, 3 Obs, 3 Act, 5 Noise, 2 Law, 4 Chron, 2 Policy
+SAT         1s  Run NoDeepPast_step_live for 2 but 2 Run, 4 Omega, 3 Obs, 3 Act, 5 Noise, 2 Law, 3 Chron, 2 Policy
