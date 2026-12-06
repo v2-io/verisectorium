@@ -33,6 +33,10 @@ for l in open(f'{BASE}/data/a4f-index/{stem}.jsonl'):
         skipped['not a root check'] += 1; continue
     if r['cmd_n'] != k[0]:
         skipped['label mismatch'] += 1; continue
+    if not r.get('cmd_c'):
+        # a student's own `run` command that happens to carry a hidden check's name (found by the cross-model
+        # audit of 2026-12-06; 22 such rows were in the first tables and are dropped by a4f_collect.py)
+        skipped['a run command named like a hidden check'] += 1; continue
     g = groups.setdefault(k[0] + '|' + k[1], {'label': k[0], 'key': k[1], 'file': r['file'], 'i': r['cmd_i'],
                                              'n': 0, 'rec_sat': [0, 0], 'meta': meta[k]})
     g['n'] += 1

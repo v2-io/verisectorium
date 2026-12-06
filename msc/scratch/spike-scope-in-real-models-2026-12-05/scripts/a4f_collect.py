@@ -35,6 +35,13 @@ def first_sat(d):
 
 for stem in sys.argv[1:]:
     groups = json.load(open(f'{BASE}/runs/raw/a4f-groups-{stem}.json'))
+    # Rows whose executions are a student's own `run` command carrying a hidden check's name are not answers to the
+    # exercise. The grouping step did not test for that (cross-model audit, 2026-12-06); they are dropped here.
+    is_run = set()
+    for l in open(f'{BASE}/data/a4f-index/{stem}.jsonl'):
+        e = json.loads(l)
+        if e['sat'] in (0, 1) and not e.get('cmd_c'): is_run.add((e['file'], e['cmd_i']))
+    groups = {k: g for k, g in groups.items() if (g['file'], g['i']) not in is_run}
     res = collections.defaultdict(lambda: {'u': {}, 'w': {}, 'f': {}, 'orig': None, 'vec': None, 'vec2': None, 'incomplete': False,
                                            'errs': [], 'usesInt': None, 'sz': {}})
     paths = sorted(glob.glob(f'{BASE}/runs/raw/a4f-sweep*-{stem}.jsonl'))

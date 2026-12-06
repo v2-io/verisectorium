@@ -61,3 +61,7 @@ Prediction H1, to be scored: at least 80% of distinct wrong predicates have minN
 - 19:37 to 19:48: ran the 3,309 mutant requests the sample had not reached and the 316 unmutated checks at lowered scopes, and rewrote the scoring per shift.
 - 19:38: the strengthening attempt on the floor claim: 1,156 reference-mutant sweeps in 98 seconds. It failed (README finding 3; `notes/05`).
 - Rewrote README and DEBRIEF, revised `notes/03` and `notes/04`, wrote `notes/05`.
+
+## 2026-12-06
+
+**The cross-model audit.** The coordinator passed on a second audit (`msc/notes/33-2026-12-06-small-scope-four-spikes.feedback-1.md`). Two things in it about this spike, both checked and both right: 22 rows of the table were student `run` commands and not answers; and my statement that under forbid-overflow "a check and the run of its own negation disagree" was wrong (they agree; two spellings of one condition differ). Fixed the grouping script, dropped the rows, regenerated the reports, corrected the documents and the specimen. `notes/06-corrections-after-the-cross-model-audit.md` has the detail.

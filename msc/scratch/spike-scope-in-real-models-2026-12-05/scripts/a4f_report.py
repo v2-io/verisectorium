@@ -3,9 +3,10 @@
 
 A row is one distinct (hidden check, text of the predicates it reaches) in one challenge.
 rec = what the platform recorded (1 = counterexample found = wrong, 0 = no counterexample = accepted).
-minN = smallest uniform `for N` (0..max swept) at which the hidden check has a counterexample,
-       with overflow forbidden and bitwidth scaled. None = none found up to the largest N that finished.
-minW = the same with default bitwidth and overflow allowed.
+minN = smallest uniform `for N` (0..max swept) at which the hidden check has a counterexample, with wrap-around
+       allowed and a bitwidth wide enough to count n^3 tuples (regime u). None = none found up to the largest N
+       that finished.
+minW = the same with the command's own bitwidth (default 4) and wrap-around allowed.
 """
 import json, sys, os, glob, collections, re
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

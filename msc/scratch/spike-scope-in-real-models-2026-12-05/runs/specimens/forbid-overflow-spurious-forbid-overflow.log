@@ -11,9 +11,13 @@ WARNING: Restricted methods will be blocked in a future release unless native ac
 05. check o_imp_s3                 0       UNSAT
 06. run   s_and_noto               0       UNSAT
 07. run   both_false_8             0       UNSAT
+08. run   not_s_imp_o              0    1/1     SAT
+09. check nots_or_o                0       UNSAT
 c last restart ## conflicts  :  132 12 
 c last restart ## conflicts  :  1 9 
 c last restart ## conflicts  :  117 36 
 c last restart ## conflicts  :  0 57 
+c last restart ## conflicts  :  68 21 
+c last restart ## conflicts  :  3 18 
 c last restart ## conflicts  :  68 21 
 c last restart ## conflicts  :  3 18 

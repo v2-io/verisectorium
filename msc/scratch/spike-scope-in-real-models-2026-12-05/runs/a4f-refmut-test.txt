@@ -1,14 +1,14 @@
 exercises with reference mutants: 208; mutants: 1037; distinguishable from the reference at some scope 0..6: 991
 cmut over exercises: {0: 12, 1: 50, 2: 114, 3: 30, 4: 2}
-static rows with a counterexample, unaltered declarations, in exercises with both numbers: 45595
+static rows with a counterexample, unaltered declarations, in exercises with both numbers: 45575
 a predictor "covers" a row when the row needs no more than the predicted scope:
-   constant 1                             covers  58.41%   exact  55.16%   mean scope wasted 0.03
-   constant 2                             covers  92.32%   exact  33.91%   mean scope wasted 0.62
-   constant 3                             covers  99.72%   exact   7.40%   mean scope wasted 1.54
+   constant 1                             covers  58.39%   exact  55.17%   mean scope wasted 0.03
+   constant 2                             covers  92.31%   exact  33.92%   mean scope wasted 0.62
+   constant 3                             covers  99.72%   exact   7.41%   mean scope wasted 1.54
    constant 4                             covers 100.00%   exact   0.28%   mean scope wasted 2.54
-   max(m_true, m_false)                   covers  80.06%   exact  63.64%   mean scope wasted 0.18
-   max(m_true, m_false) + 1               covers  96.12%   exact  16.06%   mean scope wasted 0.98
-   cmut (reference mutants)               covers  94.49%   exact  35.57%   mean scope wasted 0.69
+   max(m_true, m_false)                   covers  80.05%   exact  63.66%   mean scope wasted 0.18
+   max(m_true, m_false) + 1               covers  96.11%   exact  16.06%   mean scope wasted 0.98
+   cmut (reference mutants)               covers  94.49%   exact  35.58%   mean scope wasted 0.69
    cmut + 1                               covers  99.73%   exact   5.24%   mean scope wasted 1.64
 the exercises that leaked (an accepted answer has a counterexample above the authored scope):
    exercise | authored | cmut | reference mutants by smallest scope | escapes

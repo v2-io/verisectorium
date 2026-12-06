@@ -14,7 +14,12 @@
 //     check o_imp_s3 { o implies s }        UNSAT  (default: UNSAT)
 //     run   s_and_noto { s and not o }      UNSAT  (default: UNSAT)
 //     run   both_false_8 { not s and not o and #adj = 8 }   UNSAT (default: SAT)
-// so under -n a check reports a counterexample that the run of its own negation says does not exist.
+// I first read this as "a check and the run of its own negation disagree". The cross-model audit of 2026-12-06
+// showed that reading is wrong, and I re-ran its commands: at 3 nodes with -n,
+//     run   not_s_imp_o { not (s implies o) }   SAT    (agrees with check s_imp_o3)
+//     check nots_or_o   { (not s) or o }        UNSAT  (agrees with run s_and_noto)
+// So a check and the run of its literal negation agree. What differ are two ways of writing one condition:
+// `s implies o` and `(not s) or o`.
 sig Node { adj : set Node }
 pred s { #(adj - ~adj) = #adj }
 pred o { no adj & ~adj }
@@ -26,3 +31,6 @@ check s_imp_o3 { s implies o } for 3
 check o_imp_s3 { o implies s } for 3
 run   s_and_noto { s and not o } for 3
 run   both_false_8 { not s and not o and #adj = 8 } for 3
+// Added after the cross-model audit of 2026-12-06 (msc/notes/33-...feedback-1.md, section 2.1):
+run   not_s_imp_o { not (s implies o) } for 3
+check nots_or_o { (not s) or o } for 3

@@ -38,7 +38,7 @@ The same leaving out eventualities: 0: 3, 1: 4, 2: 11, 4: 5, 5: 11, 6: 2, 7: 3, 
 | span_tree | 1 | 1 | - | - |
 | syllogism | 1 | 1 | - | 1 |
 
-Families with a failing non-eventuality check that names a time or state signature: 10; of those, needing 4 or more of it: 4; needing 3 or fewer: 6.
+Families with a failing non-eventuality check that names a time or state signature: 10; of those, needing 4 or more of it: 4; needing 1 to 3: 5; needing none of it (shrunk to 0): 1.
 
 Families in all: 27; largest other scope 3 or less in 16 of the 23 that have a check not written at overall 0.
 80 rows

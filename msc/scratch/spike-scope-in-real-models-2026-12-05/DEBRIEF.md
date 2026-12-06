@@ -1,12 +1,12 @@
 # Debrief
 
-*To Joseph, 2026-12-05, from the agent that ran the third small-scope spike. Second version: an independent agent read the first (`de-novo-feedback-1.md`) and found eight things wrong with it, most of them places where a headline said more than its data. I accepted all eight; `notes/05-corrections-after-the-independent-read.md` has each one. Every model shown is a file in `specimens/`, and every result beside it is from that file's log in `runs/specimens/`. Counts are from the reports in `runs/`. Where something is my reading and not a run, it says so. Nobody but me has read this version.*
+*To Joseph, 2026-12-05, from the agent that ran the third small-scope spike. Second version: an independent agent read the first (`de-novo-feedback-1.md`) and found eight things wrong with it, most of them places where a headline said more than its data. I accepted all eight; `notes/05-corrections-after-the-independent-read.md` has each one. A day later a second audit, by a different model family, found 22 rows in my table that were not student answers and corrected my reading of the overflow case in section 4; `notes/06-corrections-after-the-cross-model-audit.md` has that. Every model shown is a file in `specimens/`, and every result beside it is from that file's log in `runs/specimens/`. Counts are from the reports in `runs/`. Where something is my reading and not a run, it says so. Nobody but me has read this version.*
 
 ## The short version
 
 I took every student answer in the Alloy4Fun dataset, and every check in about four hundred models by practiced modelers, and asked of each error: what is the smallest scope at which Alloy shows it?
 
-- For **atoms**, I found nothing against Jackson's hypothesis. The exercise authors checked at scopes of 2 to 5. Of the 13,852 distinct answers their checks accepted, 31 turn out wrong at a larger scope, each exactly one above the author's, and none of a random third of them shows anything further up to scope 8. The 46,050 errors the platform did catch mostly needed far less than it gave them: 92% show at scope 2.
+- For **atoms**, I found nothing against Jackson's hypothesis. The exercise authors checked at scopes of 2 to 5. Of the 13,852 distinct answers their checks accepted, 31 turn out wrong at a larger scope, each exactly one above the author's, and none of a random third of them shows anything further up to scope 8. The 46,028 errors the platform did catch mostly needed far less than it gave them: 92% show at scope 2.
 - For **time**, the picture is different, on thin evidence. Of ten families of expert models that have a failing check over explicit time, four need 4 or more instants, and one needs 13. When I planted errors in expert models, the ones that got past the author's scope were nearly all in models with explicit time or state.
 - For **integers**, the default settings give wrong answers in both directions at the default scope, and I found the platform telling students that correct answers were wrong.
 - One escape is in the sample models distributed with *Software Abstractions*: a check whose comment says "This should not find any counterexample" finds one when `2 Book` becomes `3 Book`.
@@ -16,16 +16,16 @@ I took every student answer in the Alloy4Fun dataset, and every check in about f
 
 **An equivalence check.** Alloy4Fun gives the student an empty predicate and an English sentence, and holds back a reference predicate. Its hidden command is `check { stu iff ref }`. A counterexample is an instance on which the student's predicate and the reference disagree. "The platform accepted it" means that command found none at the scope its author gave it.
 
-**A row.** The same predicate text submitted fifty times is one error. I grouped submissions by the text of every predicate the hidden check reaches, and each group is one row: 63,014 rows from 129,672 runs. Each row was re-run at `for 0`, `for 1`, up to `for 6`. My re-run of the platform's own command agrees with the verdict the platform recorded on every row.
+**A row.** The same predicate text submitted fifty times is one error. I grouped submissions by the text of every predicate the hidden check reaches, and each group is one row: 62,992 rows from 129,635 runs. Each row was re-run at `for 0`, `for 1`, up to `for 6`. My re-run of the platform's own command agrees with the verdict the platform recorded on every row.
 
 ## 1. The base rate for atoms
 
 | smallest scope with a counterexample | 0 | 1 | 2 | 3 | 4 | 5 or 6 |
 |---|---|---|---|---|---|---|
-| distinct predicates that differ from the reference (19 exercise sets, no mutable state) | 1,501 | 25,358 | 15,651 | 3,442 | 135 | 0 |
-| cumulative | 3.3% | 58.3% | 92.2% | 99.7% | 100% | |
+| distinct predicates that differ from the reference (19 exercise sets, no mutable state) | 1,483 | 25,354 | 15,651 | 3,442 | 135 | 0 |
+| cumulative | 3.2% | 58.3% | 92.2% | 99.7% | 100% | |
 
-This table needs one warning, which my first version left out. All but 37 of these 46,087 were caught by the platform, at the scope the exercise author wrote, which was 2, 3, 4 or 5. None of them *could* have needed more. So the table does not show that scope 4 is enough. It shows that caught errors sit well below the scope that caught them. Whether anything needs more is a question about the answers the platform *accepted*, and that is the next section.
+This table needs one warning, which my first version left out. All but 37 of these 46,065 were caught by the platform, at the scope the exercise author wrote, which was 2, 3, 4 or 5. None of them *could* have needed more. So the table does not show that scope 4 is enough. It shows that caught errors sit well below the scope that caught them. Whether anything needs more is a question about the answers the platform *accepted*, and that is the next section.
 
 Scope 0 is the empty universe in the models that declare no `one sig`: `all` is true of it and `some` is false, which already separates some wrong answers from their reference. These are also trial-and-error submissions against an oracle, so the large share at scope 1 says as much about first attempts as about errors. If instead of the scope you count atoms (lower each signature separately until the counterexample goes away), 70% of the errors that need any atom need 3 or fewer in total and the most is 10.
 
@@ -92,7 +92,7 @@ So part of the size is the error's (the 3-cycle) and part is the model's (what t
 - the reference's own inner structure. One exercise asks for `u.suggested = u.follows.follows - u.follows - u`. The right-hand side is empty until there are three users, so even the answer "nobody has suggestions" needs scope 3 to be told from it. That is the reader's example, and half of all the answers that need two more than the measured number are in that one exercise. I had put this down to the errors;
 - how far the wrong answer was written out: one more atom than the depth of a hand-unrolled closure, a second element where `one` was written for `some`.
 
-**The attempt to rescue a number.** If the reference's inner structure matters, mutate the reference: change one token at a time (1,037 mutants over 208 exercises), find the smallest scope at which each mutant can be told from the original, and take the largest. That needs no student and should see the second thing above. Then ask how well it predicts what the 45,595 real errors needed:
+**The attempt to rescue a number.** If the reference's inner structure matters, mutate the reference: change one token at a time (1,037 mutants over 208 exercises), find the smallest scope at which each mutant can be told from the original, and take the largest. That needs no student and should see the second thing above. Then ask how well it predicts what the 45,575 real errors needed:
 
 | scope chosen by | errors it would catch | scope wasted on average |
 |---|---|---|
@@ -145,7 +145,16 @@ pred o { no adj & ~adj }
 
 How to read it. `~adj` is `adj` with every edge reversed, so `adj - ~adj` is the edges with no reverse. The two predicates are equivalent: removing nothing leaves the count unchanged exactly when there was nothing to remove. With enough integer bits Alloy agrees at both scopes. With the default bits, wrap-around invents a counterexample at 4 nodes (sixteen edges count as zero). With overflow forbidden, Alloy returns as a counterexample at 3 nodes an instance with eight edges, in which `s` and `o` are both false, so they do not disagree.
 
-The reader narrowed this, and I re-ran their four commands. At 3 nodes with overflow forbidden, `check { s implies o }` reports a counterexample, and `run { s and not o }`, which asks for exactly the instances that would be counterexamples, reports that there are none. So under that option a check and the run of its own negation can disagree. Neither of us read the solver's source to say why.
+Two readers narrowed this, and I re-ran their commands. At 3 nodes with overflow forbidden:
+
+| command | result with `-n` |
+|---|---|
+| `check { s implies o } for 3` | SAT |
+| `run { not (s implies o) } for 3` | SAT |
+| `check { (not s) or o } for 3` | UNSAT |
+| `run { s and not o } for 3` | UNSAT |
+
+The first and last rows are the first reader's, and from them I concluded that a check and the run of its own negation disagree. The second audit added the middle two, which show that conclusion was wrong: a check and the run of its literal negation agree (rows 1 and 2). What differ are two ways of writing the same condition. `s implies o` and `(not s) or o` mean the same thing, and with overflow forbidden Alloy answers them differently. The audit traces this to how the option's published translation handles `implies`; I have not checked that and pass it on as theirs.
 
 The first debrief said: "Forbidding overflow removes the false alarm and replaces it with a false pass." In its example, yes. Here forbidding overflow creates the false alarm.
 
@@ -163,7 +172,8 @@ My first version then counted checks, and reported that 25 of the 47 with explic
 |---|---|
 | have a failing check over an explicit time or state signature (leaving out eventualities) | 10 |
 | of those, still need 4 or more instants after shrinking | 4: snapshot isolation 13, elevator 9, view-backing 8, hotel 7 |
-| of those, need 3 or fewer | 6 |
+| of those, need 1 to 3 | 5 |
+| of those, name a state signature the failing check does not need | 1 |
 | ordinary signatures: no scope above 3 left after shrinking | 16 of the 23 families that have such a check; the most is 6 |
 
 The book's hotel model is the picture of it. `check NoBadEntry for 3 but 2 Room, 2 Guest, 5 Time` shrinks to `3 but 1 Room, 2 Guest, 5 Time`, and so do the two larger commands in the same file (`... 7 Time`, `... 9 Time`): one room, two guests, three keys, and five instants, none of which can be given up.
