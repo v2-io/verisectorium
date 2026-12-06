@@ -8,7 +8,7 @@
 
 **An atom exists only if the instance contains it.** `sig N { r: set N }` says: there is a set of atoms `N`, and `r` relates atoms of `N` to atoms of `N`. Nothing says how many atoms. `for 5` allows zero to five.
 
-**A join hides an atom.** `x.r` is "the atoms `x` is related to by `r`". `r.r` relates `a` to `c` whenever *there is some* `b` with `a r b` and `b r c`. That "there is some" is the hidden atom. `^r` ("one or more steps of `r`") hides as many as the path is long.
+**A join hides an atom.** `x.r` is "the atoms `x` is related to by `r`". With `r` pictured as arrows between atoms, `r.r` is "two arrows in a row": the pair `x->z` is in `r.r` whenever *there is some* atom `y` with `x->y` and `y->z` both in `r`. That "there is some" is the hidden atom. (Point 5, row 1, works an instance through.) `^r` ("one or more steps of `r`") hides as many as the path is long.
 
 ## The short version
 
@@ -34,7 +34,7 @@ assert transitive { r.r in r }
 
 How to read it. `iden` is "every atom paired with itself", so `no iden & ^r` says no atom reaches itself: no cycles. That fact only *forbids*; it never makes an atom exist. The failure of `noTwoCycle` is "there are `x` and `y` with …": it names two atoms. Take any counterexample of any size and delete every atom but those two: the fact still holds (deleting atoms cannot create a cycle) and the two atoms still fail the claim. So if there is a counterexample at all there is one with two atoms, and **the UNSAT at scope 2 is a proof for every scope**. The run at 8 adds nothing.
 
-`transitive` shows why the number is "atoms named by the failure" and not "quantifiers written". Its failure is "some pair is in `r.r` and not in `r`", and the join hides a middle atom: three atoms. The UNSAT at 2 therefore says nothing yet, and at 3 the counterexample appears (`N1 -> N0 -> N2` with no `N1 -> N2`). The same counting, from `specimens/s1-join-depth.als`: `r.r.r.r in r` beside the no-cycles condition has no counterexample at 4 and one at 5.
+`transitive` shows why the number is "atoms named by the failure" and not "quantifiers written". Its failure is "some pair is in `r.r` and not in `r`": two arrows in a row with no direct arrow. The pair is two atoms and the join hides the one in the middle: three atoms. The UNSAT at 2 therefore says nothing yet, and at 3 the counterexample appears (`N1 -> N0 -> N2` with no `N1 -> N2`). The same counting, from `specimens/s1-join-depth.als`: `r.r.r.r in r` beside the no-cycles condition has no counterexample at 4 and one at 5.
 
 The general statement: if "facts and failure" only requires the atoms the failure names, and everything else it says survives deleting other atoms, a check at that many atoms per signature is complete. The first-order part of this is established (Nelson, Dougherty, Fisler, Krishnamurthi 2012, read whole; they credit the many-signature idea to Abadi, Rabinovich and Sagiv). I tried to break it with 800 random models and the independent reader with a different, stronger test; neither found an exception. It holds per signature: some signatures can be held whole (an ordering, an enumeration) while others are cut, and the proof is then for every size of the cut ones at that size of the held ones.
 
@@ -148,7 +148,25 @@ assert unfolded { acyclic implies r.r.r.r in r }
 | `check unfolded for 4` | UNSAT |
 | `check unfolded for 5` | SAT |
 
-How to read it. `r.r.r.r` relates `a` to `e` when there are `b`, `c`, `d` with `a r b r c r d r e`: three hidden atoms and two shown, five in all. But nothing says the five are different atoms. With two atoms pointing at each other, four steps from `a` come back to `a`, and `a -> a` is not in `r`: a counterexample with two atoms. Only when cycles are ruled out (`acyclic implies …`) must all five be distinct. A `pred` is a named condition that holds only where it is used, unlike a `fact`; `acyclic implies X` is how to assume it for one claim.
+How to read it. There is one relation here, `r`: a set of pairs of `N` atoms, which can be pictured as arrows between atoms. The dot is join, and joining `r` with itself means "follow an arrow, then follow another": `x->z` is in `r.r` whenever there is some middle atom `y` with `x->y` and `y->z` both in `r`. So `r.r.r.r` is the same `r` used four times: the pairs connected by exactly four arrows. In an instance where the arrows form a chain:
+
+```
+r       = { N0->N1, N1->N2, N2->N3, N3->N4 }
+r.r     = { N0->N2, N1->N3, N2->N4 }          two steps
+r.r.r   = { N0->N3, N1->N4 }                  three steps
+r.r.r.r = { N0->N4 }                          four steps
+```
+
+The claim `r.r.r.r in r` says every pair connected by four arrows also has one direct arrow. This instance fails it (`N0->N4` is in `r.r.r.r` and not in `r`), and it has five atoms: a path of four arrows passes through five positions.
+
+But nothing says the five positions are five different atoms. With two atoms pointing at each other:
+
+```
+r       = { N0->N1, N1->N0 }
+r.r.r.r = { N0->N0, N1->N1 }                  N0 -> N1 -> N0 -> N1 -> N0
+```
+
+`N0->N0` is in `r.r.r.r` and not in `r`: a counterexample with two atoms, which is why `check folded for 2` is SAT. (At one atom, `r` is either empty or the single loop `N0->N0`, and the claim holds either way.) Once cycles are ruled out a path can never revisit an atom, so the five positions must be five distinct atoms: nothing at 4, a counterexample at 5. A `pred` is a named condition that holds only where it is used, unlike a `fact`; `acyclic implies X` is how to assume it for one claim.
 
 `de-novo-1/specimens/d1-doubling.als` (the reader's):
 
