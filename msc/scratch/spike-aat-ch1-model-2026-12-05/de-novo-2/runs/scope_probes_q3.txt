@@ -1,3 +1,4 @@
 # scope_probes_q3, 2026-12-05 19:56, glucose, limit 600s per command, load 6.07 8.81 23.65
 SAT       286s  Run Q3_live for 3 but 4 Tick, exactly 3 Omega, exactly 1 Act, exactly 27 Law, 1 Loop, 2 Run, 0 Probe, 0 Cert, 0 Region
 UNSAT     576s  Check Q3_In_means_unvisited_3states for 3 but 4 Tick, exactly 3 Omega, exactly 1 Act, exactly 27 Law, 1 Loop, 2 Run, 1 Probe, 0 Cert, 1 Region
+UNSAT     421s  Check Q3_unvisited_means_notOut_3states for 3 but 4 Tick, exactly 3 Omega, exactly 1 Act, exactly 27 Law, 1 Loop, 2 Run, 0 Probe, 1 Cert, 0 Region
