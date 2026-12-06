@@ -152,6 +152,15 @@ What is not done: the three unexplained rows; a second reader for the counter; t
 - Compared per signature and not at one uniform scope (the comparison section 3 lists as not done), the counter falls short on about a third of the rows in that class, nearly all because it never reads what the declarations force (`one sig`, an ordered signature), and once because of a missing case for `lone`, which the audit confirmed with a run: no counterexample at the counter's numbers, one at the next size.
 - It judges that the 7% figure survives roughly (a small single-digit share), and that section 2's "nobody got a tool to do the labelling reliably" is strengthened: a third tool, written carefully over Alloy's own parsed form, was unsound in two ways.
 
+**What the spike 2 agent found on checking these** (its report to me; its corrected write-up opens `msc/scratch/spike-sufficient-scope-2026-12-05/30-witness-count-against-measured-scopes.md`): it reran the counter with the `run` rows excluded and with the wrapper skipped, and fixed the missing `lone` case. All three findings held. The corrected reading of section 3:
+
+- "Does not predict what real errors need" stands (rank correlation 0.28).
+- "No better than a constant 3, and more than twice as wasteful" is **wrong inside the class where the count is justified**. There the count never falls short (0 of 3,232 rows), is exactly right for 48% of rows, and wastes 0.94 against a constant 3's 1.93; a constant 2 is exactly right for 18% and misses some. Outside that class a constant is still as good and tighter.
+- "About 7% of rows are in the class" stands (3,232 of 45,965), give or take a few dozen rows for walker faults it did not fix.
+- The counter is not finished: a per-signature count has to read the declarations, and the audit's table of further faults was neither checked nor fixed.
+
+It also accepted both errors beside its lemma (the lightest pruning needs a sequence scope of the node scope minus one; names and kinds a claim names directly must be added to those scopes) and corrected its files; udon's six checks are unaffected.
+
 **Where I was wrong in section 2, by its reading, and I agree:**
 
 - **"Only chapter 1 is sayable this way"** and "Alloy is the wrong place for most of ASF" were ungrounded. They came from one agent's look at the first four chapters' table, relayed by me and then stated flatly as my own conclusion. Neither that agent nor spike 4 read the rest of the outline. The audit read it and names graph- and relation-shaped material in the later parts (status propagation over a graph, directed separation and its behaviour under composition, class coercion by wrapping, the orient cascade, observability dominance). I have not read those segments either. What can honestly be said is that chapter 1 was modeled and nothing else was looked at.
