@@ -40,7 +40,7 @@ def alloy_of(inst, name):
     if names: q.append("disj %s : Name" % ", ".join("nm_" + n for n in names))
     if kinds: q.append("disj %s : Kind - RootKind" % ", ".join("kd_" + k for k in kinds))
     width = max([d["pos"] + 1 for d in inst.n.values() if d.get("pos") is not None and d["sig"] != "Attribute"] + [1])
-    return "%s : run { some %s |\n    %s\n} for %d but %d seq\n" % (name, ", ".join(q), "\n    and ".join(lines), max(len(ids), 3), width)
+    return "%s : run { some %s |\n    %s\n} for %d but %d seq, %d Kind\n" % (name, ", ".join(q), "\n    and ".join(lines), max(len(ids), 3), width, len(kinds) + 1)
 
 
 def ask(path, name):
@@ -68,6 +68,12 @@ def main():
         if sum(1 for w in W if m.n[w]["sig"] == "Attribute") > 1:
             bad = pc.prune_light(m, set(W) | {m.top(w) for w in W})
             if bad.violations(): cases.append(("bad", bad))
+        # a second control, added after the first run produced no `bad` case at all: break M' in one place
+        held = [x for x, d in mp.n.items() if d["parent"] is not None and d["sig"] != "Element"]
+        if held:
+            brk = pc.Inst({x: dict(d) for x, d in mp.n.items()})
+            x = rng.choice(held); brk.n[x]["parent"] = None      # an attribute or a value with no holder
+            assert brk.violations(); cases.append(("bad", brk))
         for tag, inst in cases:
             path = os.path.join(OUT, "%d-%d-%s.als" % (seed, i, tag))
             with open(path, "w") as f:

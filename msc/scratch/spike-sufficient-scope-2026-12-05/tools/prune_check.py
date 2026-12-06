@@ -26,7 +26,8 @@ SIMPLE = ("Text", "Nil", "IntNode", "Float", "Bool")
 COMPLEX = ("Root", "Element", "Attribute")
 SIGS = COMPLEX + SIMPLE
 NAMES = ("a", "b")
-KINDS = (None, "K1")          # a non-root element's kind: none or some kind that is not RootKind
+KINDS = (None, "K1", "K2", "K3")   # a non-root element's kind: none, or one of three that are not RootKind
+                                    # (one kind only until the independent reader pointed out what that hid)
 WITH_PARENTS = os.environ.get("WITH_PARENTS", "1") == "1"
 NO_STEP = os.environ.get("NO_STEP", "0") == "1"      # sabotage: leave out the "one node under each meeting point" closure
 NO_LCA = os.environ.get("NO_LCA", "0") == "1"        # sabotage: leave out the meeting points
@@ -229,7 +230,7 @@ def exhaustive(N):
             if sig == "Root":
                 nodes[i] = dict(sig=sig, parent=None, kind="RootKind"); yield from rec(i + 1, nodes)
             elif sig == "Element":
-                for kind in KINDS:
+                for kind in KINDS[:2]:           # exhaustive mode: no kind or one, to keep the count as it was
                     for p in [None] + holders:
                         nodes[i] = dict(sig=sig, parent=p, kind=kind); yield from rec(i + 1, nodes)
             elif sig == "Attribute":

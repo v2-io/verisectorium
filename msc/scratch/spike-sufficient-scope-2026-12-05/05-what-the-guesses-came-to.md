@@ -4,7 +4,7 @@
 
 | guess | outcome |
 |---|---|
-| **G1.** The 2012 criterion gives no bound for udon's node signatures, because of the holder rule | **Right conclusion, wrong reason.** By the letter of the paper, with signatures as sorts, the holder rule is *not* a cycle (the forced holder is "a complex node", not "an attribute", and has no holder of its own). The cycle comes from `abstract`: the paper's logic cannot say that every complex node is an element or an attribute, and said the only way it can be, it closes the loop. I had the uneasy "wait" in the map file and did not resolve it until I worked the paper's Example 15 against udon. Argued, not run |
+| **G1.** The 2012 criterion gives no bound for udon's node signatures, because of the holder rule | **Held**, and my first write-up of this row was too hard on it. With signatures as sorts, the holder rule is not a cycle by the letter of the paper and `abstract` is what closes it; I wrote "right conclusion, wrong reason". The independent reader pointed to the paper's section 4, which also allows signatures as predicates, and there the holder rule alone is the cycle, as guessed. Argued, not run |
 | **G2.** `UnderOneTop` is true in finite instances and false in an infinite one, so routes that also cover infinite structures cannot prove it | **Held** (argued; a finite run cannot show an infinite structure). The attributes-holding-attributes chain is the structure |
 | **G3.** A sufficient scope exists anyway, by cutting the forest down to named nodes, tops, branching points and one node under each, linear in the named nodes | **Held**, as `10-the-pruning-lemma.md`. Names forced the branching points and step nodes (I had them in the guess for the wrong reason, order); positions needed renumbering; typing needed nothing in udon as it stands. The linear number has about a factor of two of slack against the claims I could build (`u9`: 4, 5, 7 nodes needed against 7, 9, 14) |
 | **G4.** The boundary is rules tying a node's content to its holder's; the counter reappears down a path | **Held for the kind chain** (run, `u3d`: 9 against the lemma's 7). **For the binary counter I overclaimed at first**: my two-name specimen needs 8 nodes, and I wrote it up as passing the lemma's 7 before noticing that its failure names four nodes, not two (19). The path does double per name; passing the lemma's number that way needs four names and I did not run it |
@@ -19,3 +19,12 @@
 - Item 5 of the lemma first said a kept node gains no attributes and no children. A step node can gain an attribute it did not have. The Python test only checked the total, which is what is true; I found it re-reading the proof, not from a failing run.
 - The first schema specimen had an escape (a path through an attribute) that Alloy found at once.
 - `scope_report.rb` first reported a cycle for the six-layer model, which has none (it tested one step of "the holder is itself always held", not whether the chain returns).
+
+## Errors the independent reader caught (`de-novo-feedback-1.md`), all accepted
+
+- The corollary said "a `check` at that scope"; Alloy's `Kind` scope needs one more (`u10`). An error at exactly the place the reader looked: where "an instance exists" becomes "this command finds it".
+- The lemma's "special to udon" step rests on a question the generated file marks as undecided (`u11`). I had read those GAP lines and not connected them.
+- I credited the lemma with making udon's six checks proofs. They have direct proofs; for `UnderOneTop` the lemma's proof contains the claim.
+- A sentence about the 2012 paper that the paper contradicts (G1 above).
+- Item 6's wording; "never lengthens a sequence"; the 2k clause reaching atoms the light lemma does not keep; a fourth hand count off; a pointer to a result that was not there; "two ways" in one file and "three ways" in another.
+- That my Alloy-side random tests had no demonstrated power, no arm at the light scope, and one kind in the Python test. The control arm has since finished: 200 claims, no miss, so the reader's doubt about it was right.

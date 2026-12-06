@@ -1,6 +1,6 @@
 # Spike: at what scope is a bounded check a proof, for udon's tree
 
-*2026-12-05. Done by an agent (Claude Fable 5.2) launched by the main session, for Joseph. The second of three spikes on Jackson's small scope hypothesis; the first is `../spike-small-scope-2026-12-04/`, and the brief for this one is `../spike-small-scope-2026-12-04/briefs/spike-2-sent.txt`. Scratch: nothing here is part of core. Whether an independent agent has read this directory is recorded at the foot of this file.*
+*2026-12-05. Done by an agent (Claude Fable 5.2) launched by the main session, for Joseph. The second of three spikes on Jackson's small scope hypothesis; the first is `../spike-small-scope-2026-12-04/`, and the brief for this one is `../spike-small-scope-2026-12-04/briefs/spike-2-sent.txt`. Scratch: nothing here is part of core. An independent agent read the directory the same evening (`de-novo-feedback-1.md`) and the files were corrected afterwards; `05-what-the-guesses-came-to.md` lists what it caught. The corrections have been read by nobody but their maker.*
 
 ## The ask
 
@@ -8,11 +8,11 @@ From the brief: "For a given model, can a scope be computed, per signature, at w
 
 ## What was found, in five lines
 
-1. The published criterion (Nelson et al. 2012) gives **no bound** for udon's model. The cause is the rule "an attribute is always held" together with `abstract` on the kind of thing that holds it. (Argued from the paper, read whole. `20-three-routes.md`.)
+1. The published criterion (Nelson et al. 2012) gives **no bound** for udon's model. The cause is the rule "an attribute is always held", with or without `abstract` on the kind of thing that holds it, depending on how signatures are read into the paper's logic. (Argued from the paper, read whole; one sentence corrected by the reader from the paper. `20-three-routes.md`.)
 2. Four of udon's five structural checks can be proved at scopes 2 to 4 by **assuming less**: keep the rules that forbid, assume the rules that make things exist only of the node the claim is about. Textbook material plus the first spike's rule for `^`. (Run. `specimens/u4-…`.)
 3. The fifth, "every node is under exactly one top", is **true only because instances are finite**, and cannot be proved by that route or by the 2012 one. (Argued.)
-4. A **pruning lemma** for udon's tree (delete a node, hang what was under it from the nearest kept node above, keep a few extra nodes so that same-named attributes do not collide) gives a sufficient scope of at most 4k − 1 nodes for a claim whose failure names k nodes and says only certain things. By it, **all six of udon's checks are proofs at scope 4 or less**, for every finite size and sequence length. The lemma is argued here and tested three ways; **its proof has not been read by anyone but its author**. (`10-the-pruning-lemma.md`.)
-5. The lemma stops at any rule that ties what a node is to what holds it, which is what a schema is. There the scope becomes the number of states a node can be in. (One run, `specimens/u3d-kind-chain.als`: 9 nodes needed where the lemma would say 7. The general statement is argued.)
+4. A **pruning lemma** for udon's tree (delete a node, hang what was under it from the nearest kept node above, keep a few extra nodes so that same-named attributes do not collide) makes a bounded check exact for a class of claims: at most 5k − 1 nodes for a claim whose failure names k nodes and says only certain things, 4k − 1 if it does not speak of their holders, 2k in a further special case, and `Kind` one more. Argued; tested three ways; the proof re-derived by one independent reader who found no error in it and two errors of mine beside it. **Udon's six checks are all theorems, but not because of the lemma**: each follows from the rules in a line or two, and the lemma's computed scopes (4 or less) merely agree. (`10-the-pruning-lemma.md`.)
+5. The lemma stops at any rule that ties what a node is to what holds it, which is what a schema is; there the scope becomes the number of states a node can be in. (One run, `specimens/u3d-kind-chain.als`: 9 nodes needed where the lemma would say 7. The general statement is argued.) One such rule is latent in udon's core already: the description's undecided question whether values may be an element's children (`specimens/u11`).
 
 ## Read in this order
 
@@ -20,7 +20,7 @@ From the brief: "For a given model, can a scope be computed, per signature, at w
 2. `10-the-pruning-lemma.md`: the lemma, its proof, what it covers, where it stops.
 3. `20-three-routes.md`: the routes compared on udon's six checks; cost; what a lowering could report.
 4. `05-what-the-guesses-came-to.md` beside `00-map-and-guesses.md`: what I expected, where I was wrong, and the errors the runs caught.
-5. `de-novo-feedback-1.md`, if present.
+5. `de-novo-feedback-1.md`: the independent read. Worth reading before trusting anything in 2.
 
 ## What exists
 
@@ -35,10 +35,12 @@ From the brief: "For a given model, can a scope be computed, per signature, at w
   | `u5`, `u5b`, `u5c` | the tree stated abstractly (a fourth route), its control, and bounded checks that udon's tree satisfies the abstract rules |
   | `u6`, `u8` | udon's checks, and the generated-versus-hand-written rules check, at the scopes the lemma computes |
   | `u9` | claims built by hand to need many nodes |
+  | `u10`, `u11` | the independent reader's two misses, rerun: Alloy's `Kind` scope, and "values only under attributes" |
 
 - `tools/prune_check.py`: the pruning construction carried out on instances in its own representation, exhaustively to five nodes and at random to forty. Tallies in `runs/prune-check.txt`, which begins with the date of the run and gives each command's mode.
 - `tools/export_check.py`: asks Alloy whether it accepts those instances and their pruned versions as instances of the generated model. Tally in `runs/export-check-2.txt`.
 - `tools/fuzz_claims.py`: random claims of the covered form, checked by Alloy at the lemma's scope and at two more. Tallies in `runs/fuzz-*.txt`; each ends with its command.
+- `tools/claim_scope.py`: given how a claim fails, in a fixed vocabulary, says whether the lemma covers it and counts the scope. Output for udon's six checks and four boundary cases in `runs/claim-scope.txt`.
 - `tools/scope_report.rb`: reads a chikara description and reports which route applies and the scope per number of named nodes. Output for udon's tree and for a made-up layered model in `runs/scope-report.txt`. `tools/fixtures/` has the two input files it needs, copied from udon, with a note.
 - Not committed (on this machine only): `runs/fuzz/` and `runs/export/` (one `.als` and one log per generated case) and the instance files Alloy writes under `runs/out-*/`. The generators are seeded.
 - Alloy 6.2.0 from Homebrew (`alloy` on the path), glucose.
@@ -62,7 +64,7 @@ From the brief: "For a given model, can a scope be computed, per signature, at w
 ## What was not done
 
 - The lemma's proof read by another mind. (Asked for; see the foot.)
-- A reader of claims: deciding that a claim's failure says only what pruning keeps, and counting the nodes it names, was done by hand for udon's six checks.
+- A reader of Alloy claims. `tools/claim_scope.py` counts from a failure written in its own vocabulary; udon's six were transcribed into it by hand.
 - The schema case beyond one run: the "number of states" bound is argued, and the binary-counter specimen does not reach a size that exceeds the lemma's number.
 - Anything for AAT. No Alloy for it was found, and I did not read `~/src/arch/asf` or `~/src/aat-v3` beyond a listing. Address theory's containment is the same forest (argued in `DEBRIEF.md` §11; nothing built).
 - The comparison with udon's older, differently stated `msc/spikes/2026-11-24-alloy/udon_core.als`.
@@ -73,3 +75,7 @@ From the brief: "For a given model, can a scope be computed, per signature, at w
 ## Status at the foot
 
 *(filled in as runs finish and readers report)*
+
+- 17:32 MST: still being edited. The lead is adding `tools/claim_scope.py` and its output, and will fill in the remaining fuzz arms and the Alloy acceptance tally here when those runs finish. `10-the-pruning-lemma.md`, `20-three-routes.md` and `DEBRIEF.md` are not expected to change except in response to a reader.
+- 17:33 MST: contrary to the line above, `20-three-routes.md` (last section) and `DEBRIEF.md` (points 4 and 9) each gained a few sentences about `tools/claim_scope.py`. `tools/fuzz_claims.py` gained an arm, `hard`, after the first four arms were launched; the earlier arms' claims are unaffected (the new arm is a separate branch and draws from the generator only when selected).
+- 17:35 MST: `specimens/u5` and `u5b` restated the claim over `Held` (results unchanged; the reason is in `u5`), and the fragment in `DEBRIEF.md` point 8 follows. `20-three-routes.md` now names the paper behind the fourth route and says how little of it I saw.

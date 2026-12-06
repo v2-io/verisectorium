@@ -1,0 +1,20 @@
+claim                      scope   by case
+UnderOneTop                4       2 (light: the 1 named and the tops of the 1 not known to be tops) | 4 (light: the 3 named and the tops of the 1 not known to be tops)
+OneNameEach                4       4 (full, with holders: 5k-1)
+OnlyTheRootIsParentless    3       3 (light: the 2 named and the tops of the 1 not known to be tops)
+EveryTopIsAnElement        1       1 (light: the 1 named and the tops of the 0 not known to be tops)
+ValuesAreNeverAlone        4       4 (full, with holders: 5k-1)
+RulesSame                  4       4 (full, with holders: 5k-1) | 4 (full, with holders: 5k-1) | 4 (full, with holders: 5k-1) | 1 (light: the 1 named and the tops of the 0 not known to be tops) | 2 (light: the 1 named and the tops of the 1 not known to be tops) | 2 (light: the 1 named and the tops of the 1 not known to be tops)
+(nothing at position 4)    -       NOT COVERED: not in the vocabulary: ('position', 'x', 4)
+(K9 never under K1)        4       4 (light: the 2 named and the tops of the 2 not known to be tops)
+(a parent of p is no top)  4       4 (full, with holders: 5k-1)
+(no element under q has attributes) -       NOT COVERED: 'not directly inside' for the for-all variable z: pruning can create that holding
+
+Note on '(K9 never under K1)': the count is for udon's rules as generated. With the schema rule of
+specimens/u3d-kind-chain.als added, the lemma does not hold of the model at all, and this script does not know that:
+it reads a claim, not the rules. tools/scope_report.rb is the half that reads the rules.
+
+The scope is a number of nodes. As an Alloy command it is `for N but (N+1) Kind` (RootKind takes one atom of Kind's
+scope; specimens/u10), unless the claim compares kinds only with the root's. And the light counts above assume the
+generated rules as they stand: with 'values only under attributes' (an open question in the description; specimens/u11)
+only the with-holders count, 5k-1, is argued to survive.

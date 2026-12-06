@@ -9,6 +9,10 @@ what the lemma preserves, a check at the computed scope must agree with a check 
           holder   also "x is directly inside y" where x is a named node (either sign), and, positively only,
                    "y is directly inside x" for a for-all variable y
           outside  CONTROL: also the negation of "y is directly inside x" under a for-all, which the lemma does NOT preserve
+          light    `exact` atoms only, every named node but the first said not to be an attribute; tight scope 2K,
+                   and (after the independent reader's finding) the Kind scope one more than the node scope
+          hard     the named nodes are forced to be distinct same-named attributes, none above another, under the
+                   same tops, none directly inside a top (the shape of specimens/u9), plus random `holder` literals
     K     how many named nodes (1, 2 or 3)
     WIDE_EXTRA  how much larger the comparison scope is (default 2)
 
@@ -71,8 +75,31 @@ def formula(rng, arm, wit, univ, depth):
     return "(" + op.join(formula(rng, arm, wit, univ, depth - 1) for _ in range(rng.randint(2, 3))) + ")"
 
 
+def hard_base(wit):
+    """Named nodes that are distinct attributes with one name, none above another, under the same tops,
+    none directly inside a top: the shape that needs the meeting points and step nodes."""
+    xs = " + ".join(wit)
+    parts = ["(%s) in Attribute" % xs, "no (%s) & (%s).^inside" % (xs, xs)]
+    parts += ["%s = %s" % (nm(wit[0]), nm(w)) for w in wit[1:]]
+    parts += ["(all y : Node | no inside.y implies (%s in y.^inside iff %s in y.^inside))" % (wit[0], w) for w in wit[1:]]
+    parts.append("(all y : Node | no inside.y implies no (%s) & y.inside)" % xs)
+    return parts
+
+
 def psi(rng, arm, k):
     wit = ["x%d" % i for i in range(1, k + 1)]
+    if arm == "hard":
+        parts = hard_base(wit)
+        for _ in range(rng.choice([0, 1, 1, 2])): parts.append(lit(rng, "holder", wit, []))
+        for _ in range(rng.choice([0, 1, 1])): parts.append("(all y : Node | %s)" % formula(rng, "holder", wit, ["y"], 1))
+        parts.append("(disj[%s])" % ", ".join(wit)) if k > 2 else parts.append("x1 != x2")
+        return " and ".join(parts), wit
+    if arm == "light":
+        parts = [formula(rng, "exact", wit, [], 2)] + ["not (%s in Attribute)" % w for w in wit[1:]]
+        for _ in range(rng.choice([0, 1, 1, 2])):
+            parts.append("(all y : Node | %s)" % formula(rng, "exact", wit, ["y"], 2))
+        if k > 1: parts.append("(disj[%s])" % ", ".join(wit))
+        return " and ".join(parts), wit
     parts = [formula(rng, arm, wit, [], 2)]
     for _ in range(rng.choice([0, 1, 1, 2])):
         parts.append("(all y : Node | %s)" % formula(rng, arm, wit, ["y"], 2))
@@ -95,7 +122,8 @@ def run_cmd(path, name):
 def main():
     arm, k, count, seed = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
     extra = int(sys.argv[5]) if len(sys.argv) > 5 else 2
-    tight = (4 * k - 1) if arm == "exact" else (5 * k - 1)
+    tight = 2 * k if arm == "light" else (4 * k - 1) if arm == "exact" else (5 * k - 1)
+    kind = (lambda n: ", %d Kind" % (n + 1)) if arm == "light" else (lambda n: "")
     wide = tight + extra
     rng = random.Random(seed)
     os.makedirs(OUT, exist_ok=True)
@@ -110,7 +138,7 @@ def main():
             f.write("open u0core\n-- the claim fails where: some %s such that\n--   %s\n" % (", ".join(wit), body))
             f.write("pred bad[%s : Node] { %s }\n" % (", ".join(wit), body))
             for s in scopes:
-                f.write("check s%d { no %s : Node | bad[%s] } for %d but 3 seq\n" % (s, ", ".join(wit), ", ".join(wit), s))
+                f.write("check s%d { no %s : Node | bad[%s] } for %d but 3 seq%s\n" % (s, ", ".join(wit), ", ".join(wit), s, kind(s)))
         # the model file has to be beside it for `open`
         link = os.path.join(OUT, "u0core.als")
         if not os.path.exists(link): os.symlink(os.path.join(ROOT, "specimens", "u0core.als"), link)

@@ -13,7 +13,8 @@ model udon_core: 8 kinds a thing can be (Text, Nil, Int, Float, Bool, Element, R
 2. Pruning (hanging a thing from the nearest kept thing above it)
    Whatever can be above a thing can hold it directly. The lemma applies as stated.
    Keyed holdings (ComplexNode.attributes by Name): two things with one key can arrive under one holder; meeting points and step nodes are kept to prevent it.
-   This notation cannot state a rule tying what a thing holds to what its holder holds, so nothing else is in the way.
+   This notation has no word for a rule tying what a thing is to what holds it, beyond which kinds a holding lists.
+   BUT an undecided question in the description may become such a rule; read it before relying on the numbers below: whether nil, int, float and bool may be an element's children or only an attribute's
 
 3. Sufficient scope for a claim whose failure names k things and says only what pruning keeps
    (signature, top or not, above/under, same key, same field value, equality; with holders: also 'directly inside' for a named thing)
@@ -22,6 +23,7 @@ model udon_core: 8 kinds a thing can be (Text, Nil, Int, Float, Bool, Element, R
      2   7                    9              4                                                     things - 1, or any fixed length
      3   11                   14             6                                                     things - 1, or any fixed length
    (things between two kept things, per re-hung link: 1; for the light column: 0)
+   Declared types with a constant (Kind: RootKind): the constant takes one atom of that type's scope, so give the type one more than the things.
    Names/keys: at most one per kept keyed thing. Value types (int, bool): held whole; a check proves nothing about other widths.
 
 ==========
@@ -49,7 +51,7 @@ model strata: 6 kinds a thing can be (A1, A2, A3, A4, A5, A6)
      an A5 under an A2 needs a chain of 3 holdings (2 things between)
      an A6 under an A3 needs a chain of 3 holdings (2 things between)
    The lemma's single step node becomes a shortest allowed chain: up to 4 things between, per re-hung thing.
-   This notation cannot state a rule tying what a thing holds to what its holder holds, so nothing else is in the way.
+   This notation has no word for a rule tying what a thing is to what holds it, beyond which kinds a holding lists.
 
 3. Sufficient scope for a claim whose failure names k things and says only what pruning keeps
    (signature, top or not, above/under, same key, same field value, equality; with holders: also 'directly inside' for a named thing)

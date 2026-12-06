@@ -21,7 +21,8 @@ c_EveryTopIsAnElement : check { all c : ComplexNode | no inside.c implies c in E
 c_ValuesAreNeverAlone : check { all v : Nil + IntNode + Float + Bool | one children.v } for 3 but 3 seq
 
 -- UnderOneTop. This check finds nothing (an unheld attribute simply counts as a top), at this scope or,
--- by the argument in 20-three-routes.md, at any. But route 2's reasoning does not make that a proof at
+-- at any (each node still has at most one holder, nothing is inside itself, and instances are finite, so
+-- following holders ends at exactly one node with none). But route 2's reasoning does not make that a proof at
 -- any scope: the failure it searches for includes "everything above n has a holder", which is a
 -- for-all-there-exists and not "some named atoms". The claim is true only because instances are finite
 -- (an endless chain of holders would falsify it), and route 2 cannot use finiteness.

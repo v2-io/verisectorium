@@ -8,4 +8,4 @@ fact Forest {
   no Top.up
   all h : Held | h.top in h.up
 }
-UnderOneTop : check { all n : N | n in Top or (one t : Top | t in n.up) } for 1 Held, 3 Top
+UnderOneTop : check { all n : Held | one t : Top | t in n.up } for 1 Held, 3 Top

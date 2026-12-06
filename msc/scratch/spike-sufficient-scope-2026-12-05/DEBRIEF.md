@@ -1,12 +1,12 @@
 # Debrief: at what scope is one of udon's checks a proof?
 
-*To Joseph, 2026-12-05, from the agent that ran the second spike (Claude Fable 5.2, launched by the main session). Written by re-reading my files and logs, not from memory of the work. Every Alloy fragment is from a file in `specimens/`, named each time; every result is from its log in `runs/`. Where something is my argument and not a run, it says so. The independent read of this directory is `de-novo-feedback-1.md` if it exists when you read this; if it does not, nothing here has been read by a second mind.*
+*To Joseph, 2026-12-05, from the agent that ran the second spike (Claude Fable 5.2, launched by the main session). Second version, rewritten in places after an independent agent read the directory (`de-novo-feedback-1.md`): it found no error in the lemma's proof, two real misses beside it, and that I had given the lemma credit it had not earned. Those are in points 6, 7 and 10. Written by re-reading my files and logs, not from memory of the work. Every Alloy fragment is from a file in `specimens/`, named each time; every result is from its log in `runs/`. Where something is my argument and not a run, it says so. The corrections made after the read have been read by nobody but me.*
 
 ## The short version
 
-Udon's Alloy has six checks, all run at `for 6 but 3 seq`. I think every one of them is already a proof for every finite size and every sequence length, and that the largest scope any of them needs is four nodes. That rests on one lemma about udon's tree which I argued and then tested two ways, and which nobody else has checked.
+Udon's Alloy has six checks, all run at `for 6 but 3 seq`. Every one of them is a theorem for every finite size and sequence length. That part turned out to be easy: each follows from the rules in a line or two, which the independent reader showed me after I had taken the long way round. What the long way round produced is a lemma about udon's tree that makes a bounded check *exact* for a whole class of claims, at a scope that can be computed (at most 4k − 1 nodes for a claim whose failure names k nodes, 5k − 1 if it speaks of their holders, and one more for kinds). The lemma is argued, tested three ways, and its proof has been re-derived by one independent reader who found no error in it.
 
-The published theorem the first spike found (2012) does not give this. It says no bound can be derived for udon's model, and I can say exactly which two words in the model cause that. A second, simpler route proves four of the five structural checks from textbook material alone. The fifth, "every node is under exactly one top", turns out to be true *only because instances are finite*, which is worth knowing about your model whatever happens to the rest of this.
+The published theorem the first spike found (2012) does not give this. It says no bound can be derived for udon's model, and I can say which words in the model cause that. A second, simpler route proves four of the five structural checks from textbook material alone. The fifth, "every node is under exactly one top", turns out to be true *only because instances are finite*, which is worth knowing about your model whatever happens to the rest of this.
 
 For Chikara: the description it lowers from already contains what is needed to compute the scope, and a script here does it. The thing that will take a model out of this comfortable class is a schema.
 
@@ -57,7 +57,7 @@ sig Element   extends ComplexNode { kind : lone Kind }
 sig Attribute extends ComplexNode {}
 ```
 
-An attribute's holder can be an attribute, which needs a holder, which can be an attribute. That is the chain coming back. The two words are **`one`** in rule (5) and **`abstract`** on `ComplexNode`. Without `abstract`, the paper's theorem would let the holder be "just a complex node, neither element nor attribute", which needs no holder, and the bound would be 2. I guessed the verdict before working it out and had the reason wrong (I thought `one` alone did it).
+An attribute's holder can be an attribute, which needs a holder, which can be an attribute. That is the chain coming back. Which words cause it depends on how Alloy's signatures are read into the paper's logic, and the paper allows two ways. If signatures are the paper's sorts, the words are **`one`** in rule (5) together with **`abstract`** on `ComplexNode`: without `abstract`, the theorem would let the holder be "just a complex node, neither element nor attribute", which needs no holder, and the bound would be 2. If signatures are predicates over one sort of node, `one` alone does it. I first wrote that only the first reading existed; the independent reader found the second in the paper. Either way: no bound. And either way it is true of the Alloy model itself that deleting `abstract` would give it a small sufficient scope by plain deletion.
 
 `tools/scope_report.rb` computes this verdict from the chikara description: for udon's tree, a cycle; for a made-up model of six layers each holding only the next (`tools/fixtures/strata.model.kdl`), none.
 
@@ -93,7 +93,7 @@ Fewer rules means more instances, so if this weaker world has no counterexample,
 
 This is the cheapest thing here to trust, and a lowering could emit it mechanically (it knows which rules it generated from `alone="never"`). Its price: a counterexample in the weaker world may be one the dropped rules would have excluded.
 
-I counted atoms by hand for the scopes and got two of the four wrong the first time (2 where 3 was needed; the results did not change). A tool should count.
+I counted atoms by hand for the scopes and got two of the four wrong the first time (2 where 3 was needed; the results did not change). A tool should count; for the route in point 6 one now does (`tools/claim_scope.py`).
 
 ## 5. One of udon's claims is true only because instances are finite
 
@@ -136,16 +136,25 @@ Applied to udon's checks (`specimens/u6-udon-checks-at-their-computed-scopes.als
 
 Each of those scopes also finds a counterexample to a nearby false claim (for instance "every top is a root" fails at 2), so none of them is too small to see anything.
 
-On the sentence in the chikara README, "equivalent … up to 6 of each thing and sequences of 3": if the lemma is right, it can drop the "up to". But for that particular check there is a shorter road: the generated rules and the hand-written facts are the same six formulas in a different order with different variable names. I compared them by eye. A lowering could normalize and compare the text, with no search.
+**What that table does and does not show.** I first presented it as "by the lemma, all six are proofs". The independent reader pointed out that all six have direct proofs from the rules: `OneNameEach` is rule (5) read aloud; `EveryTopIsAnElement` is "a complex node is an element or an attribute, and an attribute is held"; `UnderOneTop` is "at most one holder each, nothing inside itself, finitely many nodes, so following holders ends at exactly one top". Worse for my framing, that last sentence is a step in the lemma's own proof, so for `UnderOneTop` the lemma assumes what the check would show. So the six are theorems without the lemma, and the table shows only that the lemma's numbers are consistent with them. Where the lemma does work nothing else here does is on claims that are *not* obvious, such as the three I built to stress it (`specimens/u9`): "no two same-named attributes, neither above the other, under the same tops, neither directly inside a top" and its three-attribute cousin. For those, Alloy's answer at the computed scope is the answer.
+
+On the sentence in the chikara README, "equivalent … up to 6 of each thing and sequences of 3": it can drop the "up to", and not because of the lemma: the generated rules and the hand-written facts are the same six formulas in a different order with different variable names. I compared them by eye. A lowering could normalize and compare the text, with no search.
 
 **What the lemma rests on.**
 
-- A proof, in `10-the-pruning-lemma.md`, about a page. Mine; unread by anyone else.
+- A proof, in `10-the-pruning-lemma.md`, about a page. The independent reader re-derived each step and found no error in it. That is one reader, not a mechanized proof.
 - `tools/prune_check.py`: the construction carried out on every instance of up to five nodes with every choice of up to three named nodes (2,486,130 cases, twice), and on 20,000 random instances of up to 40 nodes (twice), checking each time that the pruned instance breaks no rule and that everything the lemma says is kept is kept. Three deliberately broken versions of the construction fail the same test. This is in my own representation of udon's tree, so it tests my construction against my reading of the rules.
-- `tools/fuzz_claims.py`: random claims of the covered form, checked by Alloy against the generated model at the lemma's scope and at two more. The tallies are in `README.md`; no disagreement in what had finished when I wrote this.
+- `tools/export_check.py`: Alloy asked whether it accepts the instances that test built, and their pruned versions, as instances of the generated model. It accepted every one and rejected the deliberately broken ones (tallies in `README.md`).
+- `tools/fuzz_claims.py`: random claims of the covered form, checked by Alloy at the lemma's scope and at two more. No disagreement, and this is the weakest of the three: the control arm, which generates claims the lemma does not cover, also showed no disagreement, so these random claims would not have noticed a wrong lemma.
 - Claims built by hand to need as many nodes as I could make them need (`specimens/u9-…`): they needed 4, 5 and 7 nodes where the lemma allows 7, 9 and 14. So the lemma's numbers look about twice what is needed.
 
 That slack matters. On udon's model, on a heavily loaded machine: scope 6 answers in under a second, scope 8 in 32 seconds, and scope 10 had not answered after ten minutes when I stopped it. The lemma's general number for a failure naming three nodes is 11. For `UnderOneTop` the count done for that claim in particular is 4. **The formula alone would have given a correct scope that the tool could not reach.**
+
+**Two places I was wrong beside the lemma, both found by the reader and rerun by me.**
+
+*Kinds.* I said "a check at that scope". `for 2` gives `Kind` two atoms, and `one sig RootKind extends Kind` takes one of them even when there is no root. So two elements with two different kinds do not fit in `for 2`, although they are two nodes (`specimens/u10-kind-scope.als`: no counterexample under `for 2`, one under `for 3` and under `for 2 but 3 Kind`). The scope the lemma gives is a number of nodes; the Alloy command needs `Kind` one higher. This is a fact about Alloy worth having on its own: **a `one sig` under a signature spends that signature's scope.**
+
+*An undecided question in the description.* `tree.model.kdl` carries the line `gap "whether nil, int, float and bool may be an element's children or only an attribute's"`. If you decide "only an attribute's", that is a rule about what may hold what, and the two smaller versions of the lemma stop applying (`specimens/u11-…`: "no nil exists" names one node; none at 2; one at 3). The version that keeps holders survives, by the reader's argument, which I checked. So that small decision about udon would move the computed scopes from 2k and 4k − 1 to 5k − 1.
 
 ## 7. Where pruning stops (`specimens/u3d-kind-chain.als`)
 
@@ -183,23 +192,25 @@ fact Forest {
   no Top.up
   all h : Held | h.top in h.up
 }
-check { all n : N | n in Top or (one t : Top | t in n.up) } for 1 Held, 3 Top
+check { all n : Held | one t : Top | t in n.up } for 1 Held, 3 Top
 ```
 
 The only rule that makes something exist goes from `Held` to `Top`, and a top needs nothing. No chain comes back, so the published theorem covers it, and the check above (no counterexample; with the chain rule removed, a counterexample at the same scope) is a proof *of the abstract statement*. Notice what happened to point 5: "a held thing has a top" is now a rule, written in. The finiteness that made it true has been assumed instead of derived. Whether that is honest depends on showing that udon's concrete tree always satisfies these five rules, which I checked at scope 5 (`u5c`) and argued in general, and that argument is the same size as the pruning lemma.
 
 ## 9. What I would take from this for Chikara
 
-- **The description already knows enough.** `alone="never"` is a rule that makes a holder exist; `holds … by=` is where two things can collide; `in-order` is a `seq`. From those, `scope_report.rb` says which route applies and what scope a failure naming k things needs. It cannot read a claim: counting what a claim's failure names, and seeing that it says only what pruning keeps, I did by hand. If Chikara also states the claims, in a form where the named things are visible, that part becomes mechanical too.
+- **The description already knows enough.** `alone="never"` is a rule that makes a holder exist; `holds … by=` is where two things can collide; `in-order` is a `seq`. From those, `scope_report.rb` says which route applies and what scope a failure naming k things needs. It cannot read a claim. `tools/claim_scope.py` does the claim's half for failures written in a fixed vocabulary (it gives 4, 4, 3, 1, 4, 4 for udon's six and refuses the two kinds of claim the lemma does not cover), but I transcribed the six failures into that vocabulary by hand. If Chikara also states the claims, in a form where the named things are visible, that transcription is its own output and the whole count is mechanical.
 - **Report the count for the claim, not only the formula.** See the end of point 6.
 - **Emit the weaker check of point 4 beside the real one.** It costs nothing, needs no lemma, and when it passes it is a proof by old mathematics.
+- **A `gap` can change the class too.** The description's own undecided questions are part of what the report should read: one of udon's five would change the scopes (point 6).
 - **A schema changes the class**, and the number becomes "how many states can a node be in". That is computable when the schema is, and worth designing for.
 - **Some claims will be true only by finiteness** (point 5). A language could say so: such a claim cannot be proved by instantiating rules, in Alloy or anywhere else, without an induction.
 - I did not find an order-relation alternative to `seq` worth recommending: under pruning `seq` costs nothing, and under the other routes it costs only for claims that mention a position.
 
 ## 10. What I would not lean on yet
 
-- The lemma, until someone else has read the proof. Everything in point 6 is conditional on it.
+- The lemma as a mechanically safe thing. One reader has re-derived it; the two errors found were both mine and both just outside it, where its number becomes a command and where its one model-specific step meets the model. A third such error is what I would expect to exist. (The truth of udon's six checks does not depend on it.)
+- The corrections in this version, which only I have read.
 - The recipe for "says only what pruning keeps" beyond the forms the fuzzer generates.
 - The schema account in point 7 past the one kind-chain run: the "number of states" bound is an argument.
 - The timings. One evening, a machine with a load average near 100.
@@ -207,10 +218,19 @@ The only rule that makes something exist goes from `Held` to `Top`, and a top ne
 
 ## 11. On "AAT related"
 
-I found no Alloy for AAT and nothing in `~/src/arch/asf` or `~/src/aat-v3` that I could see is shaped like a finite structure with rules, though I only listed those directories and searched for `.als`; I did not read them. I would rather ask what you had in mind than guess. The nearest thing I did look at is address theory, whose outline (read: the README and five rows of the outline, not the definitions) describes scopes joined by containment and other labeled edges, and resolution as a walk. The containment part of that is this same forest, so "the nearest enclosing scope that binds this name" is a claim of the kind point 6 covers, with one wrinkle I worked through on paper and did not build. Edges that are not containment (imports) are ordinary reachability, the expensive case of the first spike.
+I asked, and your answer came back through the main session: "I suppose wrt AAT I had in mind taking any of the ASF formal claims (probably starting with the first outline in segment order) and model it first (either Chikara or straight to Alloy)-- since that will be a working model for us with a lot more depth."
+
+I looked, and did not do it. What I read: the top of `01-aat-core/OUTLINE.md` through its fourth chapter's table, and the "Formal Expression" sections of `def-agent-environment`, `def-chronica` and `post-causal-structure`. Not the segments whole.
+
+What I think is there. The first chapter has a skeleton Alloy can say: an agent and an environment joined by a perception channel and an action channel; the chronica as one alternating sequence that only grows; "A can be a cause of B only if A precedes B". They are definitions and a postulate, so the checks would have to be written first ("an action cannot depend on a later observation"; "a later chronica extends an earlier one"). From the second chapter on, the outline's claims are about mutual information, an ODE, a sector condition, a Lyapunov argument. Alloy cannot state those, and a model would reach only what depends on what. So the first outline is modelable for about a chapter, and the depth you are after is mostly in the part Alloy cannot say. If that is wrong I would want to know, because it is a judgment from three formal sections and a table.
+
+How the scope question would look there (argued, nothing built): the chronica is a sequence that grows over time, so the sizes that matter are sequence length and number of steps. Those are the first spike's expensive dimensions, and this spike's lemma says nothing about them. The route to a proof would be the first spike's: state each claim one step at a time (true of the empty chronica; kept by appending one event). That is a different piece of work from this one. I would do it on purpose, starting from the seven segments read whole, and I told the main session so.
+
+The nearer neighbour of what I did build is address theory, whose outline (read: the README and five rows of the outline, not the definitions) describes scopes joined by containment and other labeled edges, and resolution as a walk. The containment part is this same forest, so "the nearest enclosing scope that binds this name" is a claim of the kind point 6 covers, with one wrinkle I worked through on paper and did not build. Edges that are not containment (imports) are ordinary reachability, the expensive case of the first spike.
 
 ## 12. Things beside the task
 
-- The first spike's corrected files (`02`, `DEBRIEF`) read consistently against its independent reader's report; I did not rerun its specimens, so I am a reader of the corrections and not a verifier of them. One addition for it: `seq` (point 2).
+- The first spike's corrected files (`02`, `DEBRIEF`) read consistently against its independent reader's report; I did not rerun its specimens, so I am a reader of the corrections and not a verifier of them. One addition for it, `seq` (point 2), which the main session has since added there.
+- The agent running the third spike measured that a dozen Alloy processes with default Java settings slow each other about tenfold, and that `-XX:+UseSerialGC -XX:ActiveProcessorCount=2` on the java command removes it. My timings were taken under that load.
 - `alloy exec -c NAME` runs one named command; a command is named `NAME : check …`, not `check NAME : …` (I had it wrong and Alloy's message was unhelpful).
 - `aspectus` had no anomalies in my use.

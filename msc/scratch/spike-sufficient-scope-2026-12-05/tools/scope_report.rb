@@ -73,7 +73,8 @@ else
 end
 keyed = m.kinds.flat_map { |k| k.holds.select { |r| r[:by] }.map { |r| "#{k.name}.#{r[:field]} by #{r[:by]}" } }
 puts "   Keyed holdings (#{keyed.join('; ')}): two things with one key can arrive under one holder; meeting points and step nodes are kept to prevent it." unless keyed.empty?
-puts "   This notation cannot state a rule tying what a thing holds to what its holder holds, so nothing else is in the way."
+puts "   This notation has no word for a rule tying what a thing is to what holds it, beyond which kinds a holding lists."
+m.gaps.each { |g| puts "   BUT an undecided question in the description may become such a rule; read it before relying on the numbers below: #{g}" if g =~ /may be|only|whether/ }
 puts
 puts "3. Sufficient scope for a claim whose failure names k things and says only what pruning keeps"
 puts "   (signature, top or not, above/under, same key, same field value, equality; with holders: also 'directly inside' for a named thing)"
@@ -87,4 +88,5 @@ ks.each do |k|
   puts format("   %3d   %-19s  %-13s  %-52s  %s", k, a, b, c, "things - 1, or any fixed length")
 end
 puts "   (things between two kept things, per re-hung link: #{between}; for the light column: #{worst - 1})"
+puts "   Declared types with a constant (#{m.constants.map { |c, of, _| "#{of}: #{c}" }.join(', ')}): the constant takes one atom of that type's scope, so give the type one more than the things." unless m.constants.empty?
 puts "   Names/keys: at most one per kept keyed thing. Value types (int, bool): held whole; a check proves nothing about other widths."
