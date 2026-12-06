@@ -12,3 +12,9 @@ python3 scripts/b_shrink_table.py > runs/b-shrink-summary.txt
 python3 scripts/d_report.py > runs/d-report.txt
 wc -l runs/*.txt
 gzip -9 -k -f runs/b-table.jsonl runs/d-table.jsonl
+python3 scripts/a4f_altered.py > /dev/null
+python3 scripts/a4f_authored.py > runs/a4f-authored.txt
+python3 scripts/a4f_refmut_test.py > runs/a4f-refmut-test.txt
+python3 scripts/e_llm_scores.py > /dev/null
+python3 scripts/d_report.py > runs/d-report.txt
+gzip -9 -k -f runs/b-table.jsonl runs/d-table.jsonl

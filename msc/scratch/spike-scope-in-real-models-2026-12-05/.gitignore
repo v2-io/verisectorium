@@ -6,3 +6,4 @@ runs/d-table.jsonl
 *.pdf
 scripts/classes/
 scripts/classes2/
+__pycache__/

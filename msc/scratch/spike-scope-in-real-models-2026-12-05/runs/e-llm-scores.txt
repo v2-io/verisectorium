@@ -1,0 +1,37 @@
+score reports: 63; (language model, run, reference model) entries: 1827
+entries whose final attempt parses and that have both directions scored: 1462
+largest scope scored, over entries: {1: 54, 2: 53, 3: 59, 5: 1130, 6: 112, 7: 54}
+smallest scope at which a difference from the reference is reported (either direction):
+   scope 1:   135   cumulative 0.6995
+   scope 2:    36   cumulative 0.8860
+   scope 3:    14   cumulative 0.9585
+   scope 4:     2   cumulative 0.9689
+   scope 5:     5   cumulative 0.9948
+   scope 6:     1   cumulative 1.0000
+   no difference at any scored scope: 1269
+entries with a difference at some scope and none at a larger scored scope (non-monotone): 4
+entries whose first difference is above scope 1, by reference model:
+   Avenant: first difference at scope 2: 2 entries
+   FieldComplex-static: first difference at scope 2: 4 entries
+   FieldComplex-static: first difference at scope 3: 1 entries
+   addr: first difference at scope 2: 7 entries
+   all_isas: first difference at scope 2: 1 entries
+   all_isas: first difference at scope 3: 3 entries
+   alloy4fun_SPL_1_2_3_4: first difference at scope 2: 4 entries
+   ctree: first difference at scope 2: 9 entries
+   ctree: first difference at scope 3: 1 entries
+   ctree: first difference at scope 6: 1 entries
+   ex_FileSystem: first difference at scope 3: 1 entries
+   ex_Host: first difference at scope 2: 1 entries
+   file_system: first difference at scope 2: 1 entries
+   fullTree: first difference at scope 3: 1 entries
+   hc4: first difference at scope 2: 1 entries
+   hc4: first difference at scope 3: 2 entries
+   modelling systems chap2 - alarm v0.1.0: first difference at scope 5: 5 entries
+   niveaux_franchises: first difference at scope 2: 3 entries
+   no_transitivity_redundancy: first difference at scope 3: 2 entries
+   no_transitivity_redundancy: first difference at scope 4: 1 entries
+   phones_c: first difference at scope 2: 2 entries
+   sets1: first difference at scope 2: 1 entries
+   sets1: first difference at scope 3: 3 entries
+   sets1: first difference at scope 4: 1 entries

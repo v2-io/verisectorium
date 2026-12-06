@@ -7,6 +7,14 @@
 // (-n is "forbid overflow"; observed 2026-12-05 with Alloy 6.2.0.) With 6-bit integers neither scope has a
 // counterexample. With the default 4 bits, wrap-around gives one at 4 nodes (16 edges wraps to 0), and the
 // forbid-overflow option gives one already at 3 nodes: an instance with 8 edges, where #adj overflows.
+//
+// Narrowed by the independent reader (de-novo-feedback-1.md, finding 7) and re-run by me: the `iff` is not needed.
+// At 3 nodes with -n,
+//     check s_imp_o3 { s implies o }        SAT    (default: UNSAT)
+//     check o_imp_s3 { o implies s }        UNSAT  (default: UNSAT)
+//     run   s_and_noto { s and not o }      UNSAT  (default: UNSAT)
+//     run   both_false_8 { not s and not o and #adj = 8 }   UNSAT (default: SAT)
+// so under -n a check reports a counterexample that the run of its own negation says does not exist.
 sig Node { adj : set Node }
 pred s { #(adj - ~adj) = #adj }
 pred o { no adj & ~adj }
@@ -14,3 +22,7 @@ check c3 { s iff o } for 3
 check c4 { s iff o } for 4
 check c3w { s iff o } for 3 but 6 Int
 check c4w { s iff o } for 4 but 6 Int
+check s_imp_o3 { s implies o } for 3
+check o_imp_s3 { o implies s } for 3
+run   s_and_noto { s and not o } for 3
+run   both_false_8 { not s and not o and #adj = 8 } for 3

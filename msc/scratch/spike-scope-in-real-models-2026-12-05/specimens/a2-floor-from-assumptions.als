@@ -22,7 +22,8 @@ check assumed3 { assumed implies (stu iff ref) } for 3
 check assumed4 { assumed implies (stu iff ref) } for 4
 check assumed_4Track_1Signal { assumed implies (stu iff ref) } for 4 Track, 1 Signal
 check assumed_4Track_0Signal { assumed implies (stu iff ref) } for 4 Track, 0 Signal
-// the floor that involves no student: the smallest scope at which the reference can fail under the assumptions
+// a number that involves no student: the smallest scope at which the reference can fail under the assumptions
+// (satisfiable already at 2, so this exercise's m_true is 2; the student's answer above needs 4)
 run refCanFail2 { assumed and not ref } for 2
 run refCanFail3 { assumed and not ref } for 3
 run refCanFail4 { assumed and not ref } for 4

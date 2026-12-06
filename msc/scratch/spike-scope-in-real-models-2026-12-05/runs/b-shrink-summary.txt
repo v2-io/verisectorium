@@ -1,7 +1,44 @@
+Largest "other" scope after shrinking, all shrunk checks: 0: 24, 1: 8, 2: 19, 3: 16, 4: 5, 5: 2, 6: 4
 
-Largest "other" scope after shrinking: 0: 24, 1: 8, 2: 19, 3: 16, 4: 5, 5: 2, 6: 4
+The same leaving out checks written with overall scope 0 and eventualities: 0: 2, 1: 5, 2: 18, 3: 16, 4: 5, 5: 2, 6: 4
 
-Largest "time" scope after shrinking (- = the check names no time signature): 0: 4, 1: 7, 2: 11, 4: 5, 5: 11, 6: 2, 7: 3, 8: 1, 9: 2, 13: 1, -: 31
+Largest "time" scope after shrinking (- = the check names no time signature), all shrunk checks: 0: 4, 1: 7, 2: 11, 4: 5, 5: 11, 6: 2, 7: 3, 8: 1, 9: 2, 13: 1, -: 31
 
-Largest scope number of either kind after shrinking: 0: 2, 1: 8, 2: 25, 3: 9, 4: 9, 5: 13, 6: 5, 7: 3, 8: 1, 9: 2, 13: 1
+The same leaving out eventualities: 0: 3, 1: 4, 2: 11, 4: 5, 5: 11, 6: 2, 7: 3, 8: 1, 9: 2, 13: 1, -: 31
+
+## By model family
+
+| family | files | failing checks | largest time scope any non-eventuality check still needs | largest other scope |
+|---|---|---|---|---|
+| textbookSnapshotIsolation | 1 | 1 | 13 | 3 |
+| elevator product line | 1 | 17 | 9 | - |
+| view-backing | 1 | 1 | 8 | 6 |
+| hotel locking | 11 | 13 | 7 | 4 |
+| PTCRIS synchronisation | 5 | 10 | 2 | 5 |
+| railway | 1 | 1 | 2 | 4 |
+| stable-orient-ring | 1 | 1 | 2 | 3 |
+| chord | 1 | 3 | 1 | 2 |
+| chordbugmodel | 1 | 1 | 1 | 2 |
+| ARepair faulty models | 4 | 4 | - | 3 |
+| OLAPUsagePrefs | 1 | 1 | - | 2 |
+| address book | 5 | 6 | - | 4 |
+| birthday | 1 | 1 | - | 2 |
+| closure | 1 | 1 | - | 0 |
+| file_system | 1 | 1 | - | 2 |
+| filesystem | 1 | 1 | - | 0 |
+| firewire | 1 | 1 | - | - |
+| fm2cfs | 1 | 2 | - | 1 |
+| mesh subdivision | 1 | 3 | 0 | 6 |
+| origin-tracking | 1 | 1 | - | 5 |
+| paragraph-numbering | 1 | 1 | - | 2 |
+| philosophers | 1 | 1 | - | 2 |
+| redblacktree | 1 | 1 | - | 3 |
+| ring election | 2 | 2 | - | - |
+| sets1 | 1 | 1 | - | 2 |
+| span_tree | 1 | 1 | - | - |
+| syllogism | 1 | 1 | - | 1 |
+
+Families with a failing non-eventuality check that names a time or state signature: 10; of those, needing 4 or more of it: 4; needing 3 or fewer: 6.
+
+Families in all: 27; largest other scope 3 or less in 16 of the 23 that have a check not written at overall 0.
 80 rows

@@ -1,5 +1,7 @@
 # My account of what I see, written before reading the first spike
 
+*Left as written, as a record of what I thought before reading the first spike. Two things in it did not survive the independent read of this spike: calling max(m_true, m_false) a "floor" (it is not a lower bound), and saying the rest is "owned by the error" (part of it belongs to the reference). The README's finding 3 is the corrected account.*
+
 *Written 2026-12-05 about 18:00, with phase A (scopes 0 to 6) finished for 17 of the 19 static Alloy4Fun challenges and nothing yet from the temporal challenges, the expert models or the mutants. I have not opened anything in `../spike-small-scope-2026-12-04/` except the brief and the literature report. Numbers here are interim and are superseded by the README; the account is what this file is for.*
 
 ## What I am primed by

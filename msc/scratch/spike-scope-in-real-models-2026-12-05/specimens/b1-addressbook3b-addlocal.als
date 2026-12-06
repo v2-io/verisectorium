@@ -17,6 +17,8 @@
 //     check addLocal for 8 but 2 Book   UNSAT
 //     check addLocal for 2 but 3 Book   UNSAT
 //     check addLocal for 1 but 3 Book   UNSAT
+// The unmodified file (primes intact) under Alloy 5.1.0 gives the same for the first two: `for 3 but 2 Book`
+// unsatisfiable, `for 3 but 3 Book` an instance.
 // ------------------------------------------------------------------------------------------------------------
 module tour/addressBook3b ----- Page 26
 

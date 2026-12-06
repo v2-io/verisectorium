@@ -1,0 +1,28 @@
+rows whose code differs from the exercise outside predicate and function bodies:
+
+  Trash LTL                  0 of  2407   (0 of them among rows with a counterexample)
+  Train Station v1           8 of   696   (7 of them among rows with a counterexample)
+  CV v1                      0 of   613   (0 of them among rows with a counterexample)
+  Courses v2                 4 of  3208   (1 of them among rows with a counterexample)
+  Trash RL                  14 of   949   (11 of them among rows with a counterexample)
+  Courses v1                49 of  6251   (27 of them among rows with a counterexample)
+  Train Station v2           2 of  3734   (2 of them among rows with a counterexample)
+  CV v2                      0 of   210   (0 of them among rows with a counterexample)
+  Classroom FOL              2 of  2098   (1 of them among rows with a counterexample)
+  Production line v3         3 of  1624   (1 of them among rows with a counterexample)
+  Production line v2        12 of  2665   (8 of them among rows with a counterexample)
+  Train Station v3          63 of  3318   (40 of them among rows with a counterexample)
+  Social network v1         59 of  7999   (45 of them among rows with a counterexample)
+  Production line v4       164 of  5347   (98 of them among rows with a counterexample)
+  Graphs                    10 of  1241   (4 of them among rows with a counterexample)
+  Courses v3               199 of  7951   (111 of them among rows with a counterexample)
+  Production line v1        31 of   569   (20 of them among rows with a counterexample)
+  Trash FOL                  3 of   803   (2 of them among rows with a counterexample)
+  Social network v2        189 of  8273   (116 of them among rows with a counterexample)
+  Classroom RL               2 of  1957   (1 of them among rows with a counterexample)
+  LTS                        6 of  1101   (4 of them among rows with a counterexample)
+  total                    820 of 63014   (499)
+
+static sets, smallest scope with a counterexample, rows that keep the exercise's declarations: {0: 1483, 1: 25149, 2: 15460, 3: 3376, 4: 127}
+the same for rows that changed them: {0: 18, 1: 209, 2: 191, 3: 66, 4: 8}
+escapes (accepted, counterexample found) among rows that changed them: [('Courses v1', 'inv5', 3)]

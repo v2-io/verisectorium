@@ -53,3 +53,11 @@ Prediction H1, to be scored: at least 80% of distinct wrong predicates have minN
 - Three "escapes" in the experts' own models turned out, on reading, to be three different things (README finding 6). I had been about to count them all as one.
 
 **Sources, for a re-run.** Alloy4Fun: https://zenodo.org/records/17390557 (21 JSON files, about 390 MB). Expert models: the repositories and commits listed in `get-expert-models.sh` of https://github.com/WatForm/portus-evaluation (which I read and re-implemented without its `git config --global` line), fetched at those commits; Zave's Chord model from her site (it does not parse under 6.2 after my rewrite and is unused). https://github.com/WatForm/catalyst `model-sets/` (the book models and WatForm's); https://github.com/WatForm/watform-models; https://github.com/kaiyuanw/ARepair `experiments/`. Also cloned and not used: ICEBAR, WatForm's alloy-llm-benchmark (7,427 Alloy files written by language models against reference models; a ready population of machine-written models that I did not get to).
+
+**19:25 to 20:05. The independent read, and after.**
+
+- 19:25: committed the first full version (`c1a6758`) and launched a fresh agent with the two-sentence brief the spike's own brief prescribes. While it read I added nothing to the audited documents and did three things on the side: tested my lower-bound claim on every row (one violation, which led to the 820 altered rows); tested the edge sign on the mutants; ran the address-book model under Alloy 5.1; and parsed the language-model benchmark's score reports.
+- 19:36: its report arrived (`de-novo-feedback-1.md`). Eight findings, all accepted. The largest: my time percentage counted one model thirteen times; my "floor" was not a floor; six of 37 escapes were not escapes; "probably one short" contradicted its own table; two late-caught mutants were artifacts of sampling and of a scoring rule.
+- 19:37 to 19:48: ran the 3,309 mutant requests the sample had not reached and the 316 unmutated checks at lowered scopes, and rewrote the scoring per shift.
+- 19:38: the strengthening attempt on the floor claim: 1,156 reference-mutant sweeps in 98 seconds. It failed (README finding 3; `notes/05`).
+- Rewrote README and DEBRIEF, revised `notes/03` and `notes/04`, wrote `notes/05`.

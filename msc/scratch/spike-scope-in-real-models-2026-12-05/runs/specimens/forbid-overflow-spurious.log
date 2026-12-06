@@ -7,4 +7,10 @@ WARNING: Restricted methods will be blocked in a future release unless native ac
 01. check c4                       0    1/1     SAT
 02. check c3w                      0       UNSAT
 03. check c4w                      0       UNSAT
+04. check s_imp_o3                 0       UNSAT
+05. check o_imp_s3                 0       UNSAT
+06. run   s_and_noto               0       UNSAT
+07. run   both_false_8             0    1/1     SAT
 c last restart ## conflicts  :  631 20 
+c last restart ## conflicts  :  5 17 
+c last restart ## conflicts  :  1 24 

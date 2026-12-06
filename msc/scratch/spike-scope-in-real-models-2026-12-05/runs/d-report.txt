@@ -1,41 +1,53 @@
-pairs (mutant, check): 4200  of which the mutant does not compile: 320
-compiling mutants: 1900  from 114 files
-per (mutant, check) pair, smallest shift at which the check fails:
-   d = -3                                                            185
-   d = -2                                                            102
-   d = -1                                                            139
-   d = +0                                                            78
-   d = +1                                                            18
-   d = +2                                                            3
-   never within -3..+2                                               2700
-   never, and the mutant has no instance at the authored scope       400
-   unknown (timeout)                                                 12
-   (check fails on the unmutated model when raised: not scored)      243
-   of 525 pairs killed somewhere in the window, 21 (4.000%) are killed only above the authored scope
-per mutant, taking its most sensitive check:
-   d = +0                                             64
-   d = +1                                             13
-   d = +2                                             3
-   d = -1                                             121
-   d = -2                                             98
-   d = -3                                             157
-   never within -3..+2                                1255
-   never; no instance at the authored scope           113
-   unknown (timeout)                                  11
+pairs (mutant, check) with results: 7509  of which the mutant does not compile: 570
+compiling mutants: 2482  from 114 files;  with every one of their checks run: 2455
+all compiling mutants (smallest shift over the checks that were run):
+   caught at -3                                                 228
+   caught at -2                                                 168
+   caught at -1                                                 218
+   caught only at the authored scope                            120
+   first caught at +1                                           17
+   first caught at +2                                           7
+   not caught from -3 to +2 (the mutant has instances)          1540
+   not caught; no instance at the authored scope                167
+   unknown (time limit)                                         17
+   caught somewhere: 758; only above the authored scope: 24 (3.17%)
+only mutants with every check run:
+   caught at -3                                                 227
+   caught at -2                                                 168
+   caught at -1                                                 218
+   caught only at the authored scope                            120
+   first caught at +1                                           17
+   first caught at +2                                           7
+   not caught from -3 to +2 (the mutant has instances)          1531
+   not caught; no instance at the authored scope                167
+   unknown (time limit)                                         0
+   caught somewhere: 757; only above the authored scope: 24 (3.17%)
 mutants first caught above the authored scope:
-   wf-watform-models/2020-bandali-thesis/landing-gear/alloy/ref1.als line 339: '=' -> '!=' | (s.gears = EXTENDING or s.gears = RETRACTING) implies s.doors = OPEN | Check check$1 for 3 | d = +1
-   wf-watform-models/2020-bandali-thesis/landing-gear/alloy/ref1.als line 175: '=' -> '!=' | s".open_doors_electro_valve = False | Check R32 for 3 | d = +1
-   wf-catalyst/model-sets/2021-05-06-10-28-11-watform/ehealth.als line 59: '=' -> '!=' | s".prescriptions = s.prescriptions | Check properties for 3 | d = +2
-   wf-watform-models/2020-bandali-thesis/ehealth/alloy/ehealth_ctlfc.als line 70: 'lone' -> 'some' | in_medication2: lone Medication | Check safety_properties for 3 | d = +1
-   wf-watform-models/2020-bandali-thesis/ehealth/alloy/ehealth.als line 162: '=' -> '!=' | s".prescriptions = s.prescriptions - s.in_patient->s.in_medication1 | Check properties for 3 | d = +2
-   wf-watform-models/2020-bandali-thesis/ehealth/alloy/ehealth.als line 132: '=' -> '!=' | s".interactions = s.interactions | Check properties for 3 | d = +1
-   wf-watform-models/2020-bandali-thesis/landing-gear/alloy/ref2.als line 215: '=' -> '!=' | s".close_doors_electro_valve = s.close_doors_electro_valve | Check R41 for 3 | d = +2
-   expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter6/ringElection2.als line 15: 'in' -> '!in' | all p: Process | Process in p.^succ | Check AtMostOneElected for 3 Process, 7 Time | d = +1
-   wf-catalyst/model-sets/2021-05-06-10-28-11-watform/ehealth.als line 176: 'in' -> '=' | m1->m2 in s.interactions iff m2->m1 in s.interactions | Check properties for 3 | d = +1
-   expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/appendixE/p306-hotel.als line 44: '=' -> '!=' | or c.fst = k and key.t" = key.t ++ r->c.snd | Check NoIntruder for 3 but 6 Time, 1 Room, 2 Guest | d = +1
-   wf-watform-models/2020-bandali-thesis/ehealth/alloy/ehealth.als line 197: 'in' -> '=' | m1->m2 in s.interactions iff m2->m1 in s.interactions | Check properties for 3 | d = +1
-   expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/FM2CF/fm2cfs.als line 37: '=' -> '!=' | all c1 : Class1, c2 : Class2, n : String | (n = c1.name && n = c2.name) => | Check R_2_good for exactly 0 Class1, exactly 0 Class2, exactly 5 Feature, exactly 10 String | d = +1
-   wf-catalyst/model-sets/2021-05-06-10-28-11-watform/ehealth.als line 90: '=' -> '!=' | s".interactions = s.interactions + { s.in_medication1->s.in_medication2 + | Check properties for 3 | d = +1
-   expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/FM2CF/fm2cfs.als line 38: 'some' -> 'no' | (some f : Feature | f in Mandatory && n = f.name) | Check R_2_good for exactly 0 Class1, exactly 0 Class2, exactly 5 Feature, exactly 10 String | d = +1
-   wf-catalyst/model-sets/2021-05-06-10-28-11-watform/ehealth_ctl.als line 182: 'in' -> '=' | m2->m1 in s.interactions}]] | Check safety_properties for 3 | d = +1
-   wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/ringElection1.als line 15: 'in' -> '!in' | all p: Process | Process in p.^succ | Check AtMostOneElected for 3 Process, 7 Time | d = +1
+   [all checks run] expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/FM2CF/fm2cfs.als line 37: '=' -> '!=' | all c1 : Class1, c2 : Class2, n : String | (n = c1.name && n = c2.name | Check R_2_good for exactly 0 Class1, exactly 0 Class2, exactly 5 Feature, exactly 10 String | d = +1
+   [all checks run] expert/7z32luflamhdcixvt6nwznnud4oi6dbr-MSV/Systems/FM2CF/fm2cfs.als line 38: 'some' -> 'no' | (some f : Feature | f in Mandatory && n = f.name) | Check R_2_good for exactly 0 Class1, exactly 0 Class2, exactly 5 Feature, exactly 10 String | d = +1
+   [all checks run] expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/algorithms/mutex/dijkstra-2-process.als line 79: '~' -> '' | mu.~(s".holds)= mu.~(s.holds) | Check DijkstraPreventsDeadlocks for 5 State, 5 Process, 4 Mutex expect 0 | d = +2
+   [all checks run] expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter2/addressBook3c.als line 34: 'some' -> 'lone' | some n: Name, t: Target | | Check addLocal for 3 but 2 Book | d = +1
+   [all checks run] expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter2/addressBook3c.als line 20: 'some' -> 'lone' | t in Addr or some lookup [b, Name&t] | Check addLocal for 3 but 2 Book | d = +1
+   [all checks run] expert/gumxtrzzbkrtwi7jtwyu7eibi3fwhgmf-models/software-abstractions-book/chapter2/addressBook3d.als line 15: 'in' -> '=' | no n: Name | n in n.^addr | Check lookupYields for 3 but 4 Book | d = +1
+   [all checks run] wf-catalyst/model-sets/2021-05-06-10-28-11-watform/ehealth.als line 128: '=' -> '!=' | s".prescriptions = s.prescriptions | Check properties for 3 | d = +2
+   [all checks run] wf-catalyst/model-sets/2021-05-06-10-28-11-watform/ehealth.als line 59: '=' -> '!=' | s".prescriptions = s.prescriptions | Check properties for 3 | d = +2
+   [all checks run] wf-catalyst/model-sets/2021-05-06-10-28-11-watform/ehealth.als line 176: 'in' -> '=' | m1->m2 in s.interactions iff m2->m1 in s.interactions | Check properties for 3 | d = +1
+   [all checks run] wf-catalyst/model-sets/2021-05-06-10-28-11-watform/ehealth.als line 90: '=' -> '!=' | s".interactions = s.interactions + { s.in_medication1->s.in_medication | Check properties for 3 | d = +1
+   [all checks run] wf-catalyst/model-sets/2021-05-06-10-28-11-watform/ehealth_ctl.als line 182: 'in' -> '=' | m2->m1 in s.interactions}]] | Check safety_properties for 3 | d = +1
+   [all checks run] wf-catalyst/model-sets/2021-05-06-10-28-11-watform/ehealth_ctl.als line 87: '=' -> 'in' | s".interactions = s.interactions | Check safety_properties for 3 | d = +2
+   [all checks run] wf-catalyst/model-sets/2021-05-06-10-28-11-watform/ehealth_ctl.als line 23: 'lone' -> 'some' | in_medication2: lone Medication | Check safety_properties for 3 | d = +1
+   [all checks run] wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/addressBook3c.als line 32: '-' -> '&' | all b: Book-last | | Check addLocal for 3 but 2 Book | d = +1
+   [all checks run] wf-catalyst/model-sets/2021-05-25-13-24-28-jackson/ringElection1.als line 15: 'in' -> '!in' | all p: Process | Process in p.^succ | Check AtMostOneElected for 3 Process, 7 Time | d = +1
+   [all checks run] wf-watform-models/2020-bandali-thesis/ehealth/alloy/ehealth.als line 132: '=' -> '!=' | s".interactions = s.interactions | Check properties for 3 | d = +1
+   [all checks run] wf-watform-models/2020-bandali-thesis/ehealth/alloy/ehealth.als line 162: '=' -> '!=' | s".prescriptions = s.prescriptions - s.in_patient->s.in_medication1 | Check properties for 3 | d = +2
+   [all checks run] wf-watform-models/2020-bandali-thesis/ehealth/alloy/ehealth.als line 197: 'in' -> '=' | m1->m2 in s.interactions iff m2->m1 in s.interactions | Check properties for 3 | d = +1
+   [all checks run] wf-watform-models/2020-bandali-thesis/ehealth/alloy/ehealth_ctlfc.als line 70: 'lone' -> 'some' | in_medication2: lone Medication | Check safety_properties for 3 | d = +1
+   [all checks run] wf-watform-models/2020-bandali-thesis/ehealth/alloy/ehealth_ctlfc.als line 179: 'no' -> 'some' | no s.prescriptions | Check safety_properties for 3 | d = +2
+   [all checks run] wf-watform-models/2020-bandali-thesis/landing-gear/alloy/ref1.als line 339: '=' -> '!=' | (s.gears = EXTENDING or s.gears = RETRACTING) implies s.doors = OPEN | Check check$1 for 3 | d = +1
+   [all checks run] wf-watform-models/2020-bandali-thesis/landing-gear/alloy/ref1.als line 175: '=' -> '!=' | s".open_doors_electro_valve = False | Check R32 for 3 | d = +1
+   [all checks run] wf-watform-models/2020-bandali-thesis/landing-gear/alloy/ref2.als line 215: '=' -> '!=' | s".close_doors_electro_valve = s.close_doors_electro_valve | Check R41 for 3 | d = +2
+   [all checks run] wf-watform-models/2020-bandali-thesis/landing-gear/alloy/ref2.als line 479: '=' -> '!=' | (s.handle = DOWN) implies { | Check R21 for 3 | d = +1
+by file name: {'fm2cfs.als': 2, 'dijkstra-2-process.als': 1, 'addressBook3c.als': 3, 'addressBook3d.als': 1, 'ehealth.als': 7, 'ehealth_ctl.als': 3, 'ringElection1.als': 1, 'ehealth_ctlfc.als': 2, 'ref1.als': 2, 'ref2.als': 2}
+checks that caught at least one mutant: 237
+   with a mutant caught only at the authored scope: 71, of which have a late-caught mutant: 11
+   without one: 166, of which have a late-caught mutant: 11
