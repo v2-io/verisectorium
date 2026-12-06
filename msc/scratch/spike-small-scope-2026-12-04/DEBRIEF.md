@@ -124,13 +124,133 @@ How to read it. `closureForm` says "nothing reachable from zero has the lowest b
 
 | what the size comes from | growth | measured | file |
 |---|---|---|---|
-| atoms written into the claim, including those hidden in joins | linear, but doubling per line once a definition is reused | 5 for `r.r.r.r in r`; with `fun r2 { r.r }`, `fun r4 { r2.r2 }`, `fun r8 { r4.r4 }`: none at 8, one at 9; a fourth line, one at 17 | `s1`, reader's `d1` |
-| each atom needing several of the next signature | product of the fan-outs | 1, 2, 4, 8 | `s4` |
+| atoms written into the claim, including those hidden in joins | linear, but doubling per line once a definition is reused | 5; then 9 and 17 | `s1`, reader's `d1` |
+| each atom needing several of the next signature | product of the fan-outs | 1, 2, 4, 8 | `s4` (shown in point 2) |
 | a successor rule within one signature | 2^k | 8, 16, 32 | `s5b`, `s5c` |
 | that, stacked | a tower | 1, 2, 4, 16; a fifth level would need 65,536 | `s6` |
 | one-to-one but not onto | no finite instance | unsatisfiable at 1, 4, 8, 12 | `s7` |
 
-The last row, `specimens/s7-no-finite-instance.als`: `sig N { f: one N }` with "no two atoms share an `f`" and "some atom is nobody's `f`". Only an infinite set can do that, so there is no instance at any scope and everything passes. Its companion claim, "one-to-one implies onto", is true of every finite world and false of the natural numbers; Alloy answers the finite question correctly, and whether that was the question meant is the modeler's to say.
+### Row 1: atoms written into the claim
+
+`specimens/s1-join-depth.als`:
+
+```alloy
+sig N { r: set N }
+pred acyclic { no iden & ^r }
+assert folded   { r.r.r.r in r }
+assert unfolded { acyclic implies r.r.r.r in r }
+```
+
+| command | result |
+|---|---|
+| `check folded for 1` | UNSAT |
+| `check folded for 2` | SAT |
+| `check unfolded for 4` | UNSAT |
+| `check unfolded for 5` | SAT |
+
+How to read it. `r.r.r.r` relates `a` to `e` when there are `b`, `c`, `d` with `a r b r c r d r e`: three hidden atoms and two shown, five in all. But nothing says the five are different atoms. With two atoms pointing at each other, four steps from `a` come back to `a`, and `a -> a` is not in `r`: a counterexample with two atoms. Only when cycles are ruled out (`acyclic implies …`) must all five be distinct. A `pred` is a named condition that holds only where it is used, unlike a `fact`; `acyclic implies X` is how to assume it for one claim.
+
+`de-novo-1/specimens/d1-doubling.als` (the reader's):
+
+```alloy
+sig N { r: set N }
+fun r2:  N->N { r.r }
+fun r4:  N->N { r2.r2 }
+fun r8:  N->N { r4.r4 }
+fun r16: N->N { r8.r8 }
+pred acyclic { no iden & ^r }
+assert a8  { acyclic implies r8 in r }
+assert a16 { acyclic implies r16 in r }
+```
+
+| command | result |
+|---|---|
+| `check a8 for 8` | UNSAT |
+| `check a8 for 9` | SAT |
+| `check a16 for 17` | SAT (three seconds) |
+| `check a16 for 16` | stopped after 30 minutes with no answer |
+
+How to read it. A `fun` is a named expression, expanded wherever it is used. Each line joins the previous one with itself, so each line doubles the path: eight steps need nine distinct atoms, sixteen need seventeen. The claim is one short line and the hidden atoms are in the definitions. The last row is also the cost point: finding the seventeen-atom chain was quick, and establishing that sixteen atoms cannot do it was out of reach.
+
+### Row 3: a successor rule within one signature
+
+`specimens/s5b-counter-reachable.als`:
+
+```alloy
+open util/ordering[Bit]
+sig Bit {}
+sig Num { bits: set Bit, nxt: lone Num }
+pred succ[n, m: Num] {
+  some b: Bit - n.bits {
+    no (Bit - n.bits) & prevs[b]
+    m.bits = (n.bits & nexts[b]) + b
+  }
+}
+one sig Zero extends Num {}
+fact { no Zero.bits }
+fact Steps     { all n: Num | all m: n.nxt | succ[n, m] }
+fact Reachable { Num in Zero.*nxt }
+assert NeverFull { no n: Num | n.bits = Bit }
+```
+
+| command | result |
+|---|---|
+| `run {} for exactly 3 Bit, 1 Num` | SAT (just zero) |
+| `run { #Num = 5 } for exactly 3 Bit, 5 Num` | SAT (zero to four) |
+| `check NeverFull for exactly 3 Bit, 7 Num` | UNSAT |
+| `check NeverFull for exactly 3 Bit, 8 Num` | SAT |
+| the same for 4 bits at 15, 16 | UNSAT, SAT |
+| the same for 5 bits at 31, 32 | UNSAT, SAT (twelve minutes) |
+
+How to read it. A number is an atom carrying a set of bit-atoms: the bits that are on. `open util/ordering[Bit]` puts the bits in a line and gives `prevs[b]` (all bits before `b`) and `nexts[b]` (all after). `succ[n, m]` is binary add-one: pick a bit `b` that is off in `n` (`Bit - n.bits`), with no off bit before it (so `b` is the lowest zero), and `m` has `b` on, everything above `b` as in `n`, and everything below `b` off. `Steps` says `nxt` may only point at the successor. `Reachable` says every number is reached from `Zero` by following `nxt` zero or more times (`*nxt`). So an instance is a run of the count starting at zero, of any length. The claim "no number has every bit on" fails only in an instance that counts all the way up, and two numbers with the same bits cannot both be on that run, so it takes 2^k distinct atoms. The text for five bits is the same as for three; only the scope of `Bit` changed.
+
+### Row 4: the same, stacked
+
+`specimens/s6-tower.als`, in outline (the file has the ordering and successor of each level written out):
+
+```alloy
+one sig Z {}                          -- level 0: one atom
+sig L1 { m1: set Z }                  -- each L1 atom is a set of level-0 atoms
+sig L2 { m2: set L1 }                 -- each L2 atom is a set of L1 atoms
+sig L3 { m3: set L2, nxt: lone L3 }
+
+fact full1  { some x: L1 | no x.m1 }
+fact full1b { all x: L1 | x.m1 != Z  implies some y: L1 | succ1[x, y] }
+fact full2  { some x: L2 | no x.m2 }
+fact full2b { all x: L2 | x.m2 != L1 implies some y: L2 | succ2[x, y] }
+fact top    { some z: L3 | no z.m3 and L3 in z.*nxt }
+fact topb   { all x: L3 | all y: x.nxt | succ3[x, y] }
+
+assert L3neverFull { no x: L3 | x.m3 = L2 }
+```
+
+| command | result |
+|---|---|
+| `run {} for 1 L1, 4 L2, 4 L3` | UNSAT (level 1 needs 2) |
+| `run {} for 2 L1, 3 L2, 4 L3` | UNSAT (level 2 needs 4) |
+| `run {} for 2 L1, 4 L2, 1 L3` | SAT |
+| `check L3neverFull for 2 L1, 4 L2, 15 L3` | UNSAT |
+| `check L3neverFull for 2 L1, 4 L2, 16 L3` | SAT, sixteen distinct sets (fourteen seconds for the file) |
+
+How to read it. Each level plays the part `Bit` played above for the level over it. Level 1's atoms are the sets of level-0 atoms; "the empty one exists, and every one that is not full has a successor" forces all of them: 2. Level 2's atoms are sets of those: forced to 4. Level 3 is written in the reachable form of row 3, so it can be any length, and "level 3 never fills" needs every set of the four: 16. One more level, about four more lines, would need every set of those sixteen: 65,536. Levels 1 and 2 show the "no instance below" form and level 3 the "no counterexample below" form, in one file.
+
+### Row 5: no finite instance
+
+`specimens/s7-no-finite-instance.als`:
+
+```alloy
+sig N { f: one N }
+pred oneToOne { all disj a, b: N | a.f != b.f }
+pred notOnto  { some n: N | no f.n }
+assert pigeon { oneToOne implies N in N.f }
+```
+
+| command | result |
+|---|---|
+| `run { oneToOne and notOnto }` for 1, 4, 8, 12 | UNSAT each time |
+| `check pigeon for 8`, `for 12` | UNSAT |
+
+How to read it. `f: one N` gives every atom exactly one `f`. `all disj a, b` ranges over pairs of different atoms, so `oneToOne` says no two share an `f`. `f.n` is "the atoms whose `f` is `n`", so `notOnto` says some atom is nobody's `f`. With n atoms, n distinct values of `f` must fit among the n−1 atoms that are allowed to be a value: impossible at every n. The natural numbers with "add one" do it, and nothing finite does. So the first command is UNSAT at every scope, and `pigeon` ("one-to-one implies every atom is somebody's `f`") passes at every scope: true of every finite world, false of the infinite one. Alloy answers the finite question correctly; whether that was the question meant is the modeler's to say. A model that accidentally contained these two conditions as facts would pass every check at every scope.
 
 ## 6. "No instance below this size" and "no counterexample below this size" are one mechanism
 
