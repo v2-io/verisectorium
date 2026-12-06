@@ -4,4 +4,5 @@ WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers i
 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
 
 00. check at11                     0       UNSAT
-01. check at7e12a              
+01. check at7e12a              exit=143 seconds=6305
+stopped by the lead at 19:02 MST after about 90 minutes with the second command (at7e12a) unanswered; the third was never started

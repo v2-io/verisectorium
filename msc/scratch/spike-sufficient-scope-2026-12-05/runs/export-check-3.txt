@@ -1,0 +1,2 @@
+TALLY export_check.py 300 3 : {'M_yes': 299, 'M_no': 0, 'Mp_yes': 299, 'Mp_no': 0, 'bad_yes': 0, 'bad_no': 217, 'error': 0}
+expected: every M and Mp yes (Alloy accepts the instance), every bad no (Alloy rejects it), no errors

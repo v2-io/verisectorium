@@ -47,23 +47,33 @@ From the brief: "For a given model, can a scope be computed, per signature, at w
 
 ## Tallies
 
-**The construction, in its own representation** (`runs/prune-check.txt`). Every instance of up to 5 nodes (101,763) with every set of up to 3 named nodes: 2,486,130 cases with holders kept, the same without, 2,320,458 for the light version; 20,000 random instances of up to 40 nodes with 4 random named sets each, for each of the three. No failure. Largest kept set seen for 1, 2, 3, 4 named nodes: 4, 8, 11, 13 with holders (bound 4, 9, 14, 19); 3, 7, 10, 12 without (bound 3, 7, 11, 15). Three sabotaged versions each fail.
+**The construction, in its own representation** (`runs/prune-check.txt`, regenerated with the final script at 18:44). Every instance of up to 5 nodes (101,763, a non-root element having no kind or one) with every set of up to 3 named nodes: 2,486,130 cases with holders kept, the same without, 2,320,458 for the light version; 20,000 random instances of up to 40 nodes (kinds drawn from none and three) with 4 random named sets each, for each of the three. No failure. Largest kept set seen for 1, 2, 3, 4 named nodes: 4, 8, 11, 13 with holders (bound 4, 9, 14, 19); 3, 7, 10, 12 without (bound 3, 7, 11, 15); 2, 4, 6, 8 light (bound 2, 4, 6, 8). Three sabotaged versions each fail.
 
-**Alloy's agreement that these are instances** (`runs/export-check-2.txt`): see the foot of this file.
+**Alloy's agreement that these are instances** (`runs/export-check-3.txt`; `export-check-2.txt` is the first run, whose control produced no cases). 299 random instances and their 299 pruned versions: Alloy found each one as an instance of the generated model. 217 pruned versions with one holder removed: Alloy rejected each one.
 
 **Random claims against Alloy** (`runs/fuzz-*.txt`). "Same" means the check at the lemma's scope and at two more agree.
 
-| arm | named nodes | claims | same, counterexample | same, none | lemma's scope missed one | smallest scope that found a counterexample |
-|---|---|---|---|---|---|---|
-| exact (seed 11) | 1 | 200 | 88 | 112 | 0 | 1 for 57 claims, 2 for 31 |
-| holder (seed 13) | 1 | 200 | 58 | 142 | 0 | 1 for 46, 2 for 12 |
-| others | | | | | | see the foot of this file |
+| arm (seed) | named | lemma's scope | claims | same, counterexample | same, none | lemma's scope missed one | no answer in time | smallest scope that found a counterexample |
+|---|---|---|---|---|---|---|---|---|
+| exact (11) | 1 | 3 | 200 | 88 | 112 | 0 | 0 | 1 for 57 claims, 2 for 31 |
+| exact (12) | 2 | 7 | 120 | 60 | 60 | 0 | 0 | 1 for 5, 2 for 51, 3 for 4 |
+| holder (13) | 1 | 4 | 200 | 58 | 142 | 0 | 0 | 1 for 46, 2 for 12 |
+| light (51), `Kind` one more | 1 | 2 | 200 | 67 | 133 | 0 | 0 | 1 for 49, 2 for 18 |
+| light (52) | 2 | 4 | 150 | 60 | 90 | 0 | 0 | 2 for 57, 3 for 3 |
+| light (53) | 3 | 6 | 60 | 27 | 33 | 0 | 0 | 3 for 27 |
+| hard (32) | 2 | 9 | 150 | 49 | 98 | 0 | 3 | 5 for 49 |
+| hard (33) | 3 | 14 | 27 of 80, then stopped by me (scopes 14 and 16 were taking minutes each) | 7 | 20 | 0 | 0 | 7 for 7 |
+| **control**: outside (14) | 1 | 4 | 200 | 71 | 129 | **0** | 0 | 1 for 51, 2 for 20 |
+| **control**: outside (16) | 2 | 9 | 120 | 50 | 69 | **0** | 1 | 1 for 8, 2 for 40, 3 for 2 |
 
-**How much these random claims test.** Little, on their own. No random claim needed more than 2 nodes where the lemma allowed 3 or 4, so a lemma wrong about larger kept sets would have passed these arms too. The sharper Alloy-side tests are `u9` (hand-built claims needing 4, 5 and 7 nodes against bounds of 7, 9 and 14, each with no counterexample one scope below) and `export_check.py`. And `u3d` shows that Alloy does expose a miss when a rule is outside what the lemma covers.
+**How much these random claims test.** Very little. The two control arms generate claims the lemma does not cover, and neither showed a single miss in 320 claims, so the random arms have not demonstrated that they could see a wrong lemma. In no arm did a claim need a scope near the lemma's (the `hard` arm's claims need 5 where the lemma allows 9). The Alloy-side evidence that carries weight is elsewhere: `u9` (hand-built claims needing 4, 5 and 7 nodes against bounds of 7, 9 and 14, each with no counterexample one scope below), the acceptance check above, and that Alloy does expose every miss built on purpose (`u3c`, `u3d`, `u7`, `u10`, `u11`).
+
+**The three-name counter** (`u3b`): "none at 11 nodes" answered; the next command (7 elements, 12 attributes) had not answered after about 90 minutes when I stopped it. So the path of eight elements for three names is argued, not run.
 
 ## What was not done
 
-- The lemma's proof read by another mind. (Asked for; see the foot.)
+- A second read, of the corrections.
+- The recipe's upper-bound atoms (`no x.children` and the like) tested against Alloy at all; the reader did not test them either.
 - A reader of Alloy claims. `tools/claim_scope.py` counts from a failure written in its own vocabulary; udon's six were transcribed into it by hand.
 - The schema case beyond one run: the "number of states" bound is argued, and the binary-counter specimen does not reach a size that exceeds the lemma's number.
 - Anything for AAT. No Alloy for it was found, and I did not read `~/src/arch/asf` or `~/src/aat-v3` beyond a listing. Address theory's containment is the same forest (argued in `DEBRIEF.md` §11; nothing built).
@@ -74,8 +84,6 @@ From the brief: "For a given model, can a scope be computed, per signature, at w
 
 ## Status at the foot
 
-*(filled in as runs finish and readers report)*
-
-- 17:32 MST: still being edited. The lead is adding `tools/claim_scope.py` and its output, and will fill in the remaining fuzz arms and the Alloy acceptance tally here when those runs finish. `10-the-pruning-lemma.md`, `20-three-routes.md` and `DEBRIEF.md` are not expected to change except in response to a reader.
-- 17:33 MST: contrary to the line above, `20-three-routes.md` (last section) and `DEBRIEF.md` (points 4 and 9) each gained a few sentences about `tools/claim_scope.py`. `tools/fuzz_claims.py` gained an arm, `hard`, after the first four arms were launched; the earlier arms' claims are unaffected (the new arm is a separate branch and draws from the generator only when selected).
-- 17:35 MST: `specimens/u5` and `u5b` restated the claim over `Held` (results unchanged; the reason is in `u5`), and the fragment in `DEBRIEF.md` point 8 follows. `20-three-routes.md` now names the paper behind the fourth route and says how little of it I saw.
+- All runs named in this file have finished or been stopped, as stated above. `runs/final-batch.sh` was killed partway (I do not know by what) and `runs/final-batch-2.sh` finished it.
+- Independent read: done once (`de-novo-feedback-1.md`), against the files as they stood at about 17:40 MST. Its findings were accepted and applied; `05-what-the-guesses-came-to.md` lists them. Nobody has read the corrected files, the `light` and `hard` fuzz arms, `u10`, `u11`, or the changes to the three tools made after it.
+- The lead's proposal for AAT (a separate piece of work on ASF's first chapter) is in `DEBRIEF.md` point 11.
