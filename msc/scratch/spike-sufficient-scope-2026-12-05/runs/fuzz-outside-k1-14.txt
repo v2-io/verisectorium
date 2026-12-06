@@ -61,3 +61,4 @@ outside-k1-14-59 same_sat first_sat=1  s1 SAT 0.9s s4 SAT 0.9s s6 SAT 1.2s
 outside-k1-14-60 same_sat first_sat=1  s1 SAT 0.9s s4 SAT 0.9s s6 SAT 1.0s
 outside-k1-14-61 same_sat first_sat=2  s1 UNSAT 0.9s s2 SAT 0.9s s4 SAT 1.0s s6 SAT 1.1s
 outside-k1-14-62 same_unsat first_sat=None  s1 UNSAT 0.9s s2 UNSAT 0.9s s3 UNSAT 1.1s s4 UNSAT 1.1s s6 UNSAT 1.0s
+outside-k1-14-63 same_unsat first_sat=None  s1 UNSAT 0.9s s2 UNSAT 1.1s s3 UNSAT 1.0s s4 UNSAT 1.1s s6 UNSAT 1.1s

@@ -65,3 +65,4 @@ exact-k2-12-63 same_unsat first_sat=None  s1 UNSAT 0.8s s2 UNSAT 0.8s s3 UNSAT 0
 exact-k2-12-64 same_unsat first_sat=None  s1 UNSAT 1.0s s2 UNSAT 0.9s s3 UNSAT 0.9s s4 UNSAT 0.9s s5 UNSAT 1.0s s6 UNSAT 1.0s s7 UNSAT 1.0s s9 UNSAT 1.1s
 exact-k2-12-65 same_sat first_sat=2  s1 UNSAT 0.9s s2 SAT 1.0s s7 SAT 1.3s s9 SAT 1.3s
 exact-k2-12-66 same_sat first_sat=2  s1 UNSAT 1.0s s2 SAT 1.0s s7 SAT 1.3s s9 SAT 1.4s
+exact-k2-12-67 same_sat first_sat=3  s1 UNSAT 1.0s s2 UNSAT 0.9s s3 SAT 1.1s s7 SAT 1.2s s9 SAT 1.3s
