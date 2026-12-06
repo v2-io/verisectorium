@@ -36,7 +36,7 @@ How to read it. `iden` is "every atom paired with itself", so `no iden & ^r` say
 
 `transitive` shows why the number is "atoms named by the failure" and not "quantifiers written". Its failure is "some pair is in `r.r` and not in `r`": two arrows in a row with no direct arrow. The pair is two atoms and the join hides the one in the middle: three atoms. The UNSAT at 2 therefore says nothing yet, and at 3 the counterexample appears (`N1 -> N0 -> N2` with no `N1 -> N2`). The same counting, from `specimens/s1-join-depth.als`: `r.r.r.r in r` beside the no-cycles condition has no counterexample at 4 and one at 5.
 
-The general statement: if "facts and failure" only requires the atoms the failure names, and everything else it says survives deleting other atoms, a check at that many atoms per signature is complete. The first-order part of this is established (Nelson, Dougherty, Fisler, Krishnamurthi 2012, read whole; they credit the many-signature idea to Abadi, Rabinovich and Sagiv). I tried to break it with 800 random models and the independent reader with a different, stronger test; neither found an exception. It holds per signature: some signatures can be held whole (an ordering, an enumeration) while others are cut, and the proof is then for every size of the cut ones at that size of the held ones.
+The general statement: if "facts and failure" only requires the atoms the failure names, and everything else it says survives deleting other atoms, a check at that many atoms per signature is complete. The first-order part of this is established (Nelson, Dougherty, Fisler, Krishnamurthi 2012, read whole; they credit the many-signature idea to Abadi, Rabinovich and Sagiv). I tried to break it with 800 random models and the independent reader with a different, stronger test; neither found an exception. It holds per signature: some signatures can be held whole (an ordering, an enumeration) while others are cut, and the proof is then for every size of the cut ones at that size of the held ones. "Per signature" means per top-level signature: `sig Sub1 extends Super`, with a failure naming one `Super` that must be a `Sub1`, is missed at `for 1 Super, 0 Sub1` and found at `for 1 Super` (`specimens/e2-subsignature-scope.als`).
 
 What survives deleting atoms, in Alloy's words: `set` and `lone` fields; `all`; `no …`; `lone …`; "not reachable"; "this join is *contained in* that field". What does not is the next point.
 
@@ -119,6 +119,25 @@ assert stepForm    { all n, m: Num | (first not in n.bits and m in n.step) impli
 | a wrong invariant in the same one-step form, at 2 | SAT: it can fail |
 
 How to read it. `closureForm` says "nothing reachable from zero has the lowest bit on". Its failure is a path, so no scope ever settles it. `initForm` and `stepForm` say the same thing one step at a time: true at the start, and if true before a step then true after. `stepForm`'s failure names two numbers and mentions no path, so by point 1 **its UNSAT at two numbers is a proof for every count of numbers** (at three bits, since `Bit` is held whole). This is the standard method (Zave used it on Chord; Ivy is designed around it) and it is the fullest answer I have to your "theorem-level checks in some setups". Its cost is the usual one: the property has to be strong enough to carry itself across a step, and finding one that is can be the hard part.
+
+One trap, found by a later audit and rerun here (`specimens/e3-one-step-through-alloy-time.als`). The one-step form has to be written as above, with two plain states. Written through Alloy 6's own time it fails silently:
+
+```alloy
+abstract sig State {}
+one sig A, B, C, D extends State {}
+var one sig cur in State {}
+pred step { (cur = A => cur' = B) and (cur = B => cur' = C) and (cur = C => cur' = A) and (cur = D => cur' = D) }
+fact { always step }
+assert indStep { (cur != B) implies (cur' != B) }
+```
+
+| command | result |
+|---|---|
+| `run {} for 2 steps` | SAT |
+| `check indStep for 2 steps` | UNSAT, though the step from A to B breaks it |
+| `check indStep for 3 steps` | SAT |
+
+A behaviour must close into a loop within the step bound. The only loop through A has three states, so at 2 steps the step from A to B is in no behaviour at all. State D loops on itself, so `run {}` succeeds and gives no warning.
 
 ## 5. How large, when it is large
 

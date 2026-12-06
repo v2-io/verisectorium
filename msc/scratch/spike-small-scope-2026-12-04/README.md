@@ -22,7 +22,7 @@ Spike #1, this directory: **for each way a model can depart from the case where 
 
 ## What exists
 
-- `specimens/*.als`: fifteen small models, each with named commands. `./run.sh <stem>` runs one with glucose and writes the whole output to `runs/<stem>.log` and found instances to `runs/out-<stem>/`.
+- `specimens/*.als`: eighteen small models, each with named commands. `./run.sh <stem>` runs one with glucose and writes the whole output to `runs/<stem>.log` and found instances to `runs/out-<stem>/`.
 - `fuzz.py`, `fuzz_expr.py`: random-model tests of the baseline claim. Tallies are in `runs/fuzz-*.txt`. The generated models and their logs (one `.als` and one `.log` each, in `runs/fuzz/`) are on this machine and not committed; the generators are seeded, and the arm, count and seed in each tally's last line reproduce them (three tallies lack that line; `08` gives their commands).
 - Alloy 6.2.0 from Homebrew (`alloy` on the path).
 

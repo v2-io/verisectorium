@@ -1,6 +1,6 @@
 # Corrections after the cross-model audit
 
-*2026-12-06. A second audit, run through a different model family at Joseph's request and covering all four small-scope spikes, is at `msc/notes/33-2026-12-06-small-scope-four-spikes.feedback-1.md`. I read that report's §1.1 and §2, which concern this spike, and its section list; I did not read the rest. The coordinator passed it on. Below: what it said about this spike, what I checked myself, and what I changed. Nobody has read these changes but me.*
+*2026-12-06. A second audit, run through a different model family at Joseph's request and covering all four small-scope spikes, is at `msc/notes/.archive/33-2026-12-06-small-scope-four-spikes.feedback-1.md`. I read that report's §1.1 and §2, which concern this spike, and its section list; I did not read the rest. The coordinator passed it on. Below: what it said about this spike, what I checked myself, and what I changed. Nobody has read these changes but me.*
 
 | the audit's point | what I checked | what I changed |
 |---|---|---|
