@@ -1,0 +1,10 @@
+# complete22, 2026-12-05 18:54, glucose, limit 600s per command
+UNSAT      17s  Check NotBoth_c22 for 5 Tick, 2 Omega, 2 Law, 2 Act, 2 Obs, 1 Loop, 3 Run, 1 Probe, 1 Cert, 1 Region
+UNSAT       3s  Check ResidualIsNeeded_c22 for 5 Tick, 2 Omega, 2 Law, 2 Act, 2 Obs, 1 Loop, 3 Run, 1 Probe, 1 Cert, 1 Region
+UNSAT       2s  Check ChannelMustVary_c22 for 5 Tick, 2 Omega, 2 Law, 2 Act, 2 Obs, 1 Loop, 3 Run, 1 Probe, 1 Cert, 1 Region
+UNSAT       1s  Check KnownAndReadIsOut_c22 for 5 Tick, 2 Omega, 2 Law, 2 Act, 2 Obs, 1 Loop, 3 Run, 1 Probe, 1 Cert, 1 Region
+UNSAT       1s  Check CarriesNothingIsOut_c22 for 5 Tick, 2 Omega, 2 Law, 2 Act, 2 Obs, 1 Loop, 3 Run, 1 Probe, 1 Cert, 1 Region
+UNSAT      18s  Check LeavingIsFinal_c22 for 5 Tick, 2 Omega, 2 Law, 2 Act, 2 Obs, 1 Loop, 3 Run, 1 Probe, 1 Cert, 1 Region
+UNSAT       7s  Check UnreachableDoesNotCount_c22 for 5 Tick, 2 Omega, 2 Law, 2 Act, 2 Obs, 1 Loop, 3 Run, 1 Probe, 1 Cert, 1 Region
+UNSAT       1s  Check ZeroCouplingHasNoContrast_c22 for 5 Tick, 2 Omega, 2 Law, 2 Act, 2 Obs, 1 Loop, 3 Run, 1 Probe, 1 Cert, 1 Region
+SAT         1s  Run Live_c22 for 5 Tick, 2 Omega, 2 Law, 2 Act, 2 Obs, 1 Loop, 3 Run, 1 Probe, 1 Cert, 1 Region

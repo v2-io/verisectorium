@@ -1,0 +1,8 @@
+model aat_scope_sab1
+rules kept in the step module that can make something exist (crude syntactic test):
+  Run: r.K = { l : Law, x : Omega | l -> x in r.loop.poss and r.ob in l.h1[x] }
+  Run: r.K' = { l : Law, y : Omega | some x : Omega | l -> x in r.K and y in l.T[x][r.ac] and r.ob' in l.h[x][r.ac] }
+claim KSound (always): whole-run check KSound_whole (bounded by the number of steps);
+    step checks KSound_start_c at 1 moment(s), KSound_step_c at 2 moments; some rule can make things exist, so the size argument has to be made by hand
+claim KIsOfTheChronica (always): whole-run check KIsOfTheChronica_whole (bounded by the number of steps);
+    step checks KIsOfTheChronica_start_c at 2 moment(s), KIsOfTheChronica_step_c at 4 moments; some rule can make things exist, so the size argument has to be made by hand

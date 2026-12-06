@@ -1,0 +1,14 @@
+# aat_loop.step, 2026-12-05 18:57, glucose, limit 300s per command, load 139.34 145.73 128.58
+UNSAT       2s  Check ChronicaExtends_step_c for 2 but 2 Run, 4 Omega, 3 Obs, 3 Act, 5 Noise, 2 Law, 3 Chron, 2 Policy
+SAT         2s  Run ChronicaExtends_step_live for 2 but 2 Run, 4 Omega, 3 Obs, 3 Act, 5 Noise, 2 Law, 3 Chron, 2 Policy
+UNSAT       1s  Check ChronicaAlternates_start_c for 2 but 1 Run, 3 Omega, 2 Obs, 2 Act, 3 Noise, 2 Law, 2 Chron, 2 Policy
+UNSAT       2s  Check ChronicaAlternates_step_c for 2 but 2 Run, 4 Omega, 3 Obs, 3 Act, 5 Noise, 2 Law, 3 Chron, 2 Policy
+SAT         3s  Run ChronicaAlternates_step_live for 2 but 2 Run, 4 Omega, 3 Obs, 3 Act, 5 Noise, 2 Law, 3 Chron, 2 Policy
+UNSAT       2s  Check NoAnticipation_start_c for 2 but 2 Run, 5 Omega, 3 Obs, 3 Act, 5 Noise, 3 Law, 3 Chron, 3 Policy
+UNSAT       6s  Check NoAnticipation_step_c for 2 but 4 Run, 7 Omega, 5 Obs, 5 Act, 9 Noise, 3 Law, 5 Chron, 3 Policy
+SAT        10s  Run NoAnticipation_step_live for 2 but 4 Run, 7 Omega, 5 Obs, 5 Act, 9 Noise, 3 Law, 5 Chron, 3 Policy
+UNSAT      45s  Check ForkIsPermanent_step_c for 2 but 4 Run, 7 Omega, 5 Obs, 5 Act, 9 Noise, 3 Law, 5 Chron, 3 Policy
+SAT         8s  Run ForkIsPermanent_step_live for 2 but 4 Run, 7 Omega, 5 Obs, 5 Act, 9 Noise, 3 Law, 5 Chron, 3 Policy
+UNSAT       3s  Check CausalOrder_start_c for 2 but 2 Run, 5 Omega, 3 Obs, 3 Act, 5 Noise, 3 Law, 3 Chron, 3 Policy
+UNSAT      18s  Check CausalOrder_step_c for 2 but 4 Run, 7 Omega, 5 Obs, 5 Act, 9 Noise, 3 Law, 5 Chron, 3 Policy
+SAT         8s  Run CausalOrder_step_live for 2 but 4 Run, 7 Omega, 5 Obs, 5 Act, 9 Noise, 3 Law, 5 Chron, 3 Policy

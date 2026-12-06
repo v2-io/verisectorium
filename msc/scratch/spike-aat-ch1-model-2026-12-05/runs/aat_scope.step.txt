@@ -1,0 +1,19 @@
+# aat_scope.step, 2026-12-05 18:46, glucose, limit 300s per command, load 173.50 136.73 102.88
+UNSAT       1s  Check KSound_start_c for 2 but 1 Run, 3 Omega, 3 Obs, 4 Act, 3 Law, 3 Loop, 2 Cert, 2 Region
+UNSAT       1s  Check KSound_step_c for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 3 Law, 3 Loop, 2 Cert, 2 Region
+SAT         1s  Run KSound_step_live for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 3 Law, 3 Loop, 2 Cert, 2 Region
+UNSAT       1s  Check KIsOfTheChronica_start_c for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+UNSAT       8s  Check KIsOfTheChronica_step_c for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+SAT         2s  Run KIsOfTheChronica_step_live for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+UNSAT       1s  Check ReadStateFollowsTheChronica_start_c for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+UNSAT       3s  Check ReadStateFollowsTheChronica_step_c for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+SAT         2s  Run ReadStateFollowsTheChronica_step_live for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+UNSAT       1s  Check KnownAndReadLeavesOnePair_start_c for 2 but 1 Run, 3 Omega, 3 Obs, 4 Act, 3 Law, 3 Loop, 2 Cert, 2 Region
+UNSAT       1s  Check KnownAndReadLeavesOnePair_step_c for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 3 Law, 3 Loop, 2 Cert, 2 Region
+SAT         1s  Run KnownAndReadLeavesOnePair_step_live for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 3 Law, 3 Loop, 2 Cert, 2 Region
+UNSAT      11s  Check SameStateSameFuture_step_c for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+SAT         2s  Run SameStateSameFuture_step_live for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+UNSAT      13s  Check ZeroCouplingIgnoresTheAction_step_c for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+SAT         2s  Run ZeroCouplingIgnoresTheAction_step_live for 2 but 4 Run, 6 Omega, 6 Obs, 10 Act, 4 Law, 4 Loop, 2 Cert, 2 Region
+UNSAT      90s  Check OutIsKept_step_c for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 3 Law, 3 Loop, 2 Cert, 2 Region
+SAT         1s  Run OutIsKept_step_live for 2 but 2 Run, 4 Omega, 4 Obs, 6 Act, 3 Law, 3 Loop, 2 Cert, 2 Region
